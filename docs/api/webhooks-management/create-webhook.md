@@ -59,7 +59,7 @@ A webhook will be triggered when any one or more of the events occur:
 
 You can choose what to include in the data that will be sent as the payload via the Webhook. It's up to you to choose what format you would like the payload to be returned. You can choose between JSON or XML.
 
-Keep in mind, if you've chosen JSON as the format, you must escape the JSON in the template value (see example above).
+Keep in mind, if you've chosen JSON as the format, you must escape the JSON in the template value (see the examples below). Free-text parameters such as Message Content, Reply Content and External Metadata can contain double quotes or backslashes, so wrap them in `$esc.json(...)`. The template parameter picker in the Webhooks UI inserts this escaped form for you.
 
 | Data | Parameter Name | Example | Event Type |
 |------|----------------|---------|------------|
@@ -80,7 +80,7 @@ Keep in mind, if you've chosen JSON as the format, you must escape the JSON in t
 | RCS suggestions | `$rcsSuggestions`, `$jsonUtils.toJson($rcsSuggestions)` *- when used in a JSON template* | `[{"type":"reply","text":"Yes"}]` | DR |
 | RCS rich content | `$rcsRichContent`, `$jsonUtils.toJson($rcsRichContent)` *- when used in a JSON template* | `{"card":{"title":"Hello"}}` | DR |
 | RCS reply | `$contact_message`, `$jsonUtils.toJson($contact_message)` *- RCS reply, as a JSON object; embed with `$jsonUtils.toJson($contact_message)`* | `{"text_message":{"text":"Yes please"}}` | MO |
-| Reply Content | `$moContent`, `$replyContent`, `$esc.json($!moContent)` *- when used in `JSON` encoded `template`* | `Hello Derpina` | MO, MO MMS |
+| Reply Content | `$moContent`, `$replyContent`, `$esc.json($moContent)` *- when used in `JSON` encoded `template`* | `Hello Derpina` | MO, MO MMS |
 | Retry Count | `$retryCount` | `1` | DR, MO, MO MMS |
 | Billing Unit | `$billingUnits` | `1` | DR |
 | Attachments | `$attachments` | See spec for JSON template example | MO MMS |

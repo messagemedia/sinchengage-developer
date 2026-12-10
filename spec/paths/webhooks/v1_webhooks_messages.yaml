@@ -197,7 +197,11 @@ post:
 
 
     Keep in mind, if you've chosen JSON as the format, you must escape the
-    JSON in the template value (see example above).
+    JSON in the template value (see the examples below). Free-text parameters
+    such as Message Content, Reply Content and External Metadata can contain
+    double quotes or backslashes, so wrap them in `$esc.json(...)`. The
+    template parameter picker in the Webhooks UI inserts this escaped form for
+    you.
 
 
     The table illustrates a list of all the parameters that can be included in
@@ -253,7 +257,7 @@ post:
 
     | **RCS reply**| $contact_message, $jsonUtils.toJson($contact_message) *- RCS reply, as a JSON object; embed with `$jsonUtils.toJson($contact_message)`*| `{"text_message":{"text":"Yes please"}}` | `MO` |
 
-    | **Reply Content**| $moContent, $replyContent, $esc.json($!moContent) *-
+    | **Reply Content**| $moContent, $replyContent, $esc.json($moContent) *-
     when used in `JSON` encoded `template`*| `Hello Derpina` | `MO` `MO MMS` |
 
     | **Retry Count**| $retryCount| `1` | `DR` `MO` `MO MMS` |
