@@ -104,3 +104,23 @@ post:
             message: Domain 'example.com' already exists
     "401":
       $ref: ../../components/responses/Unauthorized.yaml
+delete:
+  security:
+    - basic_auth: []
+    - hmac_auth: []
+  tags:
+    - Email2SMS
+  summary: Remove all email domains
+  description: >-
+    **Warning:** this removes **every** sender domain registered on your account.
+    If you mean to remove one domain, use `DELETE /v1/email2sms/email_domains/{domain}`
+    and make sure the domain value is set. A request with no domain in the path
+    removes all domains. Take care when building the URL from a variable that
+    might be empty. This can't be undone; register the domains again to restore
+    them.
+  operationId: DeleteAllEmailDomains
+  responses:
+    "204":
+      description: All domains were removed.
+    "401":
+      $ref: ../../components/responses/Unauthorized.yaml
