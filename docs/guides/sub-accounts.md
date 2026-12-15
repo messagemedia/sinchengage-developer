@@ -4,7 +4,9 @@
 
 Using API keys at the parent account level, you can perform actions on behalf of a sub-account.
 
-This feature is supported by the Messages, Replies, Delivery Reports, and Webhooks APIs. Source Address also supports it, on all of its endpoints (see its own documentation).
+This feature is supported by the Messages, Replies, Delivery Reports, Webhooks and Email2SMS APIs. Source Address also supports it, on all of its endpoints (see its own documentation).
+
+Each sub-account is treated separately. Email2SMS lists for a parent account do not include sub-account entries, so list each sub-account with its own `Account` header.
 
 To do this, include a header key `Account` with the sub-account ID as the value. For example:
 

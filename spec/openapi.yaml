@@ -323,8 +323,10 @@ tags:
       behalf of a sub-account. 
 
 
-      This feature is supported by the Messages, Replies, Delivery Reports and
-      Webhooks APIs. 
+      This feature is supported by the Messages, Replies, Delivery Reports,
+      Webhooks and Email2SMS APIs. Each sub-account is treated separately: list
+      Email2SMS addresses and domains for each sub-account with its own `Account`
+      header.
 
 
       To do this
