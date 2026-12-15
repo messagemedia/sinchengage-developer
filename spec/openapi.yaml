@@ -872,6 +872,11 @@ tags:
       existing account.
 
       - ```Delete a sub-account``` Permanently delete a sub-account.
+  - name: Email2SMS
+    description: >-
+      Manage the sender email addresses and domains registered for Email2SMS on
+      your account. Parent-level API keys can act on a sub-account with the
+      `Account` header; see Sub-accounts.
   - name: Credits
     description: >
       Get the credit balance for an account, including remaining MT SMS and MT
@@ -907,6 +912,7 @@ x-tagGroups:
   - name: Accounts
     tags:
       - Account Management
+      - Email2SMS
   - name: Credits
     tags:
       - Credits
@@ -1007,6 +1013,10 @@ paths:
     $ref: paths/webhooks/v1_webhooks_messages.yaml
   /v1/webhooks/messages/{webhookId}:
     $ref: paths/webhooks/v1_webhooks_messages_{webhookId}.yaml
+  /v1/email2sms/email_addresses:
+    $ref: paths/email2sms/v1_email2sms_email_addresses.yaml
+  /v1/email2sms/email_addresses/{email}:
+    $ref: paths/email2sms/v1_email2sms_email_addresses_{email}.yaml
   /v1/iam/reseller_customers:
     $ref: paths/account-management/v1_iam_reseller_customers.yaml
   /v1/iam/accounts/{id}/users:

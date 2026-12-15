@@ -1,0 +1,106 @@
+get:
+  security:
+    - basic_auth: []
+    - hmac_auth: []
+  tags:
+    - Email2SMS
+  summary: List email addresses
+  description: >-
+    Returns the Email2SMS sender email addresses registered on your account, one
+    page at a time.
+  operationId: ListEmailAddresses
+  parameters:
+    - name: filter
+      in: query
+      description: Returns only addresses that contain this text. Case-insensitive. Leading and trailing whitespace is ignored.
+      required: false
+      schema:
+        type: string
+      example: example
+    - name: page_token
+      in: query
+      description: >-
+        The `next_page_token` from the previous response. Omit on the first
+        request. Treat the value as opaque: don't build or parse it. Removing
+        entries while paging can invalidate a token, which returns 400.
+      required: false
+      schema:
+        type: string
+      example: YWxlcnRzQGV4YW1wbGUuY29t
+    - name: page_size
+      in: query
+      description: Maximum number of results per page.
+      required: false
+      schema:
+        type: integer
+        minimum: 5
+        maximum: 100
+        default: 20
+      example: 20
+  responses:
+    "200":
+      description: A page of registered email addresses.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/EmailAddressesPage.yaml
+          example:
+            email_addresses:
+              - address: alerts@example.com
+                created: "2026-01-15T03:21:09Z"
+              - address: notifications@example.org
+                created: "2026-02-03T22:05:41Z"
+            pagination:
+              next_page_token: YWxlcnRzQGV4YW1wbGUuY29t
+              page_size: 20
+    "400":
+      description: The request was invalid.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/Error.yaml
+    "401":
+      $ref: ../../components/responses/Unauthorized.yaml
+post:
+  security:
+    - basic_auth: []
+    - hmac_auth: []
+  tags:
+    - Email2SMS
+  summary: Register an email address
+  description: Registers an Email2SMS sender email address on your account.
+  operationId: CreateEmailAddress
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../../components/schemas/email2sms/CreateEmailAddressRequest.yaml
+        example:
+          address: alerts@example.com
+  responses:
+    "201":
+      description: The email address was registered.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/EmailAddress.yaml
+          example:
+            address: alerts@example.com
+            created: "2026-01-15T03:21:09Z"
+    "400":
+      description: The request was invalid.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/Error.yaml
+    "409":
+      description: The address already exists and can't be created.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/Error.yaml
+          example:
+            message: Address 'alerts@example.com' already exists
+    "401":
+      $ref: ../../components/responses/Unauthorized.yaml

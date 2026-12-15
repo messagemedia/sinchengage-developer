@@ -1,0 +1,13 @@
+title: Email2SMS pagination
+type: object
+properties:
+  next_page_token:
+    type: string
+    description: >-
+      Pass this value as `page_token` to retrieve the next page. Omitted when
+      there are no more pages. Treat as opaque.
+    example: YWxlcnRzQGV4YW1wbGUuY29t
+  page_size:
+    type: integer
+    description: The page size used for this response.
+    example: 20

@@ -1,0 +1,81 @@
+get:
+  security:
+    - basic_auth: []
+    - hmac_auth: []
+  tags:
+    - Email2SMS
+  summary: Get an email address
+  description: Returns one registered Email2SMS sender email address.
+  operationId: GetEmailAddress
+  parameters:
+    - name: email
+      in: path
+      required: true
+      description: A registered email address. Must be a valid email address and must not contain `*`.
+      schema:
+        type: string
+        example: alerts@example.com
+      example: alerts@example.com
+  responses:
+    "200":
+      description: The registered email address.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/EmailAddress.yaml
+          example:
+            address: alerts@example.com
+            created: "2026-01-15T03:21:09Z"
+    "400":
+      description: The request was invalid.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/Error.yaml
+    "401":
+      $ref: ../../components/responses/Unauthorized.yaml
+    "404":
+      description: The address is not registered on your account.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/Error.yaml
+          example:
+            message: Address 'alerts@example.com' is not registered
+delete:
+  security:
+    - basic_auth: []
+    - hmac_auth: []
+  tags:
+    - Email2SMS
+  summary: Remove an email address
+  description: Removes one registered Email2SMS sender email address from your account.
+  operationId: DeleteEmailAddress
+  parameters:
+    - name: email
+      in: path
+      required: true
+      description: The email address to remove. Must be a valid email address and must not contain `*`.
+      schema:
+        type: string
+        example: alerts@example.com
+      example: alerts@example.com
+  responses:
+    "204":
+      description: The email address was removed.
+    "400":
+      description: The request was invalid.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/Error.yaml
+    "401":
+      $ref: ../../components/responses/Unauthorized.yaml
+    "404":
+      description: The address is not registered on your account.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/Error.yaml
+          example:
+            message: Address 'alerts@example.com' is not registered
