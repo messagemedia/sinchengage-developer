@@ -1,0 +1,12 @@
+title: Email domain
+type: object
+properties:
+  domain:
+    type: string
+    description: The registered domain, in the case it was registered with.
+    example: example.com
+  created:
+    type: string
+    format: date-time
+    description: When the domain was registered.
+    example: "2026-01-15T03:21:09Z"

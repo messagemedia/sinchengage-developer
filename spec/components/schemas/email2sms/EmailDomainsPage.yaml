@@ -1,0 +1,10 @@
+title: Email domains page
+type: object
+properties:
+  email_domains:
+    type: array
+    description: The registered email domains on this page.
+    items:
+      $ref: ./EmailDomain.yaml
+  pagination:
+    $ref: ./Pagination.yaml

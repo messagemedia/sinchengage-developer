@@ -1017,6 +1017,10 @@ paths:
     $ref: paths/email2sms/v1_email2sms_email_addresses.yaml
   /v1/email2sms/email_addresses/{email}:
     $ref: paths/email2sms/v1_email2sms_email_addresses_{email}.yaml
+  /v1/email2sms/email_domains:
+    $ref: paths/email2sms/v1_email2sms_email_domains.yaml
+  /v1/email2sms/email_domains/{domain}:
+    $ref: paths/email2sms/v1_email2sms_email_domains_{domain}.yaml
   /v1/iam/reseller_customers:
     $ref: paths/account-management/v1_iam_reseller_customers.yaml
   /v1/iam/accounts/{id}/users:
