@@ -43,6 +43,7 @@ Sinch Engage API documentation generated from the OpenAPI specification.
 | Service | Description |
 |---------|-------------|
 | [Account Management](account-management/index.md) | Create and delete reseller sub-accounts, and add Sinch Engage users for those accounts. |
+| [Email2SMS](email2sms/index.md) | Manage the sender email addresses and domains registered for Email2SMS on your account. |
 
 ## Credits
 

@@ -86,6 +86,9 @@ sections:
       - title: Account Management
         path: docs/api/account-management/index.md
         description: Create and delete reseller sub-accounts and add Sinch Engage users on a reseller account (POST /v1/iam/reseller_customers, POST /v1/iam/accounts/{id}/users, DELETE /v1/iam/accounts/{id}).
+      - title: Email2SMS
+        path: docs/api/email2sms/index.md
+        description: List, register and remove the sender email addresses and domains registered for Email2SMS on your account. Each sub-account is listed separately with the Account header. DELETE /v1/email2sms/email_domains with no domain removes every domain.
       - title: Credits
         path: docs/api/credits/index.md
         description: Get the credit balance for an account (GET /v1/credits_management/account), including remaining MT SMS and MT MMS credits and expiry.
