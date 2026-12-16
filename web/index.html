@@ -127,11 +127,27 @@
         cursor: pointer;
       }
 
+      /* Let code in schema descriptions wrap. ReDoc sets inline code and
+         <pre> blocks to nowrap, so a long one (the metadata JSON sample, the
+         RCS error string under suggestions) forces the params table wider
+         than the middle column. At browser zoom ~110%+ the table then draws
+         over the request/response samples panel. */
+      .api-content td pre,
+      .api-content td pre code {
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+      }
+      .api-content td code {
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+      }
+
       /* Keep field names (first column) on one line in tables on
          description-only pages such as the message type pages. */
-      [data-section-id^="tag/"] td:first-child code {
-        white-space: nowrap;
+      [data-section-id^="tag/"]:not([data-section-id*="/operation/"]) td:first-child code {
+        white-space: nowrap !important;
         word-break: normal;
+        overflow-wrap: normal;
       }
     </style>
     {{{redocHead}}}
