@@ -31,7 +31,7 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../components/schemas/email2sms/Error.yaml
+            $ref: ../../components/schemas/email2sms/Email2SmsError.yaml
     "401":
       $ref: ../../components/responses/Unauthorized.yaml
     "404":
@@ -39,7 +39,7 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../components/schemas/email2sms/Error.yaml
+            $ref: ../../components/schemas/email2sms/Email2SmsError.yaml
           example:
             message: Address 'alerts@example.com' is not registered
 delete:
@@ -68,7 +68,7 @@ delete:
       content:
         application/json:
           schema:
-            $ref: ../../components/schemas/email2sms/Error.yaml
+            $ref: ../../components/schemas/email2sms/Email2SmsError.yaml
     "401":
       $ref: ../../components/responses/Unauthorized.yaml
     "404":
@@ -76,6 +76,6 @@ delete:
       content:
         application/json:
           schema:
-            $ref: ../../components/schemas/email2sms/Error.yaml
+            $ref: ../../components/schemas/email2sms/Email2SmsError.yaml
           example:
             message: Address 'alerts@example.com' is not registered

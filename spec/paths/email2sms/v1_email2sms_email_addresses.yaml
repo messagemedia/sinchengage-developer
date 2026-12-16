@@ -58,7 +58,7 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../components/schemas/email2sms/Error.yaml
+            $ref: ../../components/schemas/email2sms/Email2SmsError.yaml
     "401":
       $ref: ../../components/responses/Unauthorized.yaml
 post:
@@ -93,13 +93,13 @@ post:
       content:
         application/json:
           schema:
-            $ref: ../../components/schemas/email2sms/Error.yaml
+            $ref: ../../components/schemas/email2sms/Email2SmsError.yaml
     "409":
       description: The address already exists and can't be created.
       content:
         application/json:
           schema:
-            $ref: ../../components/schemas/email2sms/Error.yaml
+            $ref: ../../components/schemas/email2sms/Email2SmsError.yaml
           example:
             message: Address 'alerts@example.com' already exists
     "401":
