@@ -1,0 +1,17 @@
+title: Email2SMS error
+required:
+  - message
+type: object
+properties:
+  message:
+    type: string
+    description: What went wrong.
+  details:
+    type: array
+    description: Further detail on what was invalid. Not always present.
+    items:
+      type: string
+example:
+  message: Request failed to parse correctly. Please ensure input is valid and try again.
+  details:
+    - "Address 'not-an-email' is not a valid email address"

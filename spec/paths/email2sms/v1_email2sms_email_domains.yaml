@@ -1,0 +1,126 @@
+get:
+  security:
+    - basic_auth: []
+    - hmac_auth: []
+  tags:
+    - Email2SMS
+  summary: List email domains
+  description: >-
+    Returns the Email2SMS sender domains registered on your account, one page
+    at a time.
+  operationId: ListEmailDomains
+  parameters:
+    - name: filter
+      in: query
+      description: Returns only domains that match this text. Case-insensitive. Whitespace is not trimmed.
+      required: false
+      schema:
+        type: string
+      example: example
+    - name: page_token
+      in: query
+      description: >-
+        The `next_page_token` from the previous response. Omit on the first
+        request. Treat the value as opaque: don't build or parse it. Removing
+        entries while paging can invalidate a token, which returns 400.
+      required: false
+      schema:
+        type: string
+      example: YWxlcnRzQGV4YW1wbGUuY29t
+    - name: page_size
+      in: query
+      description: Maximum number of results per page.
+      required: false
+      schema:
+        type: integer
+        minimum: 5
+        maximum: 100
+        default: 20
+      example: 20
+  responses:
+    "200":
+      description: A page of registered email domains.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/EmailDomainsPage.yaml
+          example:
+            email_domains:
+              - domain: example.com
+                created: "2026-01-15T03:21:09Z"
+              - domain: example.org
+                created: "2026-02-03T22:05:41Z"
+            pagination:
+              next_page_token: YWxlcnRzQGV4YW1wbGUuY29t
+              page_size: 20
+    "400":
+      description: The request was invalid.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/Email2SmsError.yaml
+    "401":
+      $ref: ../../components/responses/Unauthorized.yaml
+post:
+  security:
+    - basic_auth: []
+    - hmac_auth: []
+  tags:
+    - Email2SMS
+  summary: Register an email domain
+  description: Registers an Email2SMS sender domain on your account.
+  operationId: CreateEmailDomain
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../../components/schemas/email2sms/CreateEmailDomainRequest.yaml
+        example:
+          domain: example.com
+  responses:
+    "201":
+      description: The domain was registered.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/EmailDomain.yaml
+          example:
+            domain: example.com
+            created: "2026-01-15T03:21:09Z"
+    "400":
+      description: The request was invalid.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/Email2SmsError.yaml
+    "409":
+      description: The domain already exists and can't be created.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/Email2SmsError.yaml
+          example:
+            message: Domain 'example.com' already exists
+    "401":
+      $ref: ../../components/responses/Unauthorized.yaml
+delete:
+  security:
+    - basic_auth: []
+    - hmac_auth: []
+  tags:
+    - Email2SMS
+  summary: Remove all email domains
+  description: >-
+    **Warning:** this removes **every** sender domain registered on your account.
+    If you mean to remove one domain, use `DELETE /v1/email2sms/email_domains/{domain}`
+    and make sure the domain value is set. A request with no domain in the path
+    removes all domains. Take care when building the URL from a variable that
+    might be empty. This can't be undone; register the domains again to restore
+    them.
+  operationId: DeleteAllEmailDomains
+  responses:
+    "204":
+      description: All domains were removed.
+    "401":
+      $ref: ../../components/responses/Unauthorized.yaml

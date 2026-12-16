@@ -1,0 +1,12 @@
+title: Email address
+type: object
+properties:
+  address:
+    type: string
+    description: The registered email address, in the case it was registered with.
+    example: alerts@example.com
+  created:
+    type: string
+    format: date-time
+    description: When the address was registered.
+    example: "2026-01-15T03:21:09Z"

@@ -1,0 +1,81 @@
+get:
+  security:
+    - basic_auth: []
+    - hmac_auth: []
+  tags:
+    - Email2SMS
+  summary: Get an email domain
+  description: Returns one registered Email2SMS sender domain.
+  operationId: GetEmailDomain
+  parameters:
+    - name: domain
+      in: path
+      required: true
+      description: A registered domain.
+      schema:
+        type: string
+        example: example.com
+      example: example.com
+  responses:
+    "200":
+      description: The registered domain.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/EmailDomain.yaml
+          example:
+            domain: example.com
+            created: "2026-01-15T03:21:09Z"
+    "400":
+      description: The request was invalid.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/Email2SmsError.yaml
+    "401":
+      $ref: ../../components/responses/Unauthorized.yaml
+    "404":
+      description: The domain is not registered on your account.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/Email2SmsError.yaml
+          example:
+            message: Domain 'example.com' is not registered
+delete:
+  security:
+    - basic_auth: []
+    - hmac_auth: []
+  tags:
+    - Email2SMS
+  summary: Remove an email domain
+  description: Removes one registered Email2SMS sender domain from your account.
+  operationId: DeleteEmailDomain
+  parameters:
+    - name: domain
+      in: path
+      required: true
+      description: The domain to remove.
+      schema:
+        type: string
+        example: example.com
+      example: example.com
+  responses:
+    "204":
+      description: The domain was removed.
+    "400":
+      description: The request was invalid.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/Email2SmsError.yaml
+    "401":
+      $ref: ../../components/responses/Unauthorized.yaml
+    "404":
+      description: The domain is not registered on your account.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/email2sms/Email2SmsError.yaml
+          example:
+            message: Domain 'example.com' is not registered

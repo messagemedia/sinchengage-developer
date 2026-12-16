@@ -1,0 +1,12 @@
+title: Register an email domain
+required:
+  - domain
+type: object
+properties:
+  domain:
+    type: string
+    description: >-
+      The domain to register: at least two dot-separated labels made of letters,
+      digits and hyphens.
+    pattern: '^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$'
+    example: example.com

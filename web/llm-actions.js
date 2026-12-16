@@ -14,6 +14,15 @@
 
   // Map ReDoc operationId -> published Markdown (relative to the site root).
   var OP_TO_MD = {
+    listemailaddresses: 'docs/api/email2sms/list-email-addresses.md',
+    createemailaddress: 'docs/api/email2sms/register-an-email-address.md',
+    getemailaddress: 'docs/api/email2sms/get-an-email-address.md',
+    deleteemailaddress: 'docs/api/email2sms/remove-an-email-address.md',
+    listemaildomains: 'docs/api/email2sms/list-email-domains.md',
+    createemaildomain: 'docs/api/email2sms/register-an-email-domain.md',
+    deleteallemaildomains: 'docs/api/email2sms/remove-all-email-domains.md',
+    getemaildomain: 'docs/api/email2sms/get-an-email-domain.md',
+    deleteemaildomain: 'docs/api/email2sms/remove-an-email-domain.md',
     addcontacttocontactlist: 'docs/api/contacts/add-contact-to-contact-list.md',
     addoneormorenumberstoyourblacklist: 'docs/api/number-authorisation/add-one-or-more-numbers-to-your-blacklist.md',
     cancelscheduledmessage: 'docs/api/messages/cancel-scheduled-message.md',
@@ -108,6 +117,7 @@
     'number-authorisation': 'docs/api/number-authorisation/index.md',
     'dedicated-numbers': 'docs/api/dedicated-numbers/index.md',
     'account-management': 'docs/api/account-management/index.md',
+    email2sms: 'docs/api/email2sms/index.md',
     credits: 'docs/api/credits/index.md',
     'webhooks-management': 'docs/api/webhooks-management/index.md',
     'signature-key-management': 'docs/api/signature-key-management/index.md',

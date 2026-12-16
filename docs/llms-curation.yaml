@@ -98,6 +98,9 @@ sections:
       - title: Account Management
         path: docs/api/account-management/index.md
         description: Create and delete reseller sub-accounts and add Sinch Engage users on a reseller account (POST /v1/iam/reseller_customers, POST /v1/iam/accounts/{id}/users, DELETE /v1/iam/accounts/{id}).
+      - title: Email2SMS
+        path: docs/api/email2sms/index.md
+        description: List, register and remove the sender email addresses and domains registered for Email2SMS on your account. Each sub-account is listed separately with the Account header. DELETE /v1/email2sms/email_domains with no domain removes every domain.
       - title: Credits
         path: docs/api/credits/index.md
         description: Get the credit balance for an account (GET /v1/credits_management/account), including remaining MT SMS and MT MMS credits and expiry.
@@ -141,7 +144,7 @@ sections:
     links:
       - title: Sub-accounts
         path: docs/guides/sub-accounts.md
-        description: Perform actions on behalf of a sub-account using the parent account's credentials and an Account header, supported on Messages, Replies, Delivery Reports, Webhooks, and Source Address.
+        description: Perform actions on behalf of a sub-account using the parent account's credentials and an Account header, supported on Messages, Replies, Delivery Reports, Webhooks, Email2SMS, and Source Address.
       - title: AI Integration
         path: docs/guides/ai-integration.md
         description: The agent-readable artifacts published with these docs (llms.txt, llms-full.txt, per-page Markdown, openapi.yaml/json), their discovery tags, per-tool setup for Claude Code/Cursor/ChatGPT/Perplexity, and the versioning conventions.

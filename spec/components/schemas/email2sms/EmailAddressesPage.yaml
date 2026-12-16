@@ -1,0 +1,10 @@
+title: Email addresses page
+type: object
+properties:
+  email_addresses:
+    type: array
+    description: The registered email addresses on this page.
+    items:
+      $ref: ./EmailAddress.yaml
+  pagination:
+    $ref: ./Email2SmsPagination.yaml
