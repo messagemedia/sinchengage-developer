@@ -20,7 +20,7 @@ post:
     "201":
       description: Contact is created
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/ContactData.yaml
     "400":
@@ -65,7 +65,7 @@ get:
     "200":
       description: Returns a contacts page
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/PageTokenDtoContactData.yaml
     "400":

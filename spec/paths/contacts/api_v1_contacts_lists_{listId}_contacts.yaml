@@ -29,7 +29,7 @@ patch:
     "200":
       description: Contacts added/removed to/from list
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/ListData.yaml
     "400":

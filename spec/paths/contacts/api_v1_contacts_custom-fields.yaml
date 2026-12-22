@@ -20,7 +20,7 @@ post:
     "201":
       description: Custom field is created
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/CustomFieldData.yaml
     "400":
@@ -65,7 +65,7 @@ get:
     "200":
       description: Returns a custom fields page
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/PageTokenDtoCustomFieldData.yaml
     "400":

@@ -75,7 +75,7 @@ None.
 
 ### 201 response schema
 
-- **Content-Type:** `*/*`
+- **Content-Type:** `application/json`
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|

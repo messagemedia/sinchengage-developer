@@ -31,13 +31,13 @@ post:
     "200":
       description: Contacts have been added
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/ListData.yaml
     "201":
       description: Created
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/ListData.yaml
     "400":

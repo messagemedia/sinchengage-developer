@@ -20,7 +20,7 @@ get:
     "200":
       description: Returns a single custom field
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/CustomFieldData.yaml
     "400":
@@ -120,7 +120,7 @@ patch:
     "200":
       description: Custom field is updated
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/CustomFieldData.yaml
     "400":

@@ -113,7 +113,7 @@ None.
 
 ### 200 response schema
 
-- **Content-Type:** `*/*`
+- **Content-Type:** `application/json`
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|

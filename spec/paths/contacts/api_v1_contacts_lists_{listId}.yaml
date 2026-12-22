@@ -20,7 +20,7 @@ get:
     "200":
       description: Returns a single contact list
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/ListData.yaml
     "400":
@@ -120,7 +120,7 @@ patch:
     "200":
       description: List is updated
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/ListData.yaml
     "400":
