@@ -25,6 +25,7 @@
 - Support in the header opens in a new tab and shows the new-tab icon. It and the intro contact link now go to the Help Centre home.
 - The intro shows a Contact support link instead of the support email address, which is also removed from `info.contact` in the published OpenAPI file. Delivery Reports, Replies, Dedicated Numbers and Short Trackable Links Reports now link to Contact support too.
 - The intro's Base URI section is now a table of regions, with the URIs as code instead of links. It tells readers to use the URI shown in their account under Settings > API Settings.
+- Redrew the message flow diagram on Messages as an SVG in the Engage style, replacing `message-flow.png`, and gave it descriptive alt text.
 - Rewrote the intro's Credentials section to say who can create an API key and where, with a link to the Creating new API credentials guide.
 - Replaced emoji warnings with "Warning:" and "Important:" paragraphs, which show as callouts.
 - Delivery Reports: the nested field list is now prose, with separate Delivery report statuses and Delivery report error codes sections.
@@ -54,8 +55,10 @@ The docs used ReDoc's default look, which was dated and did not match the produc
 - `web/theme.css` (new; also holds the styles that were inline in `web/index.html`)
 - `web/docs-ui.js` (new)
 - `web/logo-one-line.svg` (new)
+- `web/message-flow.svg` (new; replaces `web/message-flow.png`)
 - `web/fonts/` (new)
 - `scripts/copy-assets.mjs`
+- `scripts/copy-docs.mjs`, `scripts/generate-llms-txt.mjs` (comments only)
 - `scripts/add-doc-variants.mjs` (code block relabelling, Request samples)
 - `spec/openapi.yaml`
 - `spec/paths/messages/v1_messages.yaml`
@@ -63,6 +66,7 @@ The docs used ReDoc's default look, which was dated and did not match the produc
 - `spec/paths/replies/v1_replies.yaml`
 - `docs/api/source-address/index.md`
 - `docs/api/messages/send-messages.md`
+- `docs/api/messages/index.md`
 - `docs/api/delivery-reports/index.md`
 - `docs/api/delivery-reports/check-delivery-reports.md`
 - `docs/api/webhooks-management/create-webhook.md`

@@ -8,7 +8,7 @@ The Sinch Messages API provides a number of endpoints for building powerful two-
 
 * Replies - Messages sent from a handset to an application. These messages are typically a reply to a previously sent message.
 
-![Message Flow](./message-flow.png)
+![Your app exchanges requests and updates with the Sinch Engage API. The API sends messages to the handset, and delivery reports and replies come back to the API.](./message-flow.svg)
 
 ## Base URLs
 

@@ -100,7 +100,7 @@ function resolveLinkUrl(linkPath, errors) {
 const MARKDOWN_LINK = /(!?\[[^\]]*\]\()([^)\s]+)(\s+"[^"]*")?(\))/g;
 
 // docs/**/*.md is full of page-relative links ("send-messages.md",
-// "../index.md") and image refs ("./message-flow.png") that only resolve
+// "../index.md") and image refs ("./message-flow.svg") that only resolve
 // correctly next to their own file. Once a page is inlined into the single
 // flat llms-full.txt, that relative context is gone, so every such link/image
 // must be rewritten to a fully-qualified URL anchored to the *source* page's

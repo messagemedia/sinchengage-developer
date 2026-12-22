@@ -369,7 +369,7 @@ tags:
 
       * Replies - Messages sent from a handset to an application. These messages are typically a reply to a previously sent message.
 
-      ![Message Flow](./message-flow.png)
+      ![Your app exchanges requests and updates with the Sinch Engage API. The API sends messages to the handset, and delivery reports and replies come back to the API.](./message-flow.svg)
 
       Send a message type: [SMS](#tag/Messages/operation/SendSMS), [MMS](#tag/Messages/operation/SendMMS), [text-to-speech](#tag/Messages/operation/SendTTS) or [RCS](#tag/Messages/operation/SendRCS). To send several types in one request, use [Send messages](#tag/Messages/operation/SendMessages).
   - name: Source Address

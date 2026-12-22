@@ -105,7 +105,7 @@ Static assets and the Handlebars HTML template used by `redocly build-docs`.
 | `/web/logo-one-line.svg` | Official one-line logo shown in the site header. |
 | `/web/logo.png`, `/web/logo.svg` | Stacked logo (`x-logo` in the spec points at `./logo.png`; hidden on the page because the header has the logo). |
 | `/web/favicon.png` | Favicon linked from the template. |
-| `/web/message-flow.png` | Image referenced from the API description. |
+| `/web/message-flow.svg` | Image referenced from the API description. |
 
 ### `/docs`
 Human- and LLM-readable Markdown mirror of the API reference. `scripts/copy-docs.mjs`
@@ -153,7 +153,7 @@ by `web/index.html`; its styles are in `web/theme.css`):
 `web_deploy/docs/**` during `npm run build` (and copies `web/llm-actions.js` into
 `web_deploy/`), so the published site serves, for example,
 `https://developers.app.sinch.com/docs/api/webhooks-management/create-webhook.md`.
-Images a page references with a relative path (such as `./message-flow.png`, which ReDoc
+Images a page references with a relative path (such as `./message-flow.svg`, which ReDoc
 resolves at the site root) are copied next to the published Markdown, so the same link
 works in both places.
 
