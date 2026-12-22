@@ -11,7 +11,7 @@
 ## What Changed
 
 - Applied the Sinch Brand Design System's Engage theme: Host Grotesk and DM Mono (self-hosted), Engage green intro panel, blue links and buttons, brand neutrals.
-- Added a sticky header with the logo, main links and a Get started button.
+- Added a sticky header with the logo, main links and a Get started button, which opens in a new tab.
 - Replaced the full-height dark right column with a white page and dark, rounded sample cards.
 - Tightened the sidebar and moved HTTP methods to coloured text on the right.
 - Added four quick-start cards to the intro: Authenticate, Send a message, Set up webhooks, Build with AI.
