@@ -1,6 +1,6 @@
 /*
   Additions to the ReDoc page that its theme and template cannot express:
-  quick-start cards in the intro panel, callout styling for notes and warnings, a readable label for the support link,
+  quick-start cards in the intro panel, callout styling for notes and warnings, the support links,
   a Cmd/Ctrl+K (or "/") shortcut for the sidebar search, and correct deep-link
   scrolling below the header.
 
@@ -47,6 +47,8 @@
     });
   }
 
+  var CONTACT_SUPPORT_URL = 'https://support.app.sinch.com/hc/en-us/articles/10765297401999-Contact-support';
+
   function enhance() {
     markCallouts();
     var info = document.querySelector('.api-info');
@@ -59,7 +61,14 @@
     // ReDoc prints the contact URL as its own link text.
     info.querySelectorAll('a[href^="https://support."]').forEach(function (link) {
       if (link.textContent === link.getAttribute('href')) {
-        link.textContent = 'Developer guides';
+        link.textContent = 'Help Centre';
+        // OpenAPI allows one contact URL, so add the contact form link here.
+        var item = link.parentElement;
+        item.firstChild.textContent = ''; // ReDoc's "URL: " prefix
+        var contact = item.cloneNode(true);
+        contact.querySelector('a').href = CONTACT_SUPPORT_URL;
+        contact.querySelector('a').textContent = 'Contact support';
+        item.before(contact, ' ');
       }
     });
   }
