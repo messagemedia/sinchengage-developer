@@ -11,6 +11,7 @@
 ## What Changed
 
 - Redrew the message flow diagram on Messages as an SVG in the Sinch Engage style, using the official logo and icons.
+- Centred the diagram in the text column.
 - Replaced the "Message Flow" alt text with a description of the flow.
 - Removed `message-flow.png`, so its published URLs stop working.
 
@@ -31,6 +32,7 @@ The PNG was blurry and didn't match the redesigned docs.
 ### Source
 - `web/message-flow.svg` (new)
 - `web/message-flow.png` (removed)
+- `web/theme.css`
 - `spec/openapi.yaml`
 - `docs/api/messages/index.md`
 - `scripts/copy-assets.mjs`

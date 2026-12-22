@@ -269,6 +269,11 @@ button:focus-visible,
 .api-content [data-section-id] pre:not(td pre, .react-tabs__tab-panel pre) {
   border-radius: var(--radius-md);
 }
+/* Diagrams in descriptions */
+.api-content p > img:only-child {
+  display: block;
+  margin: 24px auto;
+}
 /* Response rows. ReDoc sets the button's colour by status (see
    colors.responses in redocly.yaml), so the border is derived from it. */
 .api-content button:has(> strong) {
