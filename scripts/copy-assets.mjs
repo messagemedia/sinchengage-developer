@@ -14,7 +14,7 @@ const ASSETS = [
   'logo.png',
   'logo.svg',
   'logo-one-line.svg',
-  'message-flow.png',
+  'message-flow.svg',
   'theme.css',
   'docs-ui.js',
   'fonts/host-grotesk-latin.woff2',
