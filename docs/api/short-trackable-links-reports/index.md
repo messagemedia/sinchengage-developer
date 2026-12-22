@@ -4,7 +4,7 @@ Short Trackable Links is a feature available to [Messaging API](https://support.
 
 The reporting API has endpoints specific to this feature, allowing users to obtain details regarding the number of click-throughs on each URL.
 
-To enable this feature on your account, contact your account manager or contact support on [support@app.sinch.com](mailto:support@app.sinch.com).
+To enable this feature on your account, contact your account manager or [contact support](https://support.app.sinch.com/hc/en-us/articles/10765297401999-Contact-support).
 
 To learn more about the benefits of the Short Trackable Links feature, [visit our feature page](https://support.app.sinch.com/hc/en-us/articles/10525004171919-Short-Trackable-Links-URL-shortener).
 

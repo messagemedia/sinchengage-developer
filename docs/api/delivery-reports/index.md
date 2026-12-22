@@ -2,7 +2,7 @@
 
 If a callback URL is specified in the submit message request, then changes to the message status, replies received in response to the message or delivery reports received for the message will be pushed via a HTTP POST request. An alternative to delivery reports via a callback URL is custom webhooks using the [Webhooks Management](../webhooks-management/index.md) API.
 
-Polling via the endpoints below is an alternative to push. Prefer webhooks when possible. Delivery reports may carry an additional charge; contact your Account Manager or Support (`support@app.sinch.com`). Entity retention is 45 days.
+Polling via the endpoints below is an alternative to push. Prefer webhooks when possible. Delivery reports may carry an additional charge; contact your Account Manager or [contact support](https://support.app.sinch.com/hc/en-us/articles/10765297401999-Contact-support). Entity retention is 45 days.
 
 ## Base URLs
 
@@ -34,7 +34,7 @@ If a callback URL is specified in the submit message request, then changes to th
 
 All notifications are JSON encoded and the request expects to receive a response in the HTTP 200 range. If a valid response isn't received the request will be retried in an exponentially backing off fashion.
 
-Delivery Reports may carry an additional charge. For pricing, please contact your Account Manager or Support Team (<support@app.sinch.com>).
+Delivery Reports may carry an additional charge. For pricing, please contact your Account Manager or [contact support](https://support.app.sinch.com/hc/en-us/articles/10765297401999-Contact-support).
 
 To include billing units in your delivery receipts via Webhooks, ensure that the switch "Enable billing units in Delivery Reports and Callbacks" is enabled in the API settings of your account.
 

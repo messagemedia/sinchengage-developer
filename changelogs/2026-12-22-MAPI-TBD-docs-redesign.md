@@ -23,7 +23,7 @@
 - Operations without a request body (such as Check delivery reports and most Email2SMS operations) now open on a readable Request tab instead of cURL. Operations with a body still open on Payload. HTML only; not in the published OpenAPI file.
 - Example pickers in the request and response samples are now full-width light fields.
 - Support in the header opens in a new tab and shows the new-tab icon. It and the intro contact link now go to the Help Centre home.
-- The intro shows a Contact support link instead of the support email address, which is also removed from `info.contact` in the published OpenAPI file.
+- The intro shows a Contact support link instead of the support email address, which is also removed from `info.contact` in the published OpenAPI file. Delivery Reports, Replies, Dedicated Numbers and Short Trackable Links Reports now link to Contact support too.
 - Rewrote the intro's Credentials section to say who can create an API key and where, with a link to the Creating new API credentials guide.
 - Replaced emoji warnings with "Warning:" and "Important:" paragraphs, which show as callouts.
 - Delivery Reports: the nested field list is now prose, with separate Delivery report statuses and Delivery report error codes sections.
@@ -41,6 +41,7 @@ The docs used ReDoc's default look, which was dated and did not match the produc
 - `spec/openapi.yaml`
 - `spec/paths/messages`
 - `spec/paths/webhooks`
+- `spec/paths/replies`
 - `docs/api`
 - `scripts`
 - `changelogs`
@@ -58,11 +59,15 @@ The docs used ReDoc's default look, which was dated and did not match the produc
 - `spec/openapi.yaml`
 - `spec/paths/messages/v1_messages.yaml`
 - `spec/paths/webhooks/v1_webhooks_messages.yaml`
+- `spec/paths/replies/v1_replies.yaml`
 - `docs/api/source-address/index.md`
 - `docs/api/messages/send-messages.md`
 - `docs/api/delivery-reports/index.md`
 - `docs/api/delivery-reports/check-delivery-reports.md`
 - `docs/api/webhooks-management/create-webhook.md`
+- `docs/api/replies/check-replies.md`
+- `docs/api/dedicated-numbers/index.md`
+- `docs/api/short-trackable-links-reports/index.md`
 - `README.md`
 
 ### Config / Dependencies

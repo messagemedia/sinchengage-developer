@@ -174,7 +174,7 @@ console.log(result.replies);
 
 Check for any replies that have been received.
 
-Replies are messages that have been sent from a handset in response to a message sent by an application or messages that have been sent from a handset to a inbound number associated with an account, known as a dedicated inbound number (contact <support@app.sinch.com> for more information on dedicated inbound numbers).
+Replies are messages that have been sent from a handset in response to a message sent by an application or messages that have been sent from a handset to a inbound number associated with an account, known as a dedicated inbound number ([contact support](https://support.app.sinch.com/hc/en-us/articles/10765297401999-Contact-support) for more information on dedicated inbound numbers).
 
 Each request to the check replies endpoint will return any replies received that have not yet been confirmed using the confirm replies endpoint. A response from the check replies endpoint will have the following structure:
 
