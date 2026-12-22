@@ -1,7 +1,8 @@
 // Adds docs-only "Send <type>" operations (see spec/doc-variants/message-types.yaml)
 // to the ReDoc HTML build. Reads .tmp/openapi.injected.yaml, writes
 // .tmp/openapi.docs.yaml. The published spec is NOT modified.
-// Also relabels code blocks in descriptions so ReDoc can highlight them.
+// Also relabels code blocks in descriptions so ReDoc can highlight them, and
+// gives operations without a request body a plain HTTP request sample.
 //
 // Usage: node scripts/add-doc-variants.mjs [--config <path>]
 import fs from 'node:fs';
@@ -91,6 +92,51 @@ function relabelCodeBlocks(node) {
       relabelCodeBlocks(value);
     }
   }
+}
+
+// ReDoc shows a readable "Payload" tab first, but only for operations with a
+// request body. Without one the first tab was cURL, so put the plain HTTP request
+// there instead. Values in {braces} are placeholders; optional parameters are
+// left out.
+function addRequestSamples(spec) {
+  const deref = (o) =>
+    o?.$ref
+      ? o.$ref.slice(2).split('/').reduce((node, key) => node[key.replace(/~1/g, '/').replace(/~0/g, '~')], spec)
+      : o;
+  const host = new URL(spec.servers[0].url).host;
+  let count = 0;
+  for (const [pathKey, item] of Object.entries(spec.paths)) {
+    for (const method of ['get', 'post', 'put', 'patch', 'delete']) {
+      const op = item[method];
+      if (!op || op.requestBody) continue;
+
+      const params = [...(item.parameters ?? []), ...(op.parameters ?? [])].map(deref).filter((p) => p.required);
+      // An object in the query is sent as one parameter per property (OpenAPI's
+      // default "form" style), so list its required properties, not its own name.
+      const query = params
+        .filter((p) => p.in === 'query')
+        .flatMap((p) => {
+          const schema = deref(p.schema);
+          return schema?.type === 'object' ? (schema.required ?? []) : [p.name];
+        })
+        .map((name) => `${name}={${name}}`)
+        .join('&');
+      const returnsJson = Object.values(op.responses ?? {}).some((r) => deref(r)?.content?.['application/json']);
+      const source = [
+        `${method.toUpperCase()} ${pathKey}${query ? `?${query}` : ''} HTTP/1.1`,
+        `Host: ${host}`,
+        ...(returnsJson ? ['Accept: application/json'] : []),
+        'Authorization: Basic {base64(api_key:api_secret)}',
+        ...params
+          .filter((p) => p.in === 'header' && !/^(accept|authorization)$/i.test(p.name))
+          .map((p) => `${p.name}: {${p.name}}`),
+      ].join('\n');
+
+      op['x-codeSamples'] = [{ lang: 'http', label: 'Request', source }, ...(op['x-codeSamples'] ?? [])];
+      count += 1;
+    }
+  }
+  return count;
 }
 
 function main() {
@@ -226,9 +272,11 @@ function main() {
   if (!inserted) fail(['No path tagged "Messages" found to anchor the doc operations']);
   spec.paths = newPaths;
   relabelCodeBlocks(spec);
+  const requestSamples = addRequestSamples(spec);
 
   fs.writeFileSync(OUT_PATH, yaml.dump(spec, { lineWidth: -1, noRefs: true, quotingType: '"' }), 'utf8');
   for (const line of added) console.log(`Added ${line}`);
+  console.log(`Added ${requestSamples} HTTP request sample(s) to operations without a body`);
   console.log(`Wrote ${path.relative(root, OUT_PATH)}`);
 }
 

@@ -88,6 +88,7 @@ The ReDoc page shows four extra operations, **Send SMS**, **Send MMS**, **Send T
 - Config: [`spec/doc-variants/message-types.yaml`](spec/doc-variants/message-types.yaml) (not referenced from `openapi.yaml`). Each entry lists `fields`, `required`, `examples` (keys from the `SendMessages` request examples), `responses` and a description.
 - Script: `scripts/add-doc-variants.mjs` reads `.tmp/openapi.injected.yaml` and writes `.tmp/openapi.docs.yaml`, which `build-docs` renders. Internally the paths are `/v1/messages#sms` etc.; `web/llm-actions.js` hides the `#...` suffix on the page.
 - The same script relabels `json` and `plain` code blocks in descriptions so ReDoc can highlight them. Keep writing `json` and `plain` (for HTTP requests) in the spec.
+- It also adds a **Request** sample (the plain HTTP request) as the first tab on operations with no request body, where ReDoc has no **Payload** tab to show. It is generated from the path, method and required parameters.
 - To add a field or example: add the field to `components/schemas/Message.yaml` or the example to `spec/paths/messages/v1_messages.yaml` first, then list it in the config for the types that accept it.
 - The build fails (exit 1, with a message) if the config names a field, example or response that does not exist in the source operation, a required field that is not listed in `fields`, a duplicate `operationId`, or a missing Markdown file.
 

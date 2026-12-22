@@ -20,6 +20,7 @@
 - Code blocks in descriptions are now highlighted in the same colours as the request and response samples.
 - Response rows use the brand status colours, and paragraphs starting "Note:" or "Warning:" show as callouts.
 - Declared UTF-8 in the page, so dashes display correctly on servers that don't send a charset.
+- Operations without a request body (such as Check delivery reports and most Email2SMS operations) now open on a readable Request tab instead of cURL. Operations with a body still open on Payload. HTML only; not in the published OpenAPI file.
 - Example pickers in the request and response samples are now full-width light fields.
 - Support in the header opens in a new tab and shows the new-tab icon.
 - Replaced emoji warnings with "Warning:" and "Important:" paragraphs, which show as callouts.
@@ -50,7 +51,7 @@ The docs used ReDoc's default look, which was dated and did not match the produc
 - `web/logo-one-line.svg` (new)
 - `web/fonts/` (new)
 - `scripts/copy-assets.mjs`
-- `scripts/add-doc-variants.mjs` (code block relabelling)
+- `scripts/add-doc-variants.mjs` (code block relabelling, Request samples)
 - `spec/openapi.yaml`
 - `spec/paths/messages/v1_messages.yaml`
 - `spec/paths/webhooks/v1_webhooks_messages.yaml`
