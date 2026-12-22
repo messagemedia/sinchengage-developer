@@ -1,5 +1,6 @@
 required:
   - channelId
+  - subscriptionState
   - type
 type: object
 properties:
@@ -16,7 +17,7 @@ properties:
       - WHATSAPP
   subscriptionState:
     type: string
-    description: Subscription state
+    description: "Subscription state. Required: the API rejects a channel without it."
     example: UNSUBSCRIBED
     enum:
       - SUBSCRIBED

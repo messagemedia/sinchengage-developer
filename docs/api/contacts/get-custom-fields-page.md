@@ -28,18 +28,12 @@ None.
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `request` | object | Yes | Pagination and filter options for the custom fields page (page tokens, page size, and related filters).<br> |
-
-#### `request` fields
-
-| Property | Type | Required | Description |
-|----------|------|----------|-------------|
-| `nextPageToken` | string | No |  |
-| `prevPageToken` | string | No |  |
-| `pageSize` | integer (int32); maximum: 1000 | No |  |
-| `customFieldIds` | array of string (uuid) | No |  |
-| `label` | string | No |  |
-| `mergeTag` | string | No |  |
+| `pageSize` | integer (int32); maximum: 1000 | No | Number of items per page. Maximum 1000. |
+| `nextPageToken` | string | No | Token from a previous response's nextPageToken, to get the next page. |
+| `prevPageToken` | string | No | Token from a previous response's prevPageToken, to get the previous page. |
+| `customFieldIds` | array of string (uuid) | No | Only return these custom fields (UUIDs). |
+| `label` | string | No | Only return custom fields with this label. |
+| `mergeTag` | string | No | Only return the custom field with this merge tag. |
 
 ### Header parameters
 
@@ -67,7 +61,7 @@ None.
 
 ### 200 response schema
 
-- **Content-Type:** `*/*`
+- **Content-Type:** `application/json`
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|

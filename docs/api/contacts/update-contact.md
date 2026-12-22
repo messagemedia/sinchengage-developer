@@ -113,7 +113,7 @@ None.
 
 ### 200 response schema
 
-- **Content-Type:** `*/*`
+- **Content-Type:** `application/json`
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
@@ -124,6 +124,7 @@ None.
 | `lastName` | string | Yes | Contact last name |
 | `fullName` | string | Yes | Contact full name |
 | `alias` | string | Yes | Contact alias |
+| `email` | string | No | Contact email address. Empty when not set. |
 | `dateOfBirth` | string (date) | No | Date of birth |
 | `country` | string | Yes | Country |
 | `state` | string | Yes | State |

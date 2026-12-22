@@ -20,9 +20,10 @@ get:
     "200":
       description: Returns a single contact
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/ContactData.yaml
+          example: {"id": "6f1c2a9e-3b7d-4e8a-9c21-5d0b7e4f8a13", "accountId": "ExampleAccount_0001", "vendorId": "MessageMedia", "firstName": "Jane", "lastName": "Example", "fullName": "Jane Example", "alias": "jane-example", "dateOfBirth": "1990-01-02", "country": "au", "state": "NSW", "location": "Example Street", "note": "Example note", "email": "", "createdDate": "2026-12-22T03:51:49.104Z", "lastModifiedDate": "2026-12-22T03:51:49.580Z", "customFields": [{"id": "0b9e3f7a-2c4d-4e5f-8a6b-7c8d9e0f1a2b", "mergeTag": "example_field", "value": "Example value", "type": "TEXT"}], "channels": [{"channelId": "+61491570156", "type": "SMS", "subscriptionState": "UNSUBSCRIBED"}], "lists": [{"id": "3d2c1b0a-9f8e-4d7c-8b6a-5f4e3d2c1b0a", "name": "Example list"}]}
     "400":
       $ref: ../../components/responses/BadRequest.yaml
     "401":
@@ -120,9 +121,10 @@ patch:
     "200":
       description: Contact is updated
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/ContactData.yaml
+          example: {"id": "6f1c2a9e-3b7d-4e8a-9c21-5d0b7e4f8a13", "accountId": "ExampleAccount_0001", "vendorId": "MessageMedia", "firstName": "Jane", "lastName": "Example", "fullName": "Jane Example", "alias": "jane-example", "dateOfBirth": "1990-01-02", "country": "au", "state": "NSW", "location": "Example Street", "note": "Example note", "email": "", "createdDate": "2026-12-22T03:51:49.104Z", "lastModifiedDate": "2026-12-22T03:51:49.580Z", "customFields": [{"id": "0b9e3f7a-2c4d-4e5f-8a6b-7c8d9e0f1a2b", "mergeTag": "example_field", "value": "Example value", "type": "TEXT"}], "channels": [{"channelId": "+61491570156", "type": "SMS", "subscriptionState": "UNSUBSCRIBED"}], "lists": [{"id": "3d2c1b0a-9f8e-4d7c-8b6a-5f4e3d2c1b0a", "name": "Example list"}]}
     "400":
       $ref: ../../components/responses/BadRequest.yaml
     "401":

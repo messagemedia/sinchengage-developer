@@ -1,6 +1,5 @@
 required:
   - accountId
-  - alias
   - createdDate
   - id
   - lastModifiedDate
@@ -25,7 +24,7 @@ properties:
     example: My group
   alias:
     type: string
-    description: List alias
+    description: List alias. Omitted when not set.
     example: VIP group
   createdDate:
     type: string

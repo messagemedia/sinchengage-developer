@@ -65,6 +65,9 @@ properties:
     type: string
     description: Note
     example: Note
+  email:
+    type: string
+    description: Contact email address. Empty when not set.
   createdDate:
     type: string
     description: Create date

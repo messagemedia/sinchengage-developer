@@ -74,7 +74,7 @@ None.
 
 ### 200 response schema
 
-- **Content-Type:** `*/*`
+- **Content-Type:** `application/json`
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
@@ -82,7 +82,7 @@ None.
 | `accountId` | string | Yes | Account id |
 | `vendorId` | string | Yes | Vendor id |
 | `name` | string | Yes | List name |
-| `alias` | string | Yes | List alias |
+| `alias` | string | No | List alias. Omitted when not set. |
 | `createdDate` | string (date-time) | Yes | Create date |
 | `lastModifiedDate` | string (date-time) | Yes | Last modified date |
 

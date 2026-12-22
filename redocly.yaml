@@ -25,6 +25,17 @@ rules:
   no-invalid-parameter-examples: error
   no-server-trailing-slash: error
   no-path-trailing-slash: error
+  # ReDoc only shows samples for JSON content types, so a wildcard such as "*/*"
+  # hides the response. Add a type here if an endpoint really uses another one.
+  request-mime-type:
+    severity: error
+    allowedValues:
+      - application/json
+  response-mime-type:
+    severity: error
+    allowedValues:
+      - application/json
+      - application/json;charset=UTF-8 # Dedicated Numbers
 
 openapi:
   # ReDoc download controls — both files are published next to index.html on Pages.

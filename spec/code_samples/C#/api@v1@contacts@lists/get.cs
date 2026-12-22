@@ -11,7 +11,7 @@ class Program
         var apiKey = "YOUR_API_KEY";
         var apiSecret = "YOUR_API_SECRET";
         var apiHost = "YOUR_API_HOST"; // Set YOUR_API_HOST to the regional host from the servers section in the docs
-        var request = "YOUR_REQUEST";
+        var pageSize = "50";
 
         // HMAC authentication is also supported instead of Basic
         using var client = new HttpClient();
@@ -19,7 +19,7 @@ class Program
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", credentials);
         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-        var url = $"{apiHost}/api/v1/contacts/lists?request={request}";
+        var url = $"{apiHost}/api/v1/contacts/lists?pageSize={pageSize}";
         using var response = await client.GetAsync(url);
         Console.WriteLine((int)response.StatusCode);
         Console.WriteLine(await response.Content.ReadAsStringAsync());

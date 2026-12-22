@@ -28,18 +28,13 @@ post:
         format: uuid
         example: 4a03d2d8-1f85-463f-bdb4-2891c17258a7
   responses:
-    "200":
-      description: Contacts have been added
-      content:
-        "*/*":
-          schema:
-            $ref: ../../components/schemas/contacts/ListData.yaml
     "201":
-      description: Created
+      description: Contact added to the list. Returned for a new member and when re-adding a removed member.
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/ListData.yaml
+          example: {"id": "5c4b3a29-1807-4f6e-9d8c-7b6a5f4e3d2c", "accountId": "ExampleAccount_0001", "vendorId": "MessageMedia", "name": "Example list", "alias": "example-list", "createdDate": "2026-12-22T03:51:42.430Z", "lastModifiedDate": "2026-12-22T03:51:42.862Z"}
     "400":
       $ref: ../../components/responses/BadRequest.yaml
     "401":

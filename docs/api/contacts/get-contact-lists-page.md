@@ -28,18 +28,12 @@ None.
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `request` | object | Yes | Pagination and filter options for the contact lists page (page tokens, page size, and related filters).<br> |
-
-#### `request` fields
-
-| Property | Type | Required | Description |
-|----------|------|----------|-------------|
-| `nextPageToken` | string | No |  |
-| `prevPageToken` | string | No |  |
-| `pageSize` | integer (int32); maximum: 1000 | No |  |
-| `listIds` | array of string (uuid) | No |  |
-| `alias` | string | No |  |
-| `name` | string | No |  |
+| `pageSize` | integer (int32); maximum: 1000 | No | Number of items per page. Maximum 1000. |
+| `nextPageToken` | string | No | Token from a previous response's nextPageToken, to get the next page. |
+| `prevPageToken` | string | No | Token from a previous response's prevPageToken, to get the previous page. |
+| `listIds` | array of string (uuid) | No | Only return these contact lists (UUIDs). |
+| `alias` | string | No | Only return the contact list with this alias. |
+| `name` | string | No | Only return contact lists with this name. |
 
 ### Header parameters
 
@@ -67,7 +61,7 @@ None.
 
 ### 200 response schema
 
-- **Content-Type:** `*/*`
+- **Content-Type:** `application/json`
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
@@ -76,7 +70,7 @@ None.
 | `content[].accountId` | string | Yes | Account id |
 | `content[].vendorId` | string | Yes | Vendor id |
 | `content[].name` | string | Yes | List name |
-| `content[].alias` | string | Yes | List alias |
+| `content[].alias` | string | No | List alias. Omitted when not set. |
 | `content[].createdDate` | string (date-time) | Yes | Create date |
 | `content[].lastModifiedDate` | string (date-time) | Yes | Last modified date |
 | `nextPageToken` | string | No | Pagination token to retrieve the next page |

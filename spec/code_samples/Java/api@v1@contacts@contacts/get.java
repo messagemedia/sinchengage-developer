@@ -10,11 +10,11 @@ public class Sample {
         String apiKey = "YOUR_API_KEY";
         String apiSecret = "YOUR_API_SECRET";
         String apiHost = "YOUR_API_HOST"; // Set YOUR_API_HOST to the regional host from the servers section in the docs
-        String request = "YOUR_REQUEST";
+        String pageSize = "50";
 
         // HMAC authentication is also supported instead of Basic
         String auth = Base64.getEncoder().encodeToString((apiKey + ":" + apiSecret).getBytes(StandardCharsets.UTF_8));
-        String url = apiHost + "/api/v1/contacts/contacts" + "?" + "request=" + request;
+        String url = apiHost + "/api/v1/contacts/contacts" + "?" + "pageSize=" + pageSize;
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest.Builder builder = HttpRequest.newBuilder()
             .uri(URI.create(url))

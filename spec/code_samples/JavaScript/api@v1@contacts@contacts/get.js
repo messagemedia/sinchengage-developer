@@ -1,12 +1,12 @@
 const apiKey = 'YOUR_API_KEY';
 const apiSecret = 'YOUR_API_SECRET';
 const apiHost = 'YOUR_API_HOST'; // Set YOUR_API_HOST to the regional host from the servers section in the docs
-const request = 'YOUR_REQUEST';
+const pageSize = 50;
 
 // HMAC authentication is also supported instead of Basic
 const auth = Buffer.from(`${apiKey}:${apiSecret}`).toString('base64');
 
-const response = await fetch(`${apiHost}/api/v1/contacts/contacts?request=${request}`, {
+const response = await fetch(`${apiHost}/api/v1/contacts/contacts?pageSize=${pageSize}`, {
   method: 'GET',
   headers: {
     Authorization: `Basic ${auth}`,

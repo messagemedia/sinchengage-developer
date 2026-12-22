@@ -52,7 +52,7 @@ None.
 | `channels` | array of object | Yes | Contact channels |
 | `channels[].channelId` | string | Yes | Contact channel id (in case phone number - in E164 international format) |
 | `channels[].type` | string; enum: `SMS`, `WHATSAPP` | Yes | Contact channel type |
-| `channels[].subscriptionState` | string; enum: `SUBSCRIBED`, `UNSUBSCRIBED` | No | Subscription state |
+| `channels[].subscriptionState` | string; enum: `SUBSCRIBED`, `UNSUBSCRIBED` | Yes | Subscription state. Required: the API rejects a channel without it. |
 | `lists` | array of object | No | Contact lists |
 | `lists[].id` | string (uuid) | Yes | List id in UUID format |
 | `customFields` | array of object | No | Contact custom fields |
@@ -110,7 +110,7 @@ None.
 
 ### 201 response schema
 
-- **Content-Type:** `*/*`
+- **Content-Type:** `application/json`
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
@@ -121,6 +121,7 @@ None.
 | `lastName` | string | Yes | Contact last name |
 | `fullName` | string | Yes | Contact full name |
 | `alias` | string | Yes | Contact alias |
+| `email` | string | No | Contact email address. Empty when not set. |
 | `dateOfBirth` | string (date) | No | Date of birth |
 | `country` | string | Yes | Country |
 | `state` | string | Yes | State |

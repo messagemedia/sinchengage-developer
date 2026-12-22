@@ -20,9 +20,10 @@ post:
     "201":
       description: Custom field is created
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/CustomFieldData.yaml
+          example: {"id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d", "accountId": "ExampleAccount_0001", "vendorId": "MessageMedia", "label": "Example field", "mergeTag": "example_field", "maxLength": 30, "type": "TEXT", "createdDate": "2026-12-22T03:51:38.204Z", "lastModifiedDate": "2026-12-22T03:51:42.063Z"}
     "400":
       $ref: ../../components/responses/BadRequest.yaml
     "401":
@@ -53,21 +54,44 @@ get:
   description: Retrieves a paginated list of custom fields.
   operationId: getCustomFieldsPage
   parameters:
-    - name: request
+    - name: pageSize
       in: query
-      required: true
-      description: >
-        Pagination and filter options for the custom fields page (page tokens,
-        page size, and related filters).
-      schema:
-        $ref: ../../components/schemas/contacts/GetCustomFieldsRequest.yaml
+      required: false
+      description: "Number of items per page. Maximum 1000."
+      schema: {"type": "integer", "format": "int32", "maximum": 1000}
+    - name: nextPageToken
+      in: query
+      required: false
+      description: "Token from a previous response's nextPageToken, to get the next page."
+      schema: {"type": "string"}
+    - name: prevPageToken
+      in: query
+      required: false
+      description: "Token from a previous response's prevPageToken, to get the previous page."
+      schema: {"type": "string"}
+    - name: customFieldIds
+      in: query
+      required: false
+      description: "Only return these custom fields (UUIDs)."
+      schema: {"type": "array", "items": {"type": "string", "format": "uuid"}}
+    - name: label
+      in: query
+      required: false
+      description: "Only return custom fields with this label."
+      schema: {"type": "string"}
+    - name: mergeTag
+      in: query
+      required: false
+      description: "Only return the custom field with this merge tag."
+      schema: {"type": "string"}
   responses:
     "200":
       description: Returns a custom fields page
       content:
-        "*/*":
+        application/json:
           schema:
             $ref: ../../components/schemas/contacts/PageTokenDtoCustomFieldData.yaml
+          example: {"content": [{"id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d", "accountId": "ExampleAccount_0001", "vendorId": "MessageMedia", "label": "Example field", "mergeTag": "example_field", "maxLength": 30, "type": "TEXT", "createdDate": "2026-12-22T03:51:38.204Z", "lastModifiedDate": "2026-12-22T03:51:42.063Z"}], "nextPageToken": "eyJwYWdlIjoyfQ", "prevPageToken": "eyJwYWdlIjoxfQ", "totalElements": 1}
     "400":
       $ref: ../../components/responses/BadRequest.yaml
     "401":
