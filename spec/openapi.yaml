@@ -25,17 +25,20 @@ info:
 
 
     # Base URI
-      
-    The API uses the following base URI
+
+    Your base URI depends on the region your account is in. To find yours, go
+    to **Settings > API Settings** in Sinch Engage and use the URI shown there.
 
 
-    For EU instance please use https://eu.app.api.sinch.com
+    | Region | Base URI |
 
+    |---|---|
 
-    For APAC instance, use https://au.app.api.sinch.com
+    | EU | `https://eu.app.api.sinch.com` |
 
+    | APAC | `https://au.app.api.sinch.com` |
 
-    For US instance, use https://us.app.api.sinch.com
+    | US | `https://us.app.api.sinch.com` |
 
 
     # Credentials
