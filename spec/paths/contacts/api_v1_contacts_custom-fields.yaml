@@ -72,7 +72,7 @@ get:
     - name: customFieldIds
       in: query
       required: false
-      description: "Only return these custom fields (UUIDs). Only a single value has been tested against the live API."
+      description: "Only return these custom fields (UUIDs)."
       schema: {"type": "array", "items": {"type": "string", "format": "uuid"}}
     - name: label
       in: query

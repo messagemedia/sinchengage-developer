@@ -31,7 +31,7 @@ None.
 | `pageSize` | integer (int32); maximum: 1000 | No | Number of items per page. Maximum 1000. |
 | `nextPageToken` | string | No | Token from a previous response's nextPageToken, to get the next page. |
 | `prevPageToken` | string | No | Token from a previous response's prevPageToken, to get the previous page. |
-| `customFieldIds` | array of string (uuid) | No | Only return these custom fields (UUIDs). Only a single value has been tested against the live API. |
+| `customFieldIds` | array of string (uuid) | No | Only return these custom fields (UUIDs). |
 | `label` | string | No | Only return custom fields with this label. |
 | `mergeTag` | string | No | Only return the custom field with this merge tag. |
 

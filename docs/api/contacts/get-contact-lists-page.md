@@ -31,7 +31,7 @@ None.
 | `pageSize` | integer (int32); maximum: 1000 | No | Number of items per page. Maximum 1000. |
 | `nextPageToken` | string | No | Token from a previous response's nextPageToken, to get the next page. |
 | `prevPageToken` | string | No | Token from a previous response's prevPageToken, to get the previous page. |
-| `listIds` | array of string (uuid) | No | Only return these contact lists (UUIDs). Not tested against the live API. |
+| `listIds` | array of string (uuid) | No | Only return these contact lists (UUIDs). |
 | `alias` | string | No | Only return the contact list with this alias. |
 | `name` | string | No | Only return contact lists with this name. |
 

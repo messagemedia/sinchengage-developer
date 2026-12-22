@@ -72,7 +72,7 @@ get:
     - name: listIds
       in: query
       required: false
-      description: "Only return these contact lists (UUIDs). Not tested against the live API."
+      description: "Only return these contact lists (UUIDs)."
       schema: {"type": "array", "items": {"type": "string", "format": "uuid"}}
     - name: alias
       in: query

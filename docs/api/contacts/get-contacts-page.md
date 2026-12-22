@@ -31,10 +31,10 @@ None.
 | `pageSize` | integer (int32); maximum: 1000 | No | Number of items per page. Maximum 1000. |
 | `nextPageToken` | string | No | Token from a previous response's nextPageToken, to get the next page. |
 | `prevPageToken` | string | No | Token from a previous response's prevPageToken, to get the previous page. |
-| `listIds` | array of string (uuid) | No | Only return contacts in these lists (UUIDs). Only a single value has been tested against the live API. |
-| `contactIds` | array of string (uuid) | No | Only return these contacts (UUIDs). Only a single value has been tested against the live API. |
-| `channelIds` | array of string | No | Only return contacts with these channel IDs. Phone numbers use E.164 format, for example +61491570156 (encode + as %2B). Only a single value has been tested against the live API. |
-| `channelTypes` | array of string; enum: `SMS`, `WHATSAPP`, `GBM`, `INSTAGRAM`, `FACEBOOK`, `EMAIL` | No | Only return contacts with channels of these types. Only a single value has been tested against the live API. |
+| `listIds` | array of string (uuid) | No | Only return contacts in these lists (UUIDs). |
+| `contactIds` | array of string (uuid) | No | Only return these contacts (UUIDs). |
+| `channelIds` | array of string | No | Only return contacts with these channel IDs. Phone numbers use E.164 format, for example +61491570156 (encode + as %2B). |
+| `channelTypes` | array of string; enum: `SMS`, `WHATSAPP`, `GBM`, `INSTAGRAM`, `FACEBOOK`, `EMAIL` | No | Only return contacts with channels of these types. |
 | `channelSubscriptionState` | string; enum: `SUBSCRIBED`, `UNSUBSCRIBED` | No | Only return contacts with this channel subscription state. |
 
 ### Header parameters

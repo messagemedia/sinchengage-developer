@@ -72,22 +72,22 @@ get:
     - name: listIds
       in: query
       required: false
-      description: "Only return contacts in these lists (UUIDs). Only a single value has been tested against the live API."
+      description: "Only return contacts in these lists (UUIDs)."
       schema: {"type": "array", "items": {"type": "string", "format": "uuid"}}
     - name: contactIds
       in: query
       required: false
-      description: "Only return these contacts (UUIDs). Only a single value has been tested against the live API."
+      description: "Only return these contacts (UUIDs)."
       schema: {"type": "array", "items": {"type": "string", "format": "uuid"}}
     - name: channelIds
       in: query
       required: false
-      description: "Only return contacts with these channel IDs. Phone numbers use E.164 format, for example +61491570156 (encode + as %2B). Only a single value has been tested against the live API."
+      description: "Only return contacts with these channel IDs. Phone numbers use E.164 format, for example +61491570156 (encode + as %2B)."
       schema: {"type": "array", "items": {"type": "string"}}
     - name: channelTypes
       in: query
       required: false
-      description: "Only return contacts with channels of these types. Only a single value has been tested against the live API."
+      description: "Only return contacts with channels of these types."
       schema: {"type": "array", "items": {"type": "string", "enum": ["SMS", "WHATSAPP", "GBM", "INSTAGRAM", "FACEBOOK", "EMAIL"]}}
     - name: channelSubscriptionState
       in: query
