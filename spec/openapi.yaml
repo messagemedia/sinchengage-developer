@@ -6,7 +6,7 @@ info:
   contact:
     name: Sinch Engage Support
     email: support@app.sinch.com
-    url: https://support.app.sinch.com/hc/en-us/categories/10516535548943-Sinch-Engage-Developer-Guides
+    url: https://support.app.sinch.com/hc
   license:
     name: Apache 2.0
     url: https://www.apache.org/licenses/LICENSE-2.0.html
@@ -40,11 +40,15 @@ info:
 
 
     # Credentials
-      
-    To access the API, an API key and secret are required.
-      
-    [Sign up for a developer account here to get
-    access](https://support.app.sinch.com/hc/en-us/categories/10516535548943-Sinch-Engage-Developer-Guides)
+
+    To access the API, you need an API key and secret. An account administrator
+    can create them in Sinch Engage under **Settings > API Settings**. Your
+    account must be verified first.
+
+
+    Follow the steps in [Creating new API
+    credentials](https://support.app.sinch.com/hc/en-us/articles/11098727231375-Creating-new-API-credentials).
+    Save the secret when you create it, because it's only shown once.
 
 
     # Features
