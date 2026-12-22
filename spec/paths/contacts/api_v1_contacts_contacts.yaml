@@ -23,6 +23,7 @@ post:
         application/json:
           schema:
             $ref: ../../components/schemas/contacts/ContactData.yaml
+          example: {"id": "6f1c2a9e-3b7d-4e8a-9c21-5d0b7e4f8a13", "accountId": "ExampleAccount_0001", "vendorId": "MessageMedia", "firstName": "Jane", "lastName": "Example", "fullName": "Jane Example", "alias": "jane-example", "dateOfBirth": "1990-01-02", "country": "au", "state": "NSW", "location": "Example Street", "note": "Example note", "email": "", "createdDate": "2026-12-22T03:51:49.104Z", "lastModifiedDate": "2026-12-22T03:51:49.580Z", "customFields": [{"id": "0b9e3f7a-2c4d-4e5f-8a6b-7c8d9e0f1a2b", "mergeTag": "example_field", "value": "Example value", "type": "TEXT"}], "channels": [{"channelId": "+61491570156", "type": "SMS", "subscriptionState": "UNSUBSCRIBED"}], "lists": [{"id": "3d2c1b0a-9f8e-4d7c-8b6a-5f4e3d2c1b0a", "name": "Example list"}]}
     "400":
       $ref: ../../components/responses/BadRequest.yaml
     "401":
@@ -53,14 +54,46 @@ get:
   description: Retrieves a paginated list of contacts.
   operationId: getContactsPage
   parameters:
-    - name: request
+    - name: pageSize
       in: query
-      required: true
-      description: >
-        Pagination and filter options for the contacts page (page tokens, page
-        size, list/contact/channel filters).
-      schema:
-        $ref: ../../components/schemas/contacts/GetContactsRequest.yaml
+      required: false
+      description: "Number of items per page. Maximum 1000."
+      schema: {"type": "integer", "format": "int32", "maximum": 1000}
+    - name: nextPageToken
+      in: query
+      required: false
+      description: "Token from a previous response's nextPageToken, to get the next page."
+      schema: {"type": "string"}
+    - name: prevPageToken
+      in: query
+      required: false
+      description: "Token from a previous response's prevPageToken, to get the previous page."
+      schema: {"type": "string"}
+    - name: listIds
+      in: query
+      required: false
+      description: "Only return contacts in these lists (UUIDs). Only a single value has been tested against the live API."
+      schema: {"type": "array", "items": {"type": "string", "format": "uuid"}}
+    - name: contactIds
+      in: query
+      required: false
+      description: "Only return these contacts (UUIDs). Only a single value has been tested against the live API."
+      schema: {"type": "array", "items": {"type": "string", "format": "uuid"}}
+    - name: channelIds
+      in: query
+      required: false
+      description: "Only return contacts with these channel IDs. Phone numbers use E.164 format, for example +61491570156 (encode + as %2B). Only a single value has been tested against the live API."
+      schema: {"type": "array", "items": {"type": "string"}}
+    - name: channelTypes
+      in: query
+      required: false
+      description: "Only return contacts with channels of these types."
+      schema: {"type": "array", "items": {"type": "string", "enum": ["SMS", "WHATSAPP", "GBM", "INSTAGRAM", "FACEBOOK", "EMAIL"]}}
+    - name: channelSubscriptionState
+      in: query
+      required: false
+      description: "Only return contacts with this channel subscription state."
+      schema: {"type": "string", "enum": ["SUBSCRIBED", "UNSUBSCRIBED"]}
   responses:
     "200":
       description: Returns a contacts page
@@ -68,6 +101,7 @@ get:
         application/json:
           schema:
             $ref: ../../components/schemas/contacts/PageTokenDtoContactData.yaml
+          example: {"content": [{"id": "6f1c2a9e-3b7d-4e8a-9c21-5d0b7e4f8a13", "accountId": "ExampleAccount_0001", "vendorId": "MessageMedia", "firstName": "Jane", "lastName": "Example", "fullName": "Jane Example", "alias": "jane-example", "dateOfBirth": "1990-01-02", "country": "au", "state": "NSW", "location": "Example Street", "note": "Example note", "email": "", "createdDate": "2026-12-22T03:51:49.104Z", "lastModifiedDate": "2026-12-22T03:51:49.580Z", "customFields": [{"id": "0b9e3f7a-2c4d-4e5f-8a6b-7c8d9e0f1a2b", "mergeTag": "example_field", "value": "Example value", "type": "TEXT"}], "channels": [{"channelId": "+61491570156", "type": "SMS", "subscriptionState": "UNSUBSCRIBED"}], "lists": [{"id": "3d2c1b0a-9f8e-4d7c-8b6a-5f4e3d2c1b0a", "name": "Example list"}]}], "nextPageToken": "eyJwYWdlIjoyfQ", "prevPageToken": "eyJwYWdlIjoxfQ", "totalElements": 1}
     "400":
       $ref: ../../components/responses/BadRequest.yaml
     "401":

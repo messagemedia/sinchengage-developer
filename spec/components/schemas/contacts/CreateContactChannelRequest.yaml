@@ -1,5 +1,6 @@
 required:
   - channelId
+  - subscriptionState
   - type
 type: object
 properties:

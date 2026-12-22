@@ -23,6 +23,7 @@ post:
         application/json:
           schema:
             $ref: ../../components/schemas/contacts/ListData.yaml
+          example: {"id": "5c4b3a29-1807-4f6e-9d8c-7b6a5f4e3d2c", "accountId": "ExampleAccount_0001", "vendorId": "MessageMedia", "name": "Example list", "alias": "example-list", "createdDate": "2026-12-22T03:51:42.430Z", "lastModifiedDate": "2026-12-22T03:51:42.862Z"}
     "400":
       $ref: ../../components/responses/BadRequest.yaml
     "401":
@@ -53,14 +54,36 @@ get:
   description: Retrieves a paginated list of contact lists.
   operationId: getContactListsPage
   parameters:
-    - name: request
+    - name: pageSize
       in: query
-      required: true
-      description: >
-        Pagination and filter options for the contact lists page (page tokens,
-        page size, and related filters).
-      schema:
-        $ref: ../../components/schemas/contacts/GetListsRequest.yaml
+      required: false
+      description: "Number of items per page. Maximum 1000."
+      schema: {"type": "integer", "format": "int32", "maximum": 1000}
+    - name: nextPageToken
+      in: query
+      required: false
+      description: "Token from a previous response's nextPageToken, to get the next page."
+      schema: {"type": "string"}
+    - name: prevPageToken
+      in: query
+      required: false
+      description: "Token from a previous response's prevPageToken, to get the previous page."
+      schema: {"type": "string"}
+    - name: listIds
+      in: query
+      required: false
+      description: "Only return these contact lists (UUIDs). Not tested against the live API."
+      schema: {"type": "array", "items": {"type": "string", "format": "uuid"}}
+    - name: alias
+      in: query
+      required: false
+      description: "Only return the contact list with this alias. Only a single value has been tested against the live API."
+      schema: {"type": "string"}
+    - name: name
+      in: query
+      required: false
+      description: "Only return contact lists with this name. Only a single value has been tested against the live API."
+      schema: {"type": "string"}
   responses:
     "200":
       description: Returns a contact lists page
@@ -68,6 +91,7 @@ get:
         application/json:
           schema:
             $ref: ../../components/schemas/contacts/PageTokenDtoListData.yaml
+          example: {"content": [{"id": "5c4b3a29-1807-4f6e-9d8c-7b6a5f4e3d2c", "accountId": "ExampleAccount_0001", "vendorId": "MessageMedia", "name": "Example list", "alias": "example-list", "createdDate": "2026-12-22T03:51:42.430Z", "lastModifiedDate": "2026-12-22T03:51:42.862Z"}], "nextPageToken": "eyJwYWdlIjoyfQ", "prevPageToken": "eyJwYWdlIjoxfQ", "totalElements": 1}
     "400":
       $ref: ../../components/responses/BadRequest.yaml
     "401":

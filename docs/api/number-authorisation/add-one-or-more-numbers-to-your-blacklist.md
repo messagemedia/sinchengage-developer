@@ -9,7 +9,7 @@ Add up to 10 numbers to your account's blacklist in one request.
 | **URL** | `https://eu.app.api.sinch.com/v1/number_authorisation/mt/blacklist` |
 | **Operation ID** | `AddOneOrMoreNumbersToYourBlacklist` |
 | **Authentication** | Basic Auth, HMAC Auth |
-| **Success** | `201` — If all the numbers are already on the blacklist, then a 200 is returned. |
+| **Success** | `200` — Numbers added to the blacklist. Returned for new numbers and for numbers already on the blacklist. |
 | **Required body** | `numbers` |
 
 ### Minimal request
@@ -66,18 +66,18 @@ None.
 
 | Status | Description | Schema |
 |--------|-------------|--------|
-| 201 | If all the numbers are already on the blacklist, then a 200 is returned. | `Addoneormorenumberstoyourblacklistresponse` |
+| 200 | Numbers added to the blacklist. Returned for new numbers and for numbers already on the blacklist. | `Addoneormorenumberstoyourblacklistresponse` |
 | 400 | Bad Request | `400response` |
 | 401 | Unauthorized | `403response` |
 
-### 201 response schema
+### 200 response schema
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
 | `uri` | string | Yes | |
 | `numbers` | array of strings | Yes | List of phone numbers. |
 
-### Example 201 response
+### Example 200 response
 
 ```json
 {

@@ -9,7 +9,7 @@ Adds a contact to a contact list.
 | **URL** | `https://eu.app.api.sinch.com/api/v1/contacts/lists/{listId}/contacts/{contactId}` |
 | **Operation ID** | `addContactToContactList` |
 | **Authentication** | Basic Auth, HMAC Auth |
-| **Success** | `200` — Contacts have been added |
+| **Success** | `201` — Contact added to the list |
 | **Rate limit** | 20 requests/s per account, 100 requests/s across all accounts ([details](index.md#rate-limits)) |
 
 ## Authentication
@@ -45,8 +45,7 @@ None.
 
 | Status | Description | Schema |
 |--------|-------------|--------|
-| 200 | Contacts have been added | `ListData` |
-| 201 | Created | `ListData` |
+| 201 | Contact added to the list. Returned for a new member and when re-adding a removed member. | `ListData` |
 | 400 | Request has incorrect values | `InvalidInputApiError` |
 | 401 | No valid authentication details were provided | — |
 | 403 | The authenticated user or account doesn't have permission | — |
@@ -58,7 +57,7 @@ None.
 | 503 | Server currently unavailable | — |
 | 504 | Gateway time out | — |
 
-### 200 and 201 response schema
+### 201 response schema
 
 - **Content-Type:** `application/json`
 
@@ -68,7 +67,7 @@ None.
 | `accountId` | string | Yes | Account id |
 | `vendorId` | string | Yes | Vendor id |
 | `name` | string | Yes | List name |
-| `alias` | string | Yes | List alias |
+| `alias` | string | No | List alias. Omitted when not set. |
 | `createdDate` | string (date-time) | Yes | Create date |
 | `lastModifiedDate` | string (date-time) | Yes | Last modified date |
 

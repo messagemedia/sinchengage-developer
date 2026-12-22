@@ -1,6 +1,5 @@
 required:
   - accountId
-  - alias
   - createdDate
   - id
   - lastModifiedDate

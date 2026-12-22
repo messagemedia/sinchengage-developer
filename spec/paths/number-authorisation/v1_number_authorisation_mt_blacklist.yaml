@@ -66,8 +66,8 @@ post:
             - "61491570157"
     required: true
   responses:
-    "201":
-      description: If all the numbers are already on the blacklist, then a 200 is returned.
+    "200":
+      description: Numbers added to the blacklist. Returned for new numbers and for numbers already on the blacklist.
       headers: {}
       content:
         application/json:
