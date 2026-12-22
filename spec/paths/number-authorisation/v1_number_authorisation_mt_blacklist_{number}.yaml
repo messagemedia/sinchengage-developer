@@ -26,12 +26,6 @@ delete:
   responses:
     "200":
       description: The number has been successfully deleted.
-      headers: {}
-      content:
-        application/json:
-          schema:
-            type: object
-            description: The number has been successfully deleted.
     "401":
       $ref: ../../components/responses/Unauthorized.yaml
     "404":

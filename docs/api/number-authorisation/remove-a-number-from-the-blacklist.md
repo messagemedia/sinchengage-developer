@@ -41,17 +41,13 @@ None.
 
 | Status | Description | Schema |
 |--------|-------------|--------|
-| 200 | The number has been successfully deleted. | object |
+| 200 | The number has been successfully deleted. | None |
 | 401 | No valid authentication details were provided | None |
 | 404 | Not found. | None |
 
-### 200 response schema
+### 200 response
 
-- **Content-Type:** `application/json`
-- **Schema:** `type: object`
-- **Description:** The number has been successfully deleted.
-
-No response properties are declared.
+The response has no body.
 
 ## Examples
 

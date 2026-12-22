@@ -12,7 +12,7 @@
 
 - Contacts, contact lists and custom fields success responses (200 and 201) now declare `application/json` instead of `*/*`. ReDoc only shows samples for JSON content types, so these operations listed error responses only.
 - Updated the content type in the matching Markdown pages.
-- Confirm delivery reports, Confirm replies and Remove a number from the blacklist now declare `application/json` instead of `text/plain`. Remove a number also described its response as a binary string; it is now an object.
+- Confirm delivery reports, Confirm replies and Remove a number from the blacklist no longer declare a response body. The spec said `text/plain`, but these operations return a status code only.
 - Lint now fails on request or response content types outside an allowed list in `redocly.yaml`, so a wildcard can't come back. CI runs lint on every pull request.
 
 ## Why
@@ -23,7 +23,6 @@ Readers couldn't see what a successful Contacts API call returns.
 
 These need checking against the live API first:
 
-- The fields returned by the two confirm operations and Remove a number. The spec has never listed any, so their samples show an empty object.
 - Realistic Contacts response examples. The samples shown now are generated from the schemas.
 - How the three list operations take their query options. The spec has one `request` object, which implies separate parameters such as `?pageSize=50`, but the code samples send `?request=...`.
 

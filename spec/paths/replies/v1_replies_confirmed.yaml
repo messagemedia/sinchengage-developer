@@ -53,12 +53,6 @@ post:
   responses:
     "202":
       description: Requested replies will be marked as confirmed
-      headers: {}
-      content:
-        application/json:
-          schema:
-            type: object
-            description: Requested replies will be marked as confirmed
     "400":
       description: Bad request
       content:
