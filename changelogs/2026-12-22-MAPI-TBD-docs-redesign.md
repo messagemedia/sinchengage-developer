@@ -26,6 +26,7 @@
 - Replaced emoji warnings with "Warning:" and "Important:" paragraphs, which show as callouts.
 - Delivery Reports: the nested field list is now prose, with separate Delivery report statuses and Delivery report error codes sections.
 - Status and code lists on Delivery Reports and Create webhook are now tables, with codes in numeric order. The meanings are unchanged.
+- Added the missing `read` status to the Delivery Reports status table. It applies to RCS only.
 - Added the missing blank line between headers and body in two sub-account HTTP examples. Apart from the description changes above, the published OpenAPI, llms and Markdown files are unchanged.
 
 ## Why

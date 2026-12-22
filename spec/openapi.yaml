@@ -637,6 +637,8 @@ tags:
 
       | `delivered` | Message delivery has been confirmed by the provider, including to the handset (where possible). |
 
+      | `read` | RCS only. The handset sent a read receipt, after `delivered`. |
+
       | `expired` | The message has expired. |
 
       | `rejected` | The message will not be delivered - permanent failure. Reasons may include usage limit exceeded, insufficient credit, number blocked, or content filtered. |

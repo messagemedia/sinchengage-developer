@@ -125,6 +125,7 @@ The `status` field can be one of the following values:
 | `enroute` | Message has been received by the gateway and is being processed (or waiting to be processed). |
 | `submitted` | Message has been submitted to a provider/carrier for delivery. |
 | `delivered` | Message delivery has been confirmed by the provider, including to the handset (where possible). |
+| `read` | RCS only. The handset sent a read receipt, after `delivered`. |
 | `expired` | The message has expired. |
 | `rejected` | The message will not be delivered - permanent failure. Reasons may include usage limit exceeded, insufficient credit, number blocked, or content filtered. |
 | `failed` | The message has failed. Reasons may include no active routes to destination or undeliverable by downstream provider. |
