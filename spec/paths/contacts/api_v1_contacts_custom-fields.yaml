@@ -77,12 +77,12 @@ get:
     - name: label
       in: query
       required: false
-      description: "Only return custom fields with this label. Only a single value has been tested against the live API."
+      description: "Only return custom fields with this label."
       schema: {"type": "string"}
     - name: mergeTag
       in: query
       required: false
-      description: "Only return the custom field with this merge tag. Only a single value has been tested against the live API."
+      description: "Only return the custom field with this merge tag."
       schema: {"type": "string"}
   responses:
     "200":

@@ -77,12 +77,12 @@ get:
     - name: alias
       in: query
       required: false
-      description: "Only return the contact list with this alias. Only a single value has been tested against the live API."
+      description: "Only return the contact list with this alias."
       schema: {"type": "string"}
     - name: name
       in: query
       required: false
-      description: "Only return contact lists with this name. Only a single value has been tested against the live API."
+      description: "Only return contact lists with this name."
       schema: {"type": "string"}
   responses:
     "200":

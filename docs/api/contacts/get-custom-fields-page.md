@@ -32,8 +32,8 @@ None.
 | `nextPageToken` | string | No | Token from a previous response's nextPageToken, to get the next page. |
 | `prevPageToken` | string | No | Token from a previous response's prevPageToken, to get the previous page. |
 | `customFieldIds` | array of string (uuid) | No | Only return these custom fields (UUIDs). Only a single value has been tested against the live API. |
-| `label` | string | No | Only return custom fields with this label. Only a single value has been tested against the live API. |
-| `mergeTag` | string | No | Only return the custom field with this merge tag. Only a single value has been tested against the live API. |
+| `label` | string | No | Only return custom fields with this label. |
+| `mergeTag` | string | No | Only return the custom field with this merge tag. |
 
 ### Header parameters
 

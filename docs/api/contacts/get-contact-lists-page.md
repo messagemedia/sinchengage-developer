@@ -32,8 +32,8 @@ None.
 | `nextPageToken` | string | No | Token from a previous response's nextPageToken, to get the next page. |
 | `prevPageToken` | string | No | Token from a previous response's prevPageToken, to get the previous page. |
 | `listIds` | array of string (uuid) | No | Only return these contact lists (UUIDs). Not tested against the live API. |
-| `alias` | string | No | Only return the contact list with this alias. Only a single value has been tested against the live API. |
-| `name` | string | No | Only return contact lists with this name. Only a single value has been tested against the live API. |
+| `alias` | string | No | Only return the contact list with this alias. |
+| `name` | string | No | Only return contact lists with this name. |
 
 ### Header parameters
 

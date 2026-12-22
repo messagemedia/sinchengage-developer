@@ -87,7 +87,7 @@ get:
     - name: channelTypes
       in: query
       required: false
-      description: "Only return contacts with channels of these types."
+      description: "Only return contacts with channels of these types. Only a single value has been tested against the live API."
       schema: {"type": "array", "items": {"type": "string", "enum": ["SMS", "WHATSAPP", "GBM", "INSTAGRAM", "FACEBOOK", "EMAIL"]}}
     - name: channelSubscriptionState
       in: query
