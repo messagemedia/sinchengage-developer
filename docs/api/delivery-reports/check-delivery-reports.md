@@ -113,7 +113,7 @@ None.
 Notes for implementers:
 
 - Callback push payloads in the service overview may include `error_code`; that field is **not** declared on the `DeliveryReport` schema returned by this polling endpoint.
-- Status meanings and error codes for push notifications are documented under [Delivery Reports → Specification details](index.md#specification-details).
+- Status meanings and error codes for push notifications are documented under [Delivery report statuses](index.md#delivery-report-statuses) and [Delivery report error codes](index.md#delivery-report-error-codes).
 
 ### 401 response schema
 

@@ -56,9 +56,7 @@ The number or sender ID shown as the source of an outbound message.
 - **Other numbers:** you can use numbers that you own as the source number, but you must register them in the Numbers section of the web portal to confirm you have the right to use them.
 - To register many source numbers or sender IDs, use the [Source Address API](../source-address/index.md).
 
-⚠️ The number or sender ID must be registered to your account (from 1-Mar-2024).
-
-⚠️ If you specify a `source_number` that isn't registered to your account, the message may fail to send, or may be sent from an alternative number.
+**Warning:** The number or sender ID must be registered to your account (from 1-Mar-2024). If you specify a `source_number` that isn't registered to your account, the message may fail to send, or may be sent from an alternative number.
 
 ### Response
 
@@ -68,7 +66,7 @@ A successful request returns `202` with a `messages` list that mirrors your requ
 
 When you send multiple messages in one request, all messages must be valid for the request to succeed. If any message is invalid, no messages are sent.
 
-⚠️ IMDA TLS compliance notice: from 1 April 2026, all requests sending messages to Singapore (+65) numbers must use TLS 1.3 or higher. Requests using an older TLS version are rejected with HTTP `422 Unprocessable Entity`.
+**Important:** IMDA TLS compliance notice: from 1 April 2026, all requests sending messages to Singapore (+65) numbers must use TLS 1.3 or higher. Requests using an older TLS version are rejected with HTTP `422 Unprocessable Entity`.
 
 ### Channel selection
 

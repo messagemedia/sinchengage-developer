@@ -1,6 +1,7 @@
 // Adds docs-only "Send <type>" operations (see spec/doc-variants/message-types.yaml)
 // to the ReDoc HTML build. Reads .tmp/openapi.injected.yaml, writes
 // .tmp/openapi.docs.yaml. The published spec is NOT modified.
+// Also relabels code blocks in descriptions so ReDoc can highlight them.
 //
 // Usage: node scripts/add-doc-variants.mjs [--config <path>]
 import fs from 'node:fs';
@@ -73,6 +74,23 @@ function buildCurl(template, summary, example) {
   }
   out = out.replace(commentRe, `# ${summary}. Same endpoint as Send messages.`);
   return out;
+}
+
+// ReDoc's highlighter has no "json" or "plain" grammar, so blocks tagged that way
+// render without colour. Relabel JSON as JavaScript, and "plain" blocks that hold
+// a request line or headers as HTTP. Only descriptions are touched.
+function relabelCodeBlocks(node) {
+  if (!node || typeof node !== 'object') return;
+  for (const [key, value] of Object.entries(node)) {
+    if (key === 'description' && typeof value === 'string') {
+      node[key] = value
+        .replace(/^([ \t]*```\w+)[ \t]*\n(?:[ \t]*\n)+/gm, '$1\n') // leading blank lines
+        .replace(/^([ \t]*)```json[ \t]*$/gm, '$1```javascript')
+        .replace(/^([ \t]*)```plain[ \t]*$(?=\s*(?:[A-Z]+ \/\S* HTTP\/|[\w-]+: ))/gm, '$1```http');
+    } else {
+      relabelCodeBlocks(value);
+    }
+  }
 }
 
 function main() {
@@ -207,6 +225,7 @@ function main() {
   }
   if (!inserted) fail(['No path tagged "Messages" found to anchor the doc operations']);
   spec.paths = newPaths;
+  relabelCodeBlocks(spec);
 
   fs.writeFileSync(OUT_PATH, yaml.dump(spec, { lineWidth: -1, noRefs: true, quotingType: '"' }), 'utf8');
   for (const line of added) console.log(`Added ${line}`);

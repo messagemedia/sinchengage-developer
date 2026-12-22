@@ -1,0 +1,65 @@
+# MAPI-TBD: Restyle the API docs to match Sinch Engage
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-12-22 |
+| **Branch** | feature-docs-redesign |
+| **Author** | Chris Sos |
+| **Type** | docs |
+| **Breaking** | no |
+
+## What Changed
+
+- Applied the Sinch Brand Design System's Engage theme: Host Grotesk and DM Mono (self-hosted), Engage green intro panel, blue links and buttons, brand neutrals.
+- Added a sticky header with the logo, main links and a Get started button.
+- Replaced the full-height dark right column with a white page and dark, rounded sample cards.
+- Tightened the sidebar and moved HTTP methods to coloured text on the right.
+- Added four quick-start cards to the intro: Authenticate, Send a message, Set up webhooks, Build with AI.
+- `/` or Cmd/Ctrl+K now focuses search.
+- Fixed letters cut off wrapped contact links in the intro, and long headings running under the Copy for LLM links.
+- Code blocks in descriptions are now highlighted in the same colours as the request and response samples.
+- Response rows use the brand status colours, and paragraphs starting "Note:" or "Warning:" show as callouts.
+- Declared UTF-8 in the page, so dashes display correctly on servers that don't send a charset.
+- Example pickers in the request and response samples are now full-width light fields.
+- Support in the header opens in a new tab and shows the new-tab icon.
+- Replaced emoji warnings with "Warning:" and "Important:" paragraphs, which show as callouts.
+- Delivery Reports: the nested field list is now prose, with separate Delivery report statuses and Delivery report error codes sections.
+- Status and code lists on Delivery Reports and Create webhook are now tables, with codes in numeric order. The meanings are unchanged.
+- Added the missing blank line between headers and body in two sub-account HTTP examples. Apart from the description changes above, the published OpenAPI, llms and Markdown files are unchanged.
+
+## Why
+
+The docs used ReDoc's default look, which was dated and did not match the product or sinch.com/engage.
+
+## Affected Components
+
+- `web`
+- `spec/openapi.yaml`
+- `spec/paths/messages`
+- `spec/paths/webhooks`
+- `docs/api`
+- `scripts`
+- `changelogs`
+
+## Files Changed
+
+### Source
+- `web/index.html`
+- `web/theme.css` (new; also holds the styles that were inline in `web/index.html`)
+- `web/docs-ui.js` (new)
+- `web/logo-one-line.svg` (new)
+- `web/fonts/` (new)
+- `scripts/copy-assets.mjs`
+- `scripts/add-doc-variants.mjs` (code block relabelling)
+- `spec/openapi.yaml`
+- `spec/paths/messages/v1_messages.yaml`
+- `spec/paths/webhooks/v1_webhooks_messages.yaml`
+- `docs/api/source-address/index.md`
+- `docs/api/messages/send-messages.md`
+- `docs/api/delivery-reports/index.md`
+- `docs/api/delivery-reports/check-delivery-reports.md`
+- `docs/api/webhooks-management/create-webhook.md`
+- `README.md`
+
+### Config / Dependencies
+- `redocly.yaml` (`theme`, `scrollYOffset`)

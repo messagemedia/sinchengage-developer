@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="utf-8">
     <title>Sinch Engage API Reference</title>
     <!-- needed for adaptive design -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,148 +16,31 @@
     <link rel="alternate" type="text/plain" href="https://developers.app.sinch.com/llms.txt" title="LLM site index">
     <link rel="alternate" type="text/plain" href="https://developers.app.sinch.com/llms-full.txt" title="LLM full content index">
 
-    <!--
-    ReDoc uses font options from the parent element
-    So override default browser styles
-    -->
-    <style>
-      body {
-        margin: 0;
-        padding: 0;
-      }
-      /* Ensure the ReDoc logo uses the requested padding and width */
-      img[src*="logo.png"] {
-        padding: 10px;
-        width: 95%;
-        box-sizing: border-box;
-        height: auto;
-      }
-
-      /* --- "Copy for LLM / View as Markdown" page actions (ReDoc CE) ---
-         Simple inline text links anchored to the top-right of each section's
-         description panel, centred on the heading (see web/llm-actions.js). */
-      .llm-actions {
-        position: absolute;
-        top: 0;
-        right: 8px;
-        z-index: 5;
-        display: inline-flex;
-        align-items: center;
-        gap: 16px;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        font-size: 13px;
-        line-height: 1;
-      }
-      .llm-actions a,
-      .llm-actions button {
-        appearance: none;
-        border: 0;
-        background: transparent;
-        color: #6b7280;
-        cursor: pointer;
-        font: inherit;
-        text-decoration: none;
-        padding: 0;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        white-space: nowrap;
-      }
-      .llm-actions a:hover,
-      .llm-actions button:hover {
-        color: #32329f;
-        text-decoration: underline;
-      }
-      .llm-actions a:focus-visible,
-      .llm-actions button:focus-visible {
-        outline: 2px solid #32329f;
-        outline-offset: 2px;
-        border-radius: 3px;
-      }
-      .llm-actions__icon {
-        width: 14px;
-        height: 14px;
-        flex: none;
-      }
-      @media (max-width: 640px) {
-        .llm-actions {
-          position: static;
-          margin: 8px 0 0 auto;
-        }
-      }
-
-      /* --- Example picker in Request/Response samples (MAPI-2709) ---
-         ReDoc only renders this picker when an operation has more than one
-         named example, and its default style is easy to miss. ReDoc's class
-         names are generated, so target the stable `select.dropdown-select`
-         and its wrapper/label via :has(). */
-      /* ReDoc absolutely positions the label 11px above its thin picker border;
-         with the padded, outlined picker below they overlap, so stack the
-         label above the picker in normal flow instead. */
-      div:has(> span + div > select.dropdown-select) {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-        margin-top: 8px;
-      }
-      div:has(> span + div > select.dropdown-select) > span {
-        position: static !important;
-        color: #ffffff !important;
-        font-weight: 600 !important;
-        text-transform: none !important;
-      }
-      div:has(> span + div > select.dropdown-select) > span::after {
-        /* The space after the escape is consumed by it, so two are needed. */
-        content: " \2014  choose one";
-        font-weight: 400;
-        color: #c7d2fe;
-      }
-      div:has(> select.dropdown-select) {
-        border: 1px solid #8b9cff !important;
-        border-radius: 6px !important;
-        background: rgba(139, 156, 255, 0.15) !important;
-        padding: 6px 10px !important;
-        cursor: pointer;
-      }
-      div:has(> select.dropdown-select):hover,
-      div:has(> select.dropdown-select:focus-visible) {
-        background: rgba(139, 156, 255, 0.28) !important;
-      }
-      select.dropdown-select {
-        cursor: pointer;
-      }
-
-      /* Let code in schema descriptions wrap. ReDoc sets inline code and
-         <pre> blocks to nowrap, so a long one (the metadata JSON sample, the
-         RCS error string under suggestions) forces the params table wider
-         than the middle column. At browser zoom ~110%+ the table then draws
-         over the request/response samples panel. */
-      .api-content td pre,
-      .api-content td pre code {
-        white-space: pre-wrap !important;
-        word-break: break-word !important;
-      }
-      .api-content td code {
-        white-space: normal !important;
-        overflow-wrap: anywhere;
-      }
-
-      /* Keep field names (first column) on one line in tables on
-         description-only pages such as the message type pages. */
-      [data-section-id^="tag/"]:not([data-section-id*="/operation/"]) td:first-child code {
-        white-space: nowrap !important;
-        word-break: normal;
-        overflow-wrap: normal;
-      }
-    </style>
+    <link rel="preload" href="fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
     {{{redocHead}}}
+    <!-- After redocHead so it wins over ReDoc's own styles at equal specificity. -->
+    <link rel="stylesheet" href="theme.css">
   </head>
   <body>
+    <header class="site-header">
+      <a class="site-header__logo" href="./" aria-label="Sinch Engage developer docs home">
+        <img src="logo-one-line.svg" alt="Sinch Engage" width="208" height="40">
+      </a>
+      <nav class="site-header__nav" aria-label="Main">
+        <a href="#tag/Basic-Authentication">Authentication</a>
+        <a href="#tag/Messages">API reference</a>
+        <a href="#section/AI-Integration">AI integration</a>
+        <a href="https://support.app.sinch.com/hc/en-us/categories/10516535548943-Sinch-Engage-Developer-Guides" target="_blank" rel="noopener">Support<svg class="site-header__new-tab" role="img" aria-label="opens in a new tab" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C17 7.44687 16.5531 7 16 7H8.99995C8.44683 7 7.99995 7.44687 7.99995 8C7.99995 8.55313 8.44683 9 8.99995 9H13.5843L7.2937 15.2937C6.90308 15.6844 6.90308 16.3188 7.2937 16.7094C7.68433 17.1 8.3187 17.1 8.70933 16.7094L15 10.4156V15C15 15.5531 15.4468 16 16 16C16.5531 16 17 15.5531 17 15V8Z"></path></svg></a>
+      </nav>
+      <a class="site-header__cta" href="https://app.sinch.com/register">Get started</a>
+    </header>
+
     {{{redocHTML}}}
 
     <!-- Page actions widget: see web/llm-actions.js (copied to web_deploy by
          scripts/copy-docs.mjs). -->
     <script src="llm-actions.js" defer></script>
+    <!-- Quick-start cards and search shortcut: see web/docs-ui.js. -->
+    <script src="docs-ui.js" defer></script>
   </body>
 </html>

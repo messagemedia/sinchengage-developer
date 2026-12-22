@@ -1,0 +1,698 @@
+/*
+  Sinch Engage look for the ReDoc page.
+
+  Values are tokens from the Sinch Brand Design System, theme "engage-light".
+  Colours ReDoc's own theme can set live in redocly.yaml; this file covers the
+  header, the intro panel and the parts the theme cannot reach.
+
+  ReDoc's class names (sc-*) are generated and change between versions, so
+  selectors here use only its stable hooks: .menu-content, .api-content,
+  .api-info, .operation-type, .http-verb, .react-tabs__*, .redoc-json, roles
+  and data attributes. !important is needed where ReDoc's generated class is
+  more specific.
+*/
+@font-face {
+  font-family: "Host Grotesk";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/host-grotesk-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/dm-mono-latin.woff2") format("woff2");
+}
+
+:root {
+  --text-accent: #000000;
+  --text-body: #4b575e;
+  --text-action-secondary: #165eee;
+  --text-action-secondary-hover: #206bf7;
+  --text-body-invert: #aeb7bd;
+  --surface-page: #ffffff;
+  --surface-neutral-bgd-1: #f7f9fa;
+  --surface-neutral-bgd-2: #f0f3f5;
+  --surface-neutral-invert: #1a2126;
+  --border-stroke-3: #dce2e5;
+  --border-action-focus: #9785ff;
+  --neutral-500: #78828a;
+  --neutral-600: #626c73;
+  --neutral-700: #4b575e;
+  --neutral-750: #364047;
+  --neutral-800: #272f36;
+  --brand-primary-100: #e8f7ed;
+  --brand-primary-300: #9adbc3;
+  --honey-20: #ffe97a;
+  --status-info-50: #f7faff;
+  --status-info-250: #c4dcff;
+  --status-info-350: #85b6ff;
+  --status-info-600: #165eee;
+  --status-warning-50: #fff9f0;
+  --status-warning-250: #ffd4a8;
+  --status-warning-600: #ad5123;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.16);
+  --font-sans: "Host Grotesk", Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --header-height: 64px; /* keep in step with scrollYOffset in redocly.yaml */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="menuitem"]:focus-visible,
+.react-tabs__tab:focus-visible {
+  outline: 2px solid var(--border-action-focus);
+  outline-offset: 2px;
+}
+
+/* --- Header --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  box-sizing: border-box;
+  height: var(--header-height);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  background: var(--surface-page);
+  border-bottom: 1px solid var(--border-stroke-3);
+}
+.site-header__logo,
+.site-header__logo img {
+  display: block;
+}
+.site-header__nav {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+}
+.site-header__nav a {
+  padding: 8px 0;
+  color: var(--text-body);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.site-header__nav a:hover {
+  color: var(--text-accent);
+}
+.site-header__new-tab {
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.25em;
+  vertical-align: -0.1em;
+}
+.site-header__cta {
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  background: var(--text-action-secondary);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-header__cta:hover {
+  background: var(--text-action-secondary-hover);
+}
+@media (max-width: 900px) {
+  .site-header__nav {
+    display: none;
+  }
+  .site-header__cta {
+    margin-left: auto;
+  }
+}
+@media (max-width: 480px) {
+  .site-header {
+    padding: 0 16px;
+    gap: 16px;
+  }
+}
+
+/* --- Sidebar --- */
+.menu-content > div:has(> a > img[src*="logo.png"]),
+.menu-content > div:has(> img[src*="logo.png"]) {
+  display: none; /* the header has the logo */
+}
+.menu-content {
+  border-right: 1px solid var(--border-stroke-3);
+}
+.menu-content [role="search"] {
+  position: relative;
+  margin: 16px 16px 8px;
+  padding: 0;
+}
+.menu-content [role="search"] .search-input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 9px 44px 9px 36px;
+  border: 1px solid var(--neutral-500);
+  border-radius: var(--radius-sm);
+  background: var(--surface-page);
+  color: var(--text-accent);
+  font: 400 14px/20px var(--font-sans);
+}
+.menu-content [role="search"] .search-input::placeholder {
+  color: var(--neutral-600);
+}
+.menu-content [role="search"] .search-input:focus {
+  outline: 2px solid var(--border-action-focus);
+  outline-offset: 1px;
+}
+.menu-content [role="search"] > svg {
+  position: absolute;
+  left: 12px;
+  top: 13px;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+.menu-content [role="search"]:not(:focus-within)::after {
+  content: "/";
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  color: var(--neutral-600);
+  font-size: 12px;
+  line-height: 20px;
+  pointer-events: none;
+}
+.menu-content [role="menuitem"] > label {
+  align-items: center;
+  margin: 1px 12px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  text-transform: none;
+}
+.menu-content [role="menuitem"] > label.-depth2 {
+  padding-left: 24px;
+}
+.menu-content [role="menuitem"] > label.-depth0 {
+  margin-top: 8px;
+  color: var(--text-accent);
+  font-size: 13px;
+  font-weight: 600;
+  background: none;
+}
+.menu-content [role="menuitem"] > label:not(.-depth0):hover {
+  background: var(--surface-neutral-bgd-2);
+  color: var(--text-accent);
+}
+.menu-content [role="menuitem"] > label.active {
+  background: var(--brand-primary-100);
+  color: var(--text-accent);
+  font-weight: 500;
+}
+/* Method after the name, as coloured text rather than a filled badge. */
+.menu-content .operation-type {
+  order: 2;
+  flex: none;
+  width: auto;
+  height: auto;
+  margin: 0 0 0 8px;
+  background: none !important;
+  font: 400 11px/20px var(--font-mono);
+  text-shadow: none;
+}
+.menu-content .operation-type + span {
+  flex: 1;
+  width: auto;
+}
+.operation-type.get { color: #2c7a4e; }
+.operation-type.post { color: #165eee; }
+.operation-type.put { color: #ad5123; }
+.operation-type.patch { color: #8f411f; }
+.operation-type.delete { color: #c9331c; }
+.operation-type.hook { color: var(--neutral-600); }
+
+/* --- Content --- */
+.api-content h1,
+.api-content h2,
+.api-content h3,
+.api-content h4 {
+  color: var(--text-accent);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.api-content h1 { font-size: 32px; line-height: 40px; }
+.api-content h2 { font-size: 26px; line-height: 34px; }
+.api-content h3 { font-size: 20px; line-height: 28px; }
+.api-content h5 {
+  border-bottom: 0;
+  color: var(--text-accent);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: none;
+}
+.api-content h5::first-letter {
+  text-transform: uppercase; /* ReDoc writes "path Parameters" */
+}
+.api-content [data-section-id] pre:not(td pre, .react-tabs__tab-panel pre) {
+  border-radius: var(--radius-md);
+}
+/* Response rows. ReDoc sets the button's colour by status (see
+   colors.responses in redocly.yaml), so the border is derived from it. */
+.api-content button:has(> strong) {
+  margin-bottom: 8px;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: var(--radius-sm);
+}
+.api-content button:has(> strong) > strong {
+  font: 400 13px/20px var(--font-mono);
+}
+.api-content button:has(> strong) > div,
+.api-content button:has(> strong) > div p {
+  color: var(--neutral-750);
+}
+
+/* ReDoc puts a dash before rows that have nothing to expand. */
+.api-content button:has(> strong)[disabled]::before {
+  display: none;
+}
+
+/* Notes and warnings (classes added by docs-ui.js) */
+.api-content p.callout {
+  position: relative;
+  margin: 16px 0;
+  padding: 12px 16px 12px 44px;
+  border: 1px solid var(--callout-border);
+  border-radius: var(--radius-sm);
+  background: var(--callout-background);
+  color: var(--neutral-750);
+}
+.api-content p.callout > em:first-child {
+  font-style: normal;
+}
+.api-content p.callout::before {
+  position: absolute;
+  left: 14px;
+  top: 15px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--callout-icon);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+.api-content p.callout--info {
+  --callout-background: var(--status-info-50);
+  --callout-border: var(--status-info-250);
+  --callout-icon: var(--status-info-600);
+}
+.api-content p.callout--warning {
+  --callout-background: var(--status-warning-50);
+  --callout-border: var(--status-warning-250);
+  --callout-icon: var(--status-warning-600);
+}
+.api-content p.callout--info::before { content: "i"; }
+.api-content p.callout--warning::before { content: "!"; }
+.api-content .react-tabs__tab-panel button {
+  font-size: 13px;
+}
+.api-content p code,
+.api-content li code,
+.api-content td code {
+  border: 0;
+  border-radius: var(--radius-xs);
+}
+
+.api-content td {
+  border-color: var(--border-stroke-3) !important;
+}
+
+/* Markdown tables (ReDoc's own parameter tables have no thead) */
+.api-content table:has(> thead) {
+  display: table;
+  width: 100%;
+  margin: 16px 0 24px;
+  border: 1px solid var(--border-stroke-3);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 22px;
+}
+.api-content table:has(> thead) tr {
+  background: none;
+  border: 0;
+}
+.api-content table:has(> thead) :is(th, td) {
+  padding: 10px 16px;
+  border: 0;
+  text-align: left;
+  vertical-align: top;
+}
+.api-content table:has(> thead) th {
+  background: var(--surface-neutral-bgd-1);
+  color: var(--text-accent);
+  font-weight: 600;
+}
+.api-content table:has(> thead) th code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  white-space: nowrap;
+}
+.api-content table:has(> thead) td {
+  border-top: 1px solid var(--border-stroke-3);
+}
+@media (max-width: 640px) {
+  .api-content table:has(> thead) {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* --- Intro panel --- */
+.api-content .api-info {
+  box-sizing: border-box;
+  width: calc(100% - 80px);
+  max-width: none;
+  margin: 8px 40px 0;
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--brand-primary-300);
+  color: var(--text-accent);
+}
+.api-content .api-info h1 {
+  margin: 0 0 16px;
+  font-size: 48px;
+  line-height: 56px;
+}
+.api-content .api-info h1 span {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.api-content .api-info a {
+  color: var(--text-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.api-content .api-info > p > a {
+  display: inline-block;
+  margin: 4px 0 4px 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--text-accent);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  text-decoration: none;
+}
+/* ReDoc hides the first "|" by clipping, which also cuts letters off wrapped
+   lines. Space the contact links with a gap instead. */
+.api-content .api-info div:has(> span > a) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+}
+.api-content .api-info div:has(> span > a) > span::before {
+  display: none;
+}
+.quick-start {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.api-content .api-info .quick-start__card {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface-page);
+  text-decoration: none;
+  transition: box-shadow 200ms;
+}
+.api-content .api-info .quick-start__card:hover {
+  box-shadow: var(--shadow-sm);
+}
+.quick-start__card strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.quick-start__card span {
+  color: var(--text-body);
+  font-size: 14px;
+  line-height: 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .api-content .api-info .quick-start__card { transition: none; }
+}
+@media (max-width: 640px) {
+  .api-content .api-info {
+    width: calc(100% - 32px);
+    margin: 16px 16px 0;
+    padding: 24px;
+  }
+  .api-content .api-info h1 { font-size: 36px; line-height: 44px; }
+  .api-content .api-info > p > a { margin-left: 0; margin-right: 8px; }
+}
+
+/* --- Request and response samples: dark cards on the white page --- */
+.api-content h3:has(+ div > .react-tabs__tab-list) {
+  margin: 24px 0 12px;
+  font-size: 16px;
+  line-height: 24px;
+}
+.api-content button:has(> .http-verb) {
+  border: 0;
+  border-radius: var(--radius-md);
+}
+.api-content .http-verb {
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+}
+.api-content div:has(> .react-tabs__tab-list) {
+  border-radius: var(--radius-md);
+  background: var(--surface-neutral-invert);
+  overflow: hidden;
+}
+.api-content .react-tabs__tab-list {
+  margin: 0 !important;
+  padding: 8px 12px 0 !important;
+  border-bottom: 1px solid var(--neutral-750);
+}
+.api-content .react-tabs__tab-list > li {
+  min-width: 0;
+  margin: 0 !important;
+  padding: 8px 12px 10px;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0;
+  background: none !important;
+  color: var(--text-body-invert) !important;
+  font-size: 13px;
+  font-weight: 500;
+}
+.api-content .react-tabs__tab-list > li:hover {
+  color: #ffffff !important;
+}
+.api-content .react-tabs__tab-list > li.react-tabs__tab--selected {
+  border-bottom-color: var(--brand-primary-300) !important;
+  color: #ffffff !important;
+}
+.api-content .react-tabs__tab-panel {
+  background: none !important;
+}
+/* "Content type" when there is only one: a plain line, not a disabled field. */
+.api-content .react-tabs__tab-panel > div > div:has(> span + div:last-child):not(:has(select)) {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.api-content .react-tabs__tab-panel > div > div:has(> span + div:last-child):not(:has(select)) > * {
+  position: static;
+  margin: 0;
+  padding: 0;
+  background: none;
+  font-size: inherit;
+  line-height: inherit;
+}
+.api-content .token.property,
+.api-content .token.property.string { color: #ffffff !important; }
+.api-content .token.string:not(.property) { color: var(--brand-primary-300) !important; }
+.api-content .token.number,
+.api-content .token.boolean,
+.api-content .token.url { color: var(--honey-20) !important; }
+.api-content .token.keyword { color: var(--status-info-350) !important; }
+.api-content .token.header-value { color: var(--brand-primary-300); }
+.api-content .token.operator,
+.api-content .token.punctuation { color: var(--text-body-invert) !important; opacity: 1; }
+.redoc-json,
+.redoc-json * { font-family: var(--font-mono) !important; }
+
+/* --- "Copy for LLM / View as Markdown" page actions (ReDoc CE) ---
+   Simple inline text links anchored to the top-right of each section's
+   description panel, centred on the heading (see web/llm-actions.js). */
+.llm-actions {
+  position: absolute;
+  top: 0;
+  right: 40px; /* the panel's own padding */
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1;
+}
+.llm-actions a,
+.llm-actions button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--neutral-600);
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.llm-actions a:hover,
+.llm-actions button:hover {
+  color: var(--text-action-secondary);
+  text-decoration: underline;
+}
+.llm-actions a:focus-visible,
+.llm-actions button:focus-visible {
+  outline: 2px solid var(--text-action-secondary);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.llm-actions__icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+@media (max-width: 640px) {
+  .llm-actions {
+    position: static;
+    margin: 8px 0 0 auto;
+  }
+}
+
+/* Keep long headings clear of the page actions beside them. */
+@media (min-width: 641px) {
+  .api-content div:has(> .llm-actions) > :is(h1, h2) {
+    padding-right: 270px;
+  }
+}
+
+/* --- Example picker in Request/Response samples (MAPI-2709) ---
+   ReDoc only renders this picker when an operation has more than one
+   named example, and its default style is easy to miss. ReDoc's class
+   names are generated, so target the stable `select.dropdown-select`
+   and its wrapper/label via :has(). */
+/* ReDoc absolutely positions the label 11px above its thin picker border;
+   with the padded, outlined picker below they overlap, so stack the
+   label above the picker in normal flow instead. */
+div:has(> span + div > select.dropdown-select) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 8px;
+}
+div:has(> span + div > select.dropdown-select) > span {
+  position: static !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+}
+div:has(> span + div > select.dropdown-select) > span::after {
+  /* The space after the escape is consumed by it, so two are needed. */
+  content: " \2014  choose one";
+  font-weight: 400;
+  color: var(--text-body-invert);
+}
+/* A light, full-width field so it stands out on the dark card. */
+div:has(> select.dropdown-select) {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 10px 40px 10px 14px !important;
+  border: 0 !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--surface-page) !important;
+  cursor: pointer;
+}
+div:has(> select.dropdown-select) > label {
+  color: var(--text-accent) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  line-height: 20px !important;
+}
+div:has(> select.dropdown-select) > svg {
+  position: absolute;
+  top: calc(50% - 8px) !important;
+  right: 12px !important;
+  transform: none !important;
+  z-index: 1;
+  color: var(--text-accent) !important;
+  stroke: var(--text-accent) !important;
+  pointer-events: none;
+}
+div:has(> select.dropdown-select):hover {
+  background: var(--brand-primary-100) !important;
+}
+div:has(> select.dropdown-select:focus-visible) {
+  outline: 2px solid var(--border-action-focus);
+  outline-offset: 2px;
+}
+select.dropdown-select {
+  cursor: pointer;
+}
+
+/* Let code in schema descriptions wrap. ReDoc sets inline code and
+   <pre> blocks to nowrap, so a long one (the metadata JSON sample, the
+   RCS error string under suggestions) forces the params table wider
+   than the middle column. At browser zoom ~110%+ the table then draws
+   over the request/response samples panel. */
+.api-content td pre,
+.api-content td pre code {
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+.api-content td code {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+/* Keep field names (first column) on one line in tables on
+   description-only pages such as the message type pages. */
+[data-section-id^="tag/"]:not([data-section-id*="/operation/"]) td:first-child code {
+  white-space: nowrap !important;
+  word-break: normal;
+  overflow-wrap: normal;
+}
