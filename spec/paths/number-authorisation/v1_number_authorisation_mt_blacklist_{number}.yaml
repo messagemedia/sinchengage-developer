@@ -28,11 +28,10 @@ delete:
       description: The number has been successfully deleted.
       headers: {}
       content:
-        text/plain:
+        application/json:
           schema:
-            type: string
+            type: object
             description: The number has been successfully deleted.
-            format: binary
     "401":
       $ref: ../../components/responses/Unauthorized.yaml
     "404":

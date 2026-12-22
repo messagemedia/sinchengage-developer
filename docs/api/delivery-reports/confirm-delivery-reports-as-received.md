@@ -66,14 +66,14 @@ None.
 
 | Status | Description | Schema |
 |--------|-------------|--------|
-| 202 | Requested delivery reports will be marked as confirmed | object (`text/plain`) |
+| 202 | Requested delivery reports will be marked as confirmed | object |
 | 400 | Bad request | `400response` |
 | 401 | Unauthorized | `403response` |
 | 404 | Resource not found | `404response` |
 
 ### 202 response schema
 
-- **Content-Type:** `text/plain`
+- **Content-Type:** `application/json`
 - **Schema:** `type: object`
 - **Description:** Requested delivery reports will be marked as confirmed
 

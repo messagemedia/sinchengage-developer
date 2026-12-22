@@ -36,7 +36,6 @@ rules:
     allowedValues:
       - application/json
       - application/json;charset=UTF-8 # Dedicated Numbers
-      - text/plain # confirm delivery reports, confirm replies, unblock a number
 
 openapi:
   # ReDoc download controls — both files are published next to index.html on Pages.

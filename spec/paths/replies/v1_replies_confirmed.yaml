@@ -55,7 +55,7 @@ post:
       description: Requested replies will be marked as confirmed
       headers: {}
       content:
-        text/plain:
+        application/json:
           schema:
             type: object
             description: Requested replies will be marked as confirmed
