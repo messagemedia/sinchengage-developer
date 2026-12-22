@@ -13,7 +13,14 @@ const ASSETS = [
   'favicon.png',
   'logo.png',
   'logo.svg',
+  'logo-one-line.svg',
   'message-flow.png',
+  'theme.css',
+  'docs-ui.js',
+  'fonts/host-grotesk-latin.woff2',
+  'fonts/host-grotesk-OFL.txt',
+  'fonts/dm-mono-latin.woff2',
+  'fonts/dm-mono-OFL.txt',
 ];
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -25,6 +32,7 @@ for (const name of ASSETS) {
     console.warn(`Asset not found, skipping: ${name}`);
     continue;
   }
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.copyFileSync(src, dest);
   console.log(`Copied ${name} -> web_deploy/${name}`);
 }

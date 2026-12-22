@@ -2,7 +2,7 @@
 
 If a callback URL is specified in the submit message request, then changes to the message status, replies received in response to the message or delivery reports received for the message will be pushed via a HTTP POST request. An alternative to delivery reports via a callback URL is custom webhooks using the [Webhooks Management](../webhooks-management/index.md) API.
 
-Polling via the endpoints below is an alternative to push. Prefer webhooks when possible. Delivery reports may carry an additional charge; contact your Account Manager or Support (`support@app.sinch.com`). Entity retention is 45 days.
+Polling via the endpoints below is an alternative to push. Prefer webhooks when possible. Delivery reports may carry an additional charge; contact your Account Manager or [contact support](https://support.app.sinch.com/hc/en-us/articles/10765297401999-Contact-support). Entity retention is 45 days.
 
 ## Base URLs
 
@@ -34,7 +34,7 @@ If a callback URL is specified in the submit message request, then changes to th
 
 All notifications are JSON encoded and the request expects to receive a response in the HTTP 200 range. If a valid response isn't received the request will be retried in an exponentially backing off fashion.
 
-Delivery Reports may carry an additional charge. For pricing, please contact your Account Manager or Support Team (<support@app.sinch.com>).
+Delivery Reports may carry an additional charge. For pricing, please contact your Account Manager or [contact support](https://support.app.sinch.com/hc/en-us/articles/10765297401999-Contact-support).
 
 To include billing units in your delivery receipts via Webhooks, ensure that the switch "Enable billing units in Delivery Reports and Callbacks" is enabled in the API settings of your account.
 
@@ -104,74 +104,67 @@ If that RCS message is delivered as SMS, the webhook stays an SMS delivery repor
 
 These fields are part of the callback URL webhook. `GET /v1/delivery_reports` does not return them. An account webhook uses the template you configure and does not include them until that template references `$rcsContent`, `$rcsSuggestions`, or `$rcsRichContent`. See [Create webhook](../webhooks-management/create-webhook.md).
 
-The properties included in the notification are as follows:
+### Notification fields
 
-* **Callback URL**: The URL specified as the callback URL in the original submit message request.
+Each notification identifies the report and the message it belongs to. `delivery_report_id` is unique to the delivery report, `message_id` is the ID of the original message, and `callback_url` is the URL you specified when you submitted it. `source_number` is the destination address of the original message. `vendor_account_id` is the account used to submit the message, and its vendor is always `SinchEU`.
 
-* **Delivery Report ID**: A unique ID for the delivery report that this notification represents.
+`status` is the status of the message as indicated by this delivery report, and `error_code` gives more detail about that status. See [Delivery report statuses](#delivery-report-statuses) and [Delivery report error codes](#delivery-report-error-codes).
 
-* **Source Number**: The destination address of the original message.
+Both timestamps are in UTC. `date_received` is when the notification was generated. `submitted_date` is when the status of the message changed. For a delivered message, this may be when the handset received it.
 
-* **Date Received**: The date and time at which this notification was generated in UTC.
+`original_text` is the text of the original message, and is omitted when the message is delivered as RCS. For RCS messages sent with a callback URL, `content` is the message text and `suggestions` holds the top-level suggestions. `rich_content` holds the `media`, `card`, `carousel` or `location` from the send, including any suggestions on a card or carousel. Each is present only when the original message included it.
 
-* **Status**: The status of the message as indicated by this delivery report. The status field can be one of the following values:
+`billing_units` is the number of billing units charged for the message. `delay` is deprecated and no longer in use.
 
-  * `enroute`: Message has been received by the gateway and is being processed (or waiting to be processed).
-  * `submitted`: Message has been submitted to a provider/carrier for delivery.
-  * `delivered`: Message delivery has been confirmed by the provider, including to the handset (where possible).
-  * `expired`: The message has expired.
-  * `rejected`: The message will not be delivered - permanent failure. Reasons may include usage limit exceeded, insufficient credit, number blocked, or content filtered
-  * `failed`: The message has failed. Reasons may include no active routes to destination or undeliverable by downstream provider.
+### Delivery report statuses
 
-* **Delay**: _Deprecated, no longer in use_
+The `status` field can be one of the following values:
 
-* **Billing Units**: The number of billing units charged for the message.
+| Status | Description |
+|---|---|
+| `enroute` | Message has been received by the gateway and is being processed (or waiting to be processed). |
+| `submitted` | Message has been submitted to a provider/carrier for delivery. |
+| `delivered` | Message delivery has been confirmed by the provider, including to the handset (where possible). |
+| `read` | RCS only. The handset sent a read receipt, after `delivered`. |
+| `expired` | The message has expired. |
+| `rejected` | The message will not be delivered - permanent failure. Reasons may include usage limit exceeded, insufficient credit, number blocked, or content filtered. |
+| `failed` | The message has failed. Reasons may include no active routes to destination or undeliverable by downstream provider. |
 
-* **Submitted Date**: Date time status of the message changed in UTC. For a delivered DR this may indicate the time at which the message was received on the handset.
+### Delivery report error codes
 
-* **Original Text**: Text of the original message. Omitted when the message is delivered as RCS.
+The `error_code` field is a status code that provides additional information about the message status:
 
-* **Content**: RCS message text. Present on the callback URL webhook when the RCS message included `content`.
-
-* **Suggestions**: Top-level RCS suggestions from the send. Present for RCS text that included `suggestions`. Suggestions on a card or carousel stay inside `rich_content`.
-
-* **Rich Content**: RCS `rich_content` from the send (`media`, `card`, `carousel`, or `location`). Present when the RCS message included `rich_content`.
-
-* **Message ID**: ID of the original message.
-
-* **Vendor Account ID**: The account used to submit the original message. The vendor will always be `SinchEU`
-
-* **Error Code**: A status code which provides additional information about the message status:
-
-  * `101`: Message being processed by the gateway.
-  * `102`: Message is being rerouted to a different provider after failing via the first provider.
-  * `151`: Message held for screening.
-  * `200`: Message submitted to downstream provider for delivery.
-  * `210`: Message accepted by downstream provider.
-  * `211`: Message is enroute for delivery by provider.
-  * `212`: Message submitted. Delivery pending.
-  * `213`: Message scheduled for delivery by downstream provider.
-  * `220`: Message delivered.
-  * `221`: Message delivered to the handset.
-  * `320`: Message validity period has expired (prior to submission).
-  * `401`: Message validity period has expired (before delivery).
-  * `301`: Usage threshold reached. Message discarded.
-  * `302`: Destination address blocked. Message discarded.
-  * `303`: Source address blocked. Message discarded.
-  * `304`: Message dropped. Contact support.
-  * `305`: Message discarded due to duplicate detection.
-  * `402`: Message rejected by downstream provider.
-  * `403`: Message skipped by downstream provider.
-  * `410`: Invalid source address.
-  * `411`: Invalid destination address.
-  * `412`: Destination address blocked.
-  * `413`: SMS service unavailable on destination.
-  * `414`: Destination unreachable.
-  * `330`: Gateway failure.
-  * `331`: Message discarded.
-  * `332`: No available route to destination.
-  * `333`: Source address unsupported for this destination.
-  * `400`: Message failed; undeliverable.
-  * `405`: Message cancelled or deleted by provider.
+| Code | Description |
+|---|---|
+| `101` | Message being processed by the gateway. |
+| `102` | Message is being rerouted to a different provider after failing via the first provider. |
+| `151` | Message held for screening. |
+| `200` | Message submitted to downstream provider for delivery. |
+| `210` | Message accepted by downstream provider. |
+| `211` | Message is enroute for delivery by provider. |
+| `212` | Message submitted. Delivery pending. |
+| `213` | Message scheduled for delivery by downstream provider. |
+| `220` | Message delivered. |
+| `221` | Message delivered to the handset. |
+| `301` | Usage threshold reached. Message discarded. |
+| `302` | Destination address blocked. Message discarded. |
+| `303` | Source address blocked. Message discarded. |
+| `304` | Message dropped. Contact support. |
+| `305` | Message discarded due to duplicate detection. |
+| `320` | Message validity period has expired (prior to submission). |
+| `330` | Gateway failure. |
+| `331` | Message discarded. |
+| `332` | No available route to destination. |
+| `333` | Source address unsupported for this destination. |
+| `400` | Message failed; undeliverable. |
+| `401` | Message validity period has expired (before delivery). |
+| `402` | Message rejected by downstream provider. |
+| `403` | Message skipped by downstream provider. |
+| `405` | Message cancelled or deleted by provider. |
+| `410` | Invalid source address. |
+| `411` | Invalid destination address. |
+| `412` | Destination address blocked. |
+| `413` | SMS service unavailable on destination. |
+| `414` | Destination unreachable. |
 
 [← All services](../index.md)

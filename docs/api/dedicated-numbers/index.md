@@ -42,7 +42,7 @@ The Numbers API allows your to purchase, provision and configure the dedicated n
 
 To learn more about the benefits of dedicated numbers, and their use cases, visit our [feature page](https://support.app.sinch.com/hc/en-us/articles/10526389880207-Dedicated-numbers).
 
-This is a paid feature and must be enabled on your account. Please contact [support@app.sinch.com](mailto:support@app.sinch.com) or your account manager.
+This is a paid feature and must be enabled on your account. Please [contact support](https://support.app.sinch.com/hc/en-us/articles/10765297401999-Contact-support) or your account manager.
 
 ## Concepts
 

@@ -103,7 +103,7 @@ Currently, Trusted Sender ID supports two types of Sender ID: Alpha Tags and Per
   3. Make a request to the **Submitting a Verification Code** endpoint, using the verification code that was sent in the previous step. A 200 OK response will indicate the number has been verified and is ready for use.
   4. To delete or manage the sender later, call **Get all approved sender addresses** and use the **address** UUID from that response (different from the request UUID in step 1).
 
-  ⚠️ Own numbers need to be re-verified every 12 months. You will be notified by email that verification of your number is about to expire.
+  **Important:** Own numbers need to be re-verified every 12 months. You will be notified by email that verification of your number is about to expire.
 
   ### Requesting a Source Address on behalf of a sub-account
   By default, all requests made through the API are made on behalf of the account that the API keys used to authorize the request were made on. API keys created on a parent account can request a source address on behalf of a sub-account. To do this, include a header key ```Account``` with the sub-account ID as the value. For example: 
@@ -117,6 +117,7 @@ Currently, Trusted Sender ID supports two types of Sender ID: Alpha Tags and Per
   Content-Type: application/json
   Authorization: Basic dGhpc2lzYWtleTp0aGlzaXNhc2VjcmV0Zm9ybW1iYXNpY2F1dGhyZXN0YXBp
   Account: mySubAccount
+
   {
     "sender_address": "+61341234131",
     "sender_address_type": "INTERNATIONAL",

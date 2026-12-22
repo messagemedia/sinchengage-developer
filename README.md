@@ -87,6 +87,8 @@ The ReDoc page shows four extra operations, **Send SMS**, **Send MMS**, **Send T
 
 - Config: [`spec/doc-variants/message-types.yaml`](spec/doc-variants/message-types.yaml) (not referenced from `openapi.yaml`). Each entry lists `fields`, `required`, `examples` (keys from the `SendMessages` request examples), `responses` and a description.
 - Script: `scripts/add-doc-variants.mjs` reads `.tmp/openapi.injected.yaml` and writes `.tmp/openapi.docs.yaml`, which `build-docs` renders. Internally the paths are `/v1/messages#sms` etc.; `web/llm-actions.js` hides the `#...` suffix on the page.
+- The same script relabels `json` and `plain` code blocks in descriptions so ReDoc can highlight them. Keep writing `json` and `plain` (for HTTP requests) in the spec.
+- It also adds a **Request** sample (the plain HTTP request) as the first tab on operations with no request body, where ReDoc has no **Payload** tab to show. It is generated from the path, method and required parameters.
 - To add a field or example: add the field to `components/schemas/Message.yaml` or the example to `spec/paths/messages/v1_messages.yaml` first, then list it in the config for the types that accept it.
 - The build fails (exit 1, with a message) if the config names a field, example or response that does not exist in the source operation, a required field that is not listed in `fields`, a duplicate `operationId`, or a missing Markdown file.
 
@@ -95,9 +97,13 @@ Static assets and the Handlebars HTML template used by `redocly build-docs`.
 
 | Path | Purpose |
 |------|---------|
-| `/web/index.html` | ReDoc HTML template (`{{{redocHead}}}` / `{{{redocHTML}}}`). Loads the page-actions widget styles (inline) and `llm-actions.js`. |
+| `/web/index.html` | ReDoc HTML template (`{{{redocHead}}}` / `{{{redocHTML}}}`). Holds the site header; loads `theme.css`, `llm-actions.js` and `docs-ui.js`. |
+| `/web/theme.css` | Page styling the ReDoc theme can't reach (header, sidebar, intro panel, sample cards, page actions). Colours that ReDoc's theme supports are set in `redocly.yaml`. Values are Sinch Brand Design System tokens, theme `engage-light`. |
+| `/web/docs-ui.js` | Quick-start cards in the intro panel, callout styling for paragraphs starting "Note:", "Warning:" or "Important:", `/` and Cmd/Ctrl+K search shortcut, deep-link scrolling below the header. |
+| `/web/fonts/` | Self-hosted Host Grotesk and DM Mono (SIL Open Font License, included). |
 | `/web/llm-actions.js` | "Copy for LLM / View as Markdown" page-actions widget script (see below). |
-| `/web/logo.png`, `/web/logo.svg` | Brand logo (`x-logo` in the spec points at `./logo.png`). |
+| `/web/logo-one-line.svg` | Official one-line logo shown in the site header. |
+| `/web/logo.png`, `/web/logo.svg` | Stacked logo (`x-logo` in the spec points at `./logo.png`; hidden on the page because the header has the logo). |
 | `/web/favicon.png` | Favicon linked from the template. |
 | `/web/message-flow.png` | Image referenced from the API description. |
 
@@ -128,7 +134,7 @@ The script fails the build (non-zero exit) if a curated link points at a missing
 ReDoc Community Edition (`@redocly/cli` + `redocly build-docs`) has **no** built-in page
 actions — `navigation.actions` in `redocly.yaml` is a Redocly Realm/Reunite feature and does
 nothing here. Instead, a small dependency-free widget lives in `web/llm-actions.js` (loaded
-by `web/index.html`; its styles stay inline in the template):
+by `web/index.html`; its styles are in `web/theme.css`):
 
 - Two simple text links are added inline with each section's heading, on the light
   description panel (they scroll with the content — they are **not** a floating overlay):

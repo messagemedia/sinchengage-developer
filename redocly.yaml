@@ -45,7 +45,75 @@ openapi:
   # one click away; the JSON samples beside it are fully expanded. `all` made
   # Send RCS ~2.4x longer (81 fields vs 26).
   schemaExpansionLevel: 3
+  # The site header (web/index.html) carries the logo and is 64px tall:
+  # offset sticky panels and deep links by it. ReDoc's own logo is hidden in
+  # web/theme.css (Community Edition ignores `hideLogo`).
+  scrollYOffset: 64
+  # Colours, radii and type come from the Sinch Brand Design System, theme
+  # "engage-light" (token name in the comment). Anything the theme cannot reach
+  # is in web/theme.css, which defines the same tokens as CSS variables.
   theme:
+    spacing:
+      sectionVertical: 32
     colors:
       primary:
-        main: '#32329f'
+        main: '#165eee' # text-action-secondary
+      success:
+        main: '#2c7a4e' # status-success-600
+      error:
+        main: '#c9331c' # text-danger
+      warning:
+        main: '#ad5123' # status-warning-600
+      responses: # rows in "Responses"; borders and text are in web/theme.css
+        success:
+          color: '#266343' # status-success-700
+          backgroundColor: '#ebffed' # status-success-50
+        error:
+          color: '#a82511' # status-danger-700
+          backgroundColor: '#fff7f5' # status-danger-50
+        redirect:
+          color: '#8f411f' # status-warning-700
+          backgroundColor: '#fff9f0' # status-warning-50
+        info:
+          color: '#1750c2' # status-info-700
+          backgroundColor: '#f7faff' # status-info-50
+      text:
+        primary: '#364047' # neutral-750
+        secondary: '#626c73' # neutral-600
+      border:
+        dark: '#dce2e5' # border-stroke-3
+        light: '#f0f3f5' # border-stroke-2
+      http:
+        get: '#2c7a4e' # status-success-600
+        post: '#165eee' # status-info-600
+        put: '#ad5123' # status-warning-600
+        patch: '#8f411f' # status-warning-700
+        delete: '#c9331c' # status-danger-600
+    schema:
+      linesColor: '#c4ccd1' # neutral-300
+      nestedBackground: '#f7f9fa' # surface-neutral-bgd-1
+      typeNameColor: '#626c73' # neutral-600
+      typeTitleColor: '#626c73'
+      requireLabelColor: '#c9331c' # text-danger
+    typography:
+      fontSize: 15px
+      lineHeight: 1.6em
+      fontFamily: '"Host Grotesk", Arial, "Helvetica Neue", Helvetica, sans-serif'
+      headings:
+        fontFamily: '"Host Grotesk", Arial, "Helvetica Neue", Helvetica, sans-serif'
+        fontWeight: '600'
+      code:
+        fontSize: 13px
+        fontFamily: '"DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace'
+        color: '#1a2126' # neutral-900
+        backgroundColor: '#f0f3f5' # surface-neutral-bgd-2
+    sidebar:
+      width: 288px
+      backgroundColor: '#ffffff'
+      textColor: '#4b575e' # text-body
+      activeTextColor: '#000000' # text-accent
+    rightPanel:
+      backgroundColor: '#ffffff'
+      textColor: '#ffffff'
+    codeBlock:
+      backgroundColor: '#1a2126' # surface-neutral-invert
