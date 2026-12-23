@@ -39,6 +39,15 @@
     });
   }
 
+  // A scroll while ReDoc is taking over the page makes it pick the current sidebar
+  // item too early, and then the item is never highlighted. ReDoc looks at the
+  // position by itself when it is done.
+  window.addEventListener('scroll', function (event) {
+    if (!ready && root.hasAttribute('data-started')) {
+      event.stopImmediatePropagation();
+    }
+  }, true);
+
   function start() {
     // When ReDoc has taken over the page it moves the sidebar below the header.
     // That is the first thing it changes, and the sign that it is done.
