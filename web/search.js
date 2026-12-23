@@ -212,16 +212,19 @@
     var phrase = terms.join(' ');
     return entries.map(function (entry, order) {
       var score = 0;
+      var matched = []; // the terms as found in this entry
       for (var i = 0; i < terms.length; i++) {
         var term = terms[i];
         var points = scoreTerm(entry, term);
         if (!points && term.length > 3 && term.slice(-1) === 's') {
-          points = scoreTerm(entry, term.slice(0, -1)) * 0.9; // "webhooks" finds "webhook"
+          term = term.slice(0, -1); // "webhooks" finds "webhook"
+          points = scoreTerm(entry, term) * 0.9;
         }
         if (!points) {
           return null; // every word has to match something
         }
         score += points;
+        matched.push(term);
       }
       score /= terms.length;
       if (entry.lower.title === phrase) {
@@ -229,7 +232,7 @@
       } else if (entry.lower.title.indexOf(phrase) === 0) {
         score += 20;
       }
-      return { entry: entry, score: score, order: order };
+      return { entry: entry, terms: matched, score: score, order: order };
     }).filter(Boolean).sort(function (a, b) {
       return b.score - a.score || a.order - b.order;
     }).slice(0, MAX_RESULTS);
@@ -377,7 +380,7 @@
     return link;
   }
 
-  function appendGroup(name, group, terms) {
+  function appendGroup(name, group) {
     if (!group.length) {
       return;
     }
@@ -387,8 +390,8 @@
     box.setAttribute('role', 'group');
     box.setAttribute('aria-labelledby', heading.id);
     box.appendChild(heading);
-    group.forEach(function (entry) {
-      box.appendChild(buildOption(entry, terms));
+    group.forEach(function (result) {
+      box.appendChild(buildOption(result.entry, result.terms));
     });
     list.appendChild(box);
   }
@@ -396,7 +399,9 @@
   function byIds(ids) {
     return ids.map(function (id) {
       return entries.find(function (entry) { return entry.id === id; });
-    }).filter(Boolean);
+    }).filter(Boolean).map(function (entry) {
+      return { entry: entry, terms: [] };
+    });
   }
 
   function select(index, scroll) {
@@ -423,10 +428,9 @@
     status.textContent = '';
     if (!query) {
       var recent = getRecent();
-      appendGroup('Recently opened', byIds(recent), []);
-      appendGroup('Suggested', byIds(SUGGESTED.filter(function (id) { return recent.indexOf(id) === -1; })), []);
+      appendGroup('Recently opened', byIds(recent));
+      appendGroup('Suggested', byIds(SUGGESTED.filter(function (id) { return recent.indexOf(id) === -1; })));
     } else {
-      var terms = getTerms(query);
       var results = search(query);
       var groups = [
         { name: 'Endpoints', results: results.filter(function (r) { return r.entry.isOperation; }) },
@@ -437,7 +441,7 @@
         return b.results[0].score - a.results[0].score;
       });
       groups.forEach(function (group) {
-        appendGroup(group.name, group.results.map(function (r) { return r.entry; }), terms);
+        appendGroup(group.name, group.results);
       });
       if (results.length) {
         status.textContent = results.length === MAX_RESULTS ? 'Top ' + MAX_RESULTS + ' results' :
@@ -521,7 +525,7 @@
   }
 
   document.addEventListener('keydown', function (event) {
-    var cmdK = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
+    var cmdK = (event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 'k';
     var slash = event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !isTyping(event.target);
     if (!cmdK && !slash) {
       return;
