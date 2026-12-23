@@ -427,6 +427,7 @@ button:focus-visible,
   top: var(--header-height) !important;
   height: calc(100vh - var(--header-height)) !important;
   border-right: 1px solid var(--border-stroke-3);
+  contain: layout paint; /* animating the sidebar never lays out the page */
 }
 .menu-content .scrollbar-container {
   padding-top: 8px;
@@ -440,6 +441,10 @@ button:focus-visible,
   font-size: 14px;
   line-height: 20px;
   text-transform: none;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+.menu-content [role="menuitem"] > label > svg {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .menu-content [role="menuitem"] > label.-depth2 {
   padding-left: 24px;
@@ -459,6 +464,18 @@ button:focus-visible,
   background: var(--brand-primary-100);
   color: var(--text-accent);
   font-weight: 500;
+}
+/* Below ReDoc's breakpoint the sidebar is a full-screen menu. */
+@media (max-width: 50rem) and (prefers-reduced-motion: no-preference) {
+  .menu-content {
+    animation: menu-in 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 /* Method after the name, as coloured text rather than a filled badge. */
 .menu-content .operation-type {
@@ -678,7 +695,9 @@ button:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .search-trigger,
   .search-panel,
-  .search-panel::backdrop {
+  .search-panel::backdrop,
+  .menu-content [role="menuitem"] > label,
+  .menu-content [role="menuitem"] > label > svg {
     transition: none;
   }
 }
