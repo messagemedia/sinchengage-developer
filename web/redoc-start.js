@@ -13,6 +13,13 @@
   var waiting = [];
   var ready = false;
 
+  // Older browsers don't turn the intro extras into a shadow root by themselves.
+  var extras = root.querySelector('template[shadowrootmode]');
+  if (extras) {
+    extras.parentElement.attachShadow({ mode: 'open' }).appendChild(extras.content);
+    extras.remove(); // ReDoc expects its HTML without it
+  }
+
   window.docsReady = function (callback) {
     if (ready) {
       callback();
@@ -52,6 +59,12 @@
     start();
   } else if (bundle) {
     bundle.addEventListener('load', start);
-    bundle.addEventListener('error', finish); // the page still works as a document
+    // The script can fail before this one runs, too early to hear its error event.
+    // The page's own load event always comes later. It still works as a document.
+    window.addEventListener('load', function () {
+      if (!window.Redoc) {
+        finish();
+      }
+    });
   }
 })();
