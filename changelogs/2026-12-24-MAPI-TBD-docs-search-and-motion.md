@@ -19,6 +19,8 @@
 - The page shows and can be used before ReDoc's script has loaded. It used to wait for that script, then draw everything a second time. If the script can't be loaded, the page still works as a plain document.
 - The quick-start cards and contact links in the intro are part of the page, instead of being added after it loads.
 - Links to an endpoint land on its heading, including when ReDoc loads late.
+- After following a link to a section, Tab and screen readers continue from that section.
+- The contact and licence links in the intro open in a new tab.
 - Animations are off when the reader prefers reduced motion.
 - Removed the Features section (De-Duplication, Social Sending, Familiar Sender, Character Converter) from the intro and from `info.description` in the published OpenAPI file. Links to `#section/Features` now open the top of the page.
 - Fixed two HMAC Authentication examples: a stray space in `headers  =`, which made the header invalid when copied, and stray backticks after the signature in the example without a body.

@@ -13,6 +13,10 @@
     outline: 2px solid var(--border-action-focus);
     outline-offset: 2px;
   }
+  a[target]::after {
+    content: " ↗";
+    content: " ↗" / " (opens in a new tab)";
+  }
   .links {
     display: flex;
     flex-wrap: wrap;
@@ -52,10 +56,10 @@
 </style>
 <slot></slot>
 <div class="links">
-  <a href="https://support.app.sinch.com/hc/en-us/articles/10765297401999-Contact-support">Contact support</a>
-  <a href="https://support.app.sinch.com/hc">Help Centre</a>
-  <span>License: <a href="https://www.apache.org/licenses/LICENSE-2.0.html">Apache 2.0</a></span>
-  <a href="https://www.sinch.com/legal/terms-and-conditions/">Terms of Service</a>
+  <a href="https://support.app.sinch.com/hc/en-us/articles/10765297401999-Contact-support" target="_blank" rel="noopener">Contact support</a>
+  <a href="https://support.app.sinch.com/hc" target="_blank" rel="noopener">Help Centre</a>
+  <span>License: <a href="https://www.apache.org/licenses/LICENSE-2.0.html" target="_blank" rel="noopener">Apache 2.0</a></span>
+  <a href="https://www.sinch.com/legal/terms-and-conditions/" target="_blank" rel="noopener">Terms of Service</a>
 </div>
 <nav class="cards" aria-label="Quick start">
   <a href="#tag/Basic-Authentication"><strong>Authenticate</strong><span>Sign requests with Basic or HMAC authentication.</span></a>
