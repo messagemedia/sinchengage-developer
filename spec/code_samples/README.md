@@ -1,38 +1,29 @@
-# Code samples
+# cURL samples
 
-Request samples are injected as [`x-codeSamples`](https://github.com/Rebilly/ReDoc/blob/master/docs/redoc-vendor-extensions.md#x-code-samples) at build time by `scripts/inject-code-samples.mjs`.
+Every operation has one cURL sample. `scripts/inject-code-samples.mjs` adds it to the published OpenAPI file and the docs page as [`x-codeSamples`](https://redocly.com/docs-legacy/api-reference-docs/specification-extensions/x-code-samples) at build time.
 
-**Policy:** only nonempty samples with the correct language extension are published. Empty placeholder files are not kept.
+Only cURL is published. It works for any language, and there is one file to update when a request changes.
 
-**Style:** pure-language HTTP samples (no MessageMedia/Sinch SDKs). Prefer language stdlib or the most common HTTP client. Use Basic Auth with placeholders `YOUR_API_KEY` / `YOUR_API_SECRET` / `YOUR_API_HOST` (set the host from the regional servers listed in the main docs). HMAC is mentioned only as a one-line availability comment.
+## Add or change a sample
 
-## Layout
+1. Create or edit `curl/<path>/<verb>.sh`. `<path>` is the API path without the first `/`, and with every other `/` replaced by `@`:
+   - `curl/v1@messages/post.sh` → `POST /v1/messages`
+   - `curl/v1@messages@{messageId}/get.sh` → `GET /v1/messages/{messageId}`
+2. Update the cURL example on the endpoint's Markdown page under `docs/api`. "Copy for LLM", `llms-full.txt` and AI tools read that page.
+3. Run `npm run lint`.
 
-Path: `<lang>/<path>/<HTTP verb>.<extension>` where:
+Copy an existing sample to start from. Use Basic Authentication, the placeholders `YOUR_API_KEY`, `YOUR_API_SECRET` and `YOUR_API_HOST`, and `<<'EOF'` for a JSON body.
 
-| Part | Meaning |
-|------|---------|
-| `<lang>` | Language folder name (must match one of: `curl`, `C#`, `Java`, `JavaScript`, `PHP`, `Python`, `Ruby`) |
-| `<path>` | API path with `/` replaced by `@` |
-| `<HTTP verb>` | HTTP method of the target operation |
-| `<extension>` | **Must** match the language (see below). Empty files are rejected. |
+`curl/v1@messages/post.sh` is also the template for the Send SMS, MMS, TTS and RCS samples (`scripts/add-doc-variants.mjs`).
 
-Examples:
+## What lint checks
 
-- `curl/v1@messages/post.sh` → `POST /v1/messages`
-- `JavaScript/v1@messages@{messageId}/get.js` → `GET /v1/messages/{messageId}`
-- `Python/v1@webhooks@messages/get.py` → `GET /v1/webhooks/messages`
+CI fails if:
 
-## Required extensions
+- an operation has no sample, or a sample has no operation
+- a sample's method or URL doesn't match its operation
+- a sample has a shell syntax error or an invalid JSON body
+- an operation has no Markdown page, or its page has no cURL example
+- there are samples in another language
 
-| Language folder | Allowed extensions |
-|-----------------|--------------------|
-| `curl` | `.sh` |
-| `C#` | `.cs` |
-| `Java` | `.java` |
-| `JavaScript` | `.js`, `.mjs`, `.cjs`, `.ts` |
-| `PHP` | `.php` |
-| `Python` | `.py` |
-| `Ruby` | `.rb` |
-
-`npm run inject` / `npm run build` fails if a sample has the wrong extension for its folder or is empty, so blank or mislabeled tabs cannot ship in the docs.
+Nothing is sent to the API, so try a new sample yourself before you publish it.

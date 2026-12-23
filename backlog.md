@@ -68,7 +68,7 @@ Draft follow-up tickets for the Sinch Engage API documentation. Create them in J
 | **Suggested type** | Story |
 | **Suggested title** | Fill missing Engage code samples (~409 gaps across 73 operations) |
 | **Contract change** | No — docs-only |
-| **Status** | Done via [MAPI-2472](https://messagemedia.atlassian.net/browse/MAPI-2472) — pure-language samples for curl / C# / Java / JavaScript / PHP / Python / Ruby across all GA operations; `spec/code_samples/TODO.md` removed |
+| **Status** | Done via [MAPI-2472](https://messagemedia.atlassian.net/browse/MAPI-2472) — pure-language samples for curl / C# / Java / JavaScript / PHP / Python / Ruby across all GA operations; `spec/code_samples/TODO.md` removed. **Superseded 2026-12-24:** only cURL samples are kept, see `spec/code_samples/README.md` |
 
 **Problem:** Empty/wrong-language sample stubs were removed; the coverage matrix previously tracked large gaps (Contacts, Messaging Reports, Source Address, and others).
 
