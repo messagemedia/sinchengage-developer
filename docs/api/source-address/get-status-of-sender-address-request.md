@@ -136,21 +136,6 @@ curl -X GET "https://eu.app.api.sinch.com/v1/messaging/numbers/sender_address/re
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/v1/messaging/numbers/sender_address/requests/<id>", {
-  method: "GET",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json"
-  }
-});
-
-const result = await response.json();
-console.log(result);
-```
-
 ## Error handling
 
 - **400**: Bad request
@@ -178,7 +163,7 @@ A successful request to the get message status endpoint will return a response b
       "AU"
     ],
     "reason": "This is my approval reason",
-    "label": "label"
+    "label": "label",
     "status": "APPROVED",
     "account_id": "sample",
     "created_date": "2023-09-07T05:48:26.741Z",

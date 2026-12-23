@@ -65,27 +65,6 @@ curl -sS -X DELETE "${API_HOST}/v1/number_authorisation/mt/blacklist/${NUMBER}" 
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const apiKey = 'YOUR_API_KEY';
-const apiSecret = 'YOUR_API_SECRET';
-const apiHost = 'https://eu.app.api.sinch.com';
-const number = '+61491570156';
-const auth = Buffer.from(`${apiKey}:${apiSecret}`).toString('base64');
-
-const response = await fetch(`${apiHost}/v1/number_authorisation/mt/blacklist/${number}`, {
-  method: 'DELETE',
-  headers: {
-    Authorization: `Basic ${auth}`,
-    Accept: 'application/json',
-  },
-});
-
-console.log(response.status);
-console.log(await response.text());
-```
-
 ## Error handling
 
 - **401 Unauthorized**: No valid authentication details were provided. Add valid authentication details to the request.

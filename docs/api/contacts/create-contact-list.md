@@ -132,26 +132,6 @@ curl -X POST "https://eu.app.api.sinch.com/api/v1/contacts/lists" \
 }'
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/api/v1/contacts/lists", {
-  method: "POST",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json",
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify({
-    "name": "My group",
-    "alias": "Group1"
-  })
-});
-
-const result = await response.json();
-console.log(result);
-```
-
 ## Error handling
 
 - **400 Bad Request**: Request has incorrect values

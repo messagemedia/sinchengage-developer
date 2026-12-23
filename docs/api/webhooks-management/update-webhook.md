@@ -175,27 +175,6 @@ curl -X PATCH "https://eu.app.api.sinch.com/v1/webhooks/messages/76fa7010-8c1f-4
   }'
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const webhookId = "76fa7010-8c1f-4a24-917a-4d62a54e744d";
-
-const response = await fetch(`https://eu.app.api.sinch.com/v1/webhooks/messages/${webhookId}`, {
-  method: "PATCH",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify({
-    url: "http://new-webhook-url.com",
-    events: ["DELIVERED_DR", "FAILED_DR"]
-  })
-});
-
-const webhook = await response.json();
-console.log(webhook);
-```
-
 ## Error handling
 
 - **400 Bad Request**: Unexpected error in API call. See HTTP response body for details. Returned when the request body cannot be parsed, the `url` is invalid (malformed hostname or DNS syntax, unsupported scheme, or invalid path), an `events` value is not recognised, the `events`, `encoding` or `method` is null, the `headers` has a Content-Type attribute, the body is empty, all fields are null, or `events: []` is supplied (per operation note). Example responses:

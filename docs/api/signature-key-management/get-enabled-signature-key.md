@@ -70,24 +70,6 @@ curl -X GET "https://eu.app.api.sinch.com/v1/iam/signature_keys/enabled" \
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch(
-  "https://eu.app.api.sinch.com/v1/iam/signature_keys/enabled",
-  {
-    method: "GET",
-    headers: {
-      "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-      "Accept": "application/json"
-    }
-  }
-);
-
-const key = await response.json();
-console.log(key);
-```
-
 ## Error handling
 
 - **401 Unauthorized**: No valid authentication details were provided. Verify Basic or HMAC credentials.
@@ -106,7 +88,7 @@ Retrieve the currently enabled signature key.
 
 A successful request for the `get enabled signature key` endpoint will return a response body as follows:
 
-```javascript
+```json
 {
     "key_id": "7ca628a8-08b0-4e42-aeb8-960b37049c31",
     "cipher": "RSA",

@@ -334,32 +334,6 @@ curl -X POST "https://eu.app.api.sinch.com/v1/webhooks/messages" \
   }'
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/v1/webhooks/messages", {
-  method: "POST",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify({
-    url: "http://webhook.com",
-    method: "POST",
-    encoding: "JSON",
-    headers: {},
-    events: ["ENROUTE_DR", "DELIVERED_DR"],
-    template: '{"id":"$mtId","status":"$statusCode"}',
-    read_timeout: 5000,
-    retries: 3,
-    retry_delay: 30
-  })
-});
-
-const webhook = await response.json();
-console.log(webhook);
-```
-
 ## Error handling
 
 - **400 Bad Request**: Unexpected error in API call. See HTTP response body for details. Returned when the request body cannot be parsed, the `url` is invalid (malformed hostname or DNS syntax, unsupported scheme, or invalid path), an `events` value is not recognised, the `events`, `encoding` or `method` is null, the `headers` has a Content-Type attribute, or the account already has 150 or more webhooks (per operation note). Example responses:

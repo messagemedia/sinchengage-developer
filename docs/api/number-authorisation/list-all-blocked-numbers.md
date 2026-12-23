@@ -107,27 +107,6 @@ curl -sS -X GET "${API_HOST}/v1/number_authorisation/mt/blacklist?token=${TOKEN}
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const apiKey = 'YOUR_API_KEY';
-const apiSecret = 'YOUR_API_SECRET';
-const apiHost = 'https://eu.app.api.sinch.com';
-const token = 'eyJwYWdlIjoyfQ';
-const auth = Buffer.from(`${apiKey}:${apiSecret}`).toString('base64');
-
-const response = await fetch(`${apiHost}/v1/number_authorisation/mt/blacklist?token=${token}`, {
-  method: 'GET',
-  headers: {
-    Authorization: `Basic ${auth}`,
-    Accept: 'application/json',
-  },
-});
-
-console.log(response.status);
-console.log(await response.json());
-```
-
 ## Error handling
 
 - **401 Unauthorized**: Unauthorized. Verify the authentication credentials on the request.

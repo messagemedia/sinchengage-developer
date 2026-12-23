@@ -169,37 +169,6 @@ curl -X POST "https://eu.app.api.sinch.com/v2-preview/reporting/detail/scheduled
 }'
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/v2-preview/reporting/detail/scheduled", {
-  "method": "POST",
-  "headers": {
-    "Authorization": "Basic BASE64_ENCODED_CREDENTIALS",
-    "Accept": "application/json",
-    "Content-Type": "application/json"
-  },
-  "body": JSON.stringify({
-  "label": "Weekly Report",
-  "schedule": {
-    "timezone": "UTC",
-    "cron_expression": "0 0 * * * ? *",
-    "type": "cron"
-  },
-  "report": {
-    "period": "THIS_WEEK"
-  }
-})
-});
-
-if (!response.ok) {
-  throw new Error(`Request failed: ${response.status}`);
-}
-
-const result = response.status === 204 ? null : await response.json();
-console.log(result);
-```
-
 ## Error handling
 
 - **400**: Bad Request

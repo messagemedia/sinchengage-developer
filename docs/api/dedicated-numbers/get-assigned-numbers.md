@@ -148,25 +148,6 @@ curl -X GET "https://eu.app.api.sinch.com/v1/messaging/numbers/dedicated/assignm
   -H "Accept: application/json;charset=UTF-8"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const url = new URL("https://eu.app.api.sinch.com/v1/messaging/numbers/dedicated/assignments");
-url.searchParams.set("country", "AU");
-url.searchParams.set("types", "MOBILE,LANDLINE");
-url.searchParams.set("page_size", "20");
-url.searchParams.set("sort_direction", "ASCENDING");
-
-const response = await fetch(url, {
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json;charset=UTF-8"
-  }
-});
-const result = await response.json();
-console.log(result.data, result.pagination?.next_token);
-```
-
 ## Error handling
 
 - **401 Unauthorized**: Unauthorized. Verify Basic or HMAC credentials on the request.

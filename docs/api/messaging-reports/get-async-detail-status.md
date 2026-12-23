@@ -87,25 +87,6 @@ curl -X GET "https://eu.app.api.sinch.com/v2-preview/reporting/messages/async/st
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/v2-preview/reporting/messages/async/status?report_id=abc", {
-  "method": "GET",
-  "headers": {
-    "Authorization": "Basic BASE64_ENCODED_CREDENTIALS",
-    "Accept": "application/json"
-  }
-});
-
-if (!response.ok) {
-  throw new Error(`Request failed: ${response.status}`);
-}
-
-const result = response.status === 204 ? null : await response.json();
-console.log(result);
-```
-
 ## Error handling
 
 - **400**: Bad Request

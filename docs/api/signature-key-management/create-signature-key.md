@@ -97,26 +97,6 @@ curl -X POST "https://eu.app.api.sinch.com/v1/iam/signature_keys" \
   -d '{"digest":"SHA224","cipher":"RSA"}'
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/v1/iam/signature_keys", {
-  method: "POST",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json",
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify({
-    digest: "SHA224",
-    cipher: "RSA"
-  })
-});
-
-const key = await response.json();
-console.log(key);
-```
-
 ## Error handling
 
 - **400 Bad Request**: Unexpected error in API call. See HTTP response body for details. The `details` array contains additional error detail messages.
@@ -140,7 +120,7 @@ You need to enable your signature key after creating.
 
 The most basic body has the following structure:
 
-```javascript
+```json
 {
     "digest": "SHA224",
     "cipher": "RSA"
@@ -152,7 +132,7 @@ The most basic body has the following structure:
 
 A successful request for the `create signature key` endpoint will return a response body as follows:
 
-```javascript
+```json
 {
     "key_id": "7ca628a8-08b0-4e42-aeb8-960b37049c31",
     "public_key": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCTIxtRyT5CuOD74r7UCT+AKzWNxvaAP9myjAqR7+vBnJKEvoPnmbKTnm6uLlxutnMbjKrnCCWnQ9vtBVnnd+ElhwLDPADfMcJoOqwi7mTcxucckeEbBsfsgYRfdacxgSZL8hVD1hLViQr3xwjEIkJcx1w3x8npvwMuTY0uW8+PjwIDAQAB",

@@ -114,24 +114,6 @@ curl -X GET "https://eu.app.api.sinch.com/v1/messaging/numbers/dedicated?country
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const url = new URL("https://eu.app.api.sinch.com/v1/messaging/numbers/dedicated");
-url.searchParams.set("country", "AU");
-url.searchParams.set("types", "MOBILE,LANDLINE");
-url.searchParams.set("page_size", "20");
-
-const response = await fetch(url, {
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json"
-  }
-});
-const result = await response.json();
-console.log(result.data, result.pagination?.next_token);
-```
-
 ## Error handling
 
 - **401 Unauthorized**: No valid authentication details were provided. Verify Basic or HMAC credentials on the request.

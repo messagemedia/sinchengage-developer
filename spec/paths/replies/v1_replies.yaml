@@ -27,7 +27,7 @@ get:
 
     will have the following structure:
 
-    ```javascript
+    ```json
 
     {
         "replies": [

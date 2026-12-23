@@ -137,21 +137,6 @@ curl -X GET "https://eu.app.api.sinch.com/api/v1/contacts/contacts?pageSize=1" \
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/api/v1/contacts/contacts?pageSize=1", {
-  method: "GET",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json"
-  }
-});
-
-const result = await response.json();
-console.log(result);
-```
-
 ## Error handling
 
 - **400 Bad Request**: Request has incorrect values

@@ -12,7 +12,7 @@ get:
     A successful request to the get message status endpoint will return a
     response body as follows:
 
-    ```javascript
+    ```json
 
     {
         "format": "SMS",
@@ -188,7 +188,7 @@ put:
     the value set to ```cancelled```.
 
 
-    ```javascript
+    ```json
 
 
     {

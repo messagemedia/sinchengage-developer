@@ -137,26 +137,6 @@ curl -X PATCH "https://eu.app.api.sinch.com/api/v1/contacts/custom-fields/025e93
 }'
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/api/v1/contacts/custom-fields/025e93d3-051b-43f9-b12e-4b5842228dee", {
-  method: "PATCH",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json",
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify({
-    "label": "Contact name",
-    "maxLength": 30
-  })
-});
-
-const result = await response.json();
-console.log(result);
-```
-
 ## Error handling
 
 - **400 Bad Request**: Request has incorrect values

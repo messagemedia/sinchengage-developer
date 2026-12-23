@@ -144,21 +144,6 @@ curl -X GET "https://eu.app.api.sinch.com/v1/replies" \
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/v1/replies", {
-  method: "GET",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json"
-  }
-});
-
-const result = await response.json();
-console.log(result.replies);
-```
-
 ## Error handling
 
 - **401 Unauthorized**: Unauthorized. Verify Basic or HMAC credentials on the request.

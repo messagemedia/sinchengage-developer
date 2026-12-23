@@ -82,24 +82,6 @@ curl -X GET "https://eu.app.api.sinch.com/v1/iam/signature_keys?page=1&page_size
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch(
-  "https://eu.app.api.sinch.com/v1/iam/signature_keys?page=1&page_size=20",
-  {
-    method: "GET",
-    headers: {
-      "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-      "Accept": "application/json"
-    }
-  }
-);
-
-const keys = await response.json();
-console.log(keys);
-```
-
 ## Error handling
 
 - **400 Bad Request**: Unexpected error in API call. See HTTP response body for details. The `details` array contains additional error detail messages.
@@ -118,7 +100,7 @@ Retrieve the paginated list of signature keys.
 
 A successful request for the `get signature key list` endpoint will return a response body as follows:
 
-```javascript
+```json
 [
   {
     "key_id": "7ca628a8-08b0-4e42-aeb8-960b37049c31",

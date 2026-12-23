@@ -80,25 +80,6 @@ curl -X GET "https://eu.app.api.sinch.com/v1/iam/signature_keys/7ca628a8-08b0-4e
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const keyId = "7ca628a8-08b0-4e42-aeb8-960b37049c31";
-const response = await fetch(
-  `https://eu.app.api.sinch.com/v1/iam/signature_keys/${keyId}`,
-  {
-    method: "GET",
-    headers: {
-      "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-      "Accept": "application/json"
-    }
-  }
-);
-
-const key = await response.json();
-console.log(key);
-```
-
 ## Error handling
 
 - **400 Bad Request**: Unexpected error in API call. See HTTP response body for details.
@@ -118,7 +99,7 @@ Retrieve the current detail of a signature key using the key_id returned in the 
 
 A successful request for the `get signature key detail` endpoint will return a response body as follows:
 
-```javascript
+```json
 {
     "key_id": "7ca628a8-08b0-4e42-aeb8-960b37049c31",
     "cipher": "RSA",

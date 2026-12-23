@@ -467,7 +467,7 @@ tags:
         
         _Note, multiple delivery report notifications will be received for a single message._
 
-      ```javascript
+      ```json
 
       {
         "callback_url":"http://mockbin.org/bin/ac52ebd4-eca1-4c86-bf38-4dce79633906",
@@ -503,7 +503,7 @@ tags:
       field that was on the message is present.
 
 
-      ```javascript
+      ```json
 
       {
         "callback_url":"https://my.callback.url.com",

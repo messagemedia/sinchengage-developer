@@ -215,50 +215,6 @@ curl -X POST "https://eu.app.api.sinch.com/api/v1/contacts/contacts" \
 }'
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/api/v1/contacts/contacts", {
-  method: "POST",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json",
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify({
-    "firstName": "Adam",
-    "lastName": "Smith",
-    "alias": "user1234",
-    "dateOfBirth": "2022-08-18",
-    "country": "US",
-    "state": "CA",
-    "location": "Sunset Blvd",
-    "note": "Note",
-    "channels": [
-      {
-        "channelId": "+15553456783",
-        "type": "SMS",
-        "subscriptionState": "UNSUBSCRIBED"
-      }
-    ],
-    "lists": [
-      {
-        "id": "025e93d3-051b-43f9-b12e-4b5842228dee"
-      }
-    ],
-    "customFields": [
-      {
-        "id": "025e93d3-051b-43f9-b12e-4b5842228dee",
-        "value": "John"
-      }
-    ]
-  })
-});
-
-const result = await response.json();
-console.log(result);
-```
-
 ## Error handling
 
 - **400 Bad Request**: Request has incorrect values
