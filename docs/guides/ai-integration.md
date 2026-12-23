@@ -10,9 +10,9 @@ are reading now. Nothing requires an API key — these are public URLs.
 
 | Artifact | URL | Use it for |
 |----------|-----|-----------|
-| Curated index | [`/llms.txt`](https://developers.app.sinch.com/llms.txt) | The starting point. A small (1,000–3,000 token) plain-text map of the API: authentication, every service, code samples, guides. Fetch this first. |
+| Curated index | [`/llms.txt`](https://developers.app.sinch.com/llms.txt) | The starting point. A small (1,000–3,000 token) plain-text map of the API: base URLs, authentication, every service, guides. Fetch this first. |
 | Full documentation | [`/llms-full.txt`](https://developers.app.sinch.com/llms-full.txt) | Every reference and guide page inlined in one file, each behind a stable anchor. Use it when you want the whole corpus in context or as an uploaded file. |
-| Per-page Markdown | `/docs/api/<service>/<operation>.md`<br>`/docs/guides/<guide>.md` | One clean Markdown file per operation — no HTML, no navigation chrome. Best for retrieving just the endpoint you're working on. |
+| Per-page Markdown | `/docs/api/<service>/<operation>.md`<br>`/docs/guides/<guide>.md` | One clean Markdown file per operation — no HTML, no navigation chrome, with a cURL example. Best for retrieving just the endpoint you're working on. |
 | OpenAPI specification | [`/openapi.yaml`](https://developers.app.sinch.com/openapi.yaml) · [`/openapi.json`](https://developers.app.sinch.com/openapi.json) | Machine-readable request/response schemas, enums, and constraints. The authoritative contract when generating or validating code. |
 
 Index pages list what exists: [`/docs/api/index.md`](https://developers.app.sinch.com/docs/api/index.md)
@@ -34,11 +34,12 @@ the API reference declares them in its `<head>`:
 <link rel="describedby" href="https://developers.app.sinch.com/llms.txt" title="LLM site index">
 <link rel="alternate" type="text/plain" href="https://developers.app.sinch.com/llms.txt" title="LLM site index">
 <link rel="alternate" type="text/plain" href="https://developers.app.sinch.com/llms-full.txt" title="LLM full content index">
+<link rel="alternate" type="text/markdown" href="https://developers.app.sinch.com/docs/api/index.md" title="API reference as Markdown">
 ```
 
 `rel="describedby"` is the discovery relation defined by llms.txt v2 and is the one to match
-on. The two `rel="alternate"` tags carry the same targets and are kept for agents written
-against the earlier convention.
+on. The `text/markdown` tag points to the Markdown version of the reference. The two
+`text/plain` tags are kept for agents written against the earlier convention.
 
 The OpenAPI document points at the same index from its root `externalDocs`, so a tool that
 starts from the specification can find the prose docs too:
@@ -94,7 +95,7 @@ Paste the index URL in the conversation and let it browse:
 
 ```plain
 Using https://developers.app.sinch.com/llms.txt as the source of truth,
-write a Node.js function that polls for replies.
+show me how to poll for replies and confirm them.
 ```
 
 For a Project or a custom GPT that should always have the docs on hand, download
