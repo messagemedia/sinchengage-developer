@@ -98,7 +98,7 @@
   // slow connection may have scrolled away: put them back where they were.
   var readerScrolled = false;
   var readerPosition = 0;
-  ['wheel', 'touchmove'].forEach(function (type) {
+  ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach(function (type) {
     window.addEventListener(type, function () {
       readerScrolled = true;
     }, { passive: true });
@@ -151,7 +151,8 @@
       return;
     }
     var hash = link.getAttribute('href');
-    if (!document.getElementById(decodeURIComponent(hash.slice(1)))) {
+    var section = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!section) {
       return;
     }
     event.preventDefault();
@@ -161,6 +162,10 @@
     }
     window.dispatchEvent(new HashChangeEvent('hashchange')); // ReDoc jumps here
     glideAfter(from);
+    // Tab and screen readers continue from the section, as with a normal link.
+    var heading = section.querySelector('h1, h2') || section;
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
   });
 
   /* --- Sidebar: open and close groups, keep the current item in view --- */

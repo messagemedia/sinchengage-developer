@@ -504,6 +504,10 @@ button:focus-visible,
 #redoc:not([data-started]) [data-section-id] {
   scroll-margin-top: calc(var(--header-height) - 1px);
 }
+/* Headings take focus when a link leads to them, but aren't controls. */
+.api-content :is(h1, h2)[tabindex="-1"]:focus {
+  outline: 0;
+}
 .api-content h1,
 .api-content h2,
 .api-content h3,
