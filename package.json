@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "lint": "redocly lint",
+    "lint": "redocly lint && npm run lint:samples",
+    "lint:samples": "node scripts/check-curl-samples.mjs",
     "inject": "redocly bundle engage -o .tmp/openapi.bundled.yaml && node scripts/inject-code-samples.mjs",
     "bundle": "redocly bundle engage -o web_deploy/openapi.yaml",
     "preview-docs": "npm run build && npx --yes serve web_deploy -l 8080",
