@@ -1,6 +1,5 @@
 /*
-  Focuses the sidebar search on Cmd/Ctrl+K or "/", and styles "Note: ..." and
-  "Warning: ..." paragraphs as callouts. They are plain
+  Styles "Note: ..." and "Warning: ..." paragraphs as callouts. They are plain
   paragraphs in the spec so that they still read well as Markdown.
 
   Only adds classes, which ReDoc ignores, so this doesn't wait for ReDoc. The
@@ -17,26 +16,6 @@
       }
     });
   }
-
-  function isTyping(el) {
-    return el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
-  }
-
-  document.addEventListener('keydown', function (event) {
-    var cmdK = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
-    var slash = event.key === '/' && !event.metaKey && !event.ctrlKey && !isTyping(event.target);
-    if (!cmdK && !slash) {
-      return;
-    }
-    var input = document.querySelector('.search-input');
-    // Hidden behind the menu button on small screens: leave the key alone.
-    if (!input || !input.offsetParent) {
-      return;
-    }
-    event.preventDefault();
-    input.focus();
-    input.select();
-  });
 
   markCallouts();
   var scheduled = false;

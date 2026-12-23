@@ -18,6 +18,7 @@ const ASSETS = [
   'theme.css',
   'redoc-start.js',
   'docs-ui.js',
+  'search.js',
   'fonts/host-grotesk-latin.woff2',
   'fonts/host-grotesk-OFL.txt',
   'fonts/dm-mono-latin.woff2',

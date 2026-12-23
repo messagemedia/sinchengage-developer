@@ -26,6 +26,11 @@
       <a class="site-header__logo" href="./" aria-label="Sinch Engage developer docs home">
         <img src="logo-one-line.svg" alt="Sinch Engage" width="208" height="40">
       </a>
+      <button class="search-trigger" type="button" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        <span class="search-trigger__label">Search</span>
+        <span class="search-trigger__keys" aria-hidden="true"><kbd data-search-shortcut>⌘K</kbd><span class="search-trigger__alt"> or <kbd>/</kbd></span></span>
+      </button>
       <nav class="site-header__nav" aria-label="Main">
         <a href="#tag/Basic-Authentication">Authentication</a>
         <a href="#tag/Messages">API reference</a>
@@ -44,5 +49,7 @@
     <script src="llm-actions.js" defer></script>
     <!-- Callouts: see web/docs-ui.js. -->
     <script src="docs-ui.js" defer></script>
+    <!-- Search panel (Cmd/Ctrl+K or "/"): see web/search.js. -->
+    <script src="search.js" defer></script>
   </body>
 </html>

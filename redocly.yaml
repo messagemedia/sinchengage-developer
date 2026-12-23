@@ -38,6 +38,8 @@ rules:
       - application/json;charset=UTF-8 # Dedicated Numbers
 
 openapi:
+  # The search panel in the header (web/search.js) replaces ReDoc's sidebar search.
+  disableSearch: true
   # ReDoc download controls — both files are published next to index.html on Pages.
   # downloadDefinitionUrl is set so ReDoc does not force download="openapi.json" on every link;
   # the actual buttons come from downloadUrls (browser then uses the URL filename).
