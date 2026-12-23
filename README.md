@@ -97,9 +97,13 @@ Static assets and the Handlebars HTML template used by `redocly build-docs`.
 
 | Path | Purpose |
 |------|---------|
-| `/web/index.html` | ReDoc HTML template (`{{{redocHead}}}` / `{{{redocHTML}}}`). Holds the site header; loads `theme.css`, `llm-actions.js` and `docs-ui.js`. |
+| `/web/index.html` | ReDoc HTML template (`{{{redocHead}}}` / `{{{redocHTML}}}`). Holds the site header; loads `theme.css`, `redoc-start.js`, `llm-actions.js`, `docs-ui.js`, `smooth-nav.js` and `search.js`. |
 | `/web/theme.css` | Page styling the ReDoc theme can't reach (header, sidebar, intro panel, sample cards, page actions). Colours that ReDoc's theme supports are set in `redocly.yaml`. Values are Sinch Brand Design System tokens, theme `engage-light`. |
-| `/web/docs-ui.js` | Quick-start cards in the intro panel, callout styling for paragraphs starting "Note:", "Warning:" or "Important:", `/` and Cmd/Ctrl+K search shortcut, deep-link scrolling below the header. |
+| `/web/docs-ui.js` | Callout styling for paragraphs starting "Note:", "Warning:" or "Important:". |
+| `/web/redoc-start.js` | Starts ReDoc once its script has loaded in the background. Other scripts wait for it with `docsReady(callback)`. |
+| `/web/intro-extras.html` | Contact links and quick-start cards for the intro panel, added at build time by `prepare-html.mjs`. |
+| `/web/smooth-nav.js` | Animates scrolling to a heading and opening, closing and scrolling the sidebar, on top of ReDoc's own navigation. Off when the reader prefers reduced motion. |
+| `/web/search.js` | Search panel, opened from the header, with Cmd/Ctrl+K or with `/`. Builds its index in the browser from the page and the embedded OpenAPI description. ReDoc's own search is off (`disableSearch` in `redocly.yaml`). |
 | `/web/fonts/` | Self-hosted Host Grotesk and DM Mono (SIL Open Font License, included). |
 | `/web/llm-actions.js` | "Copy for LLM / View as Markdown" page-actions widget script (see below). |
 | `/web/logo-one-line.svg` | Official one-line logo shown in the site header. |
@@ -170,6 +174,7 @@ Build helpers used by npm scripts.
 |------|---------|
 | `/scripts/inject-code-samples.mjs` | Injects `/spec/code_samples/` into `x-codeSamples` on the bundled spec. |
 | `/scripts/generate-code-samples.mjs` | Regenerates pure-language samples for all operations × languages from the bundled OpenAPI. |
+| `/scripts/prepare-html.mjs` | Last step of `build-docs`: makes ReDoc's script load in the background, so the page shows before it arrives, and adds the intro panel's links and cards. Fails the build if Redocly's HTML isn't as expected. |
 | `/scripts/copy-assets.mjs` | Copies `/web` assets into `/web_deploy` and publishes `openapi.yaml` + `openapi.json` for ReDoc downloads. |
 | `/scripts/copy-docs.mjs` | Mirrors `/docs/**/*.md` (plus images each page references) into `/web_deploy/docs/` and copies `web/llm-actions.js`, so the site can serve raw Markdown and the page-actions widget. |
 | `/scripts/generate-llms-txt.mjs` | Generates `/web_deploy/llms.txt` and `/web_deploy/llms-full.txt` from `spec/openapi.yaml` + `docs/llms-curation.yaml` + `/docs/api`, `/docs/guides`. |
