@@ -20,7 +20,7 @@ const readYaml = (file) => yaml.load(fs.readFileSync(file, 'utf8'));
 const filesIn = (dir, ext) =>
   fs
     .readdirSync(dir, { withFileTypes: true, recursive: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(ext))
+    .filter((entry) => entry.isFile() && !entry.name.startsWith('.') && entry.name.endsWith(ext))
     .map((entry) => path.join(entry.parentPath ?? entry.path, entry.name));
 
 // "/v1/messages/{messageId}" also matches a filled-in URL such as
@@ -46,11 +46,15 @@ function checkSample(file, method, apiPath) {
   if (!new RegExp(`(?:-X|--request)\\s+${verb}\\b`).test(command)) {
     errors.push(`${name}: the curl command should use "-X ${verb}".`);
   }
-  // The URL is either in the command or in a variable above it.
-  if (!new RegExp(`\\$\\{API_HOST\\}${pathPattern(apiPath)}`).test(source)) {
+  if (!new RegExp(`\\$\\{API_HOST\\}${pathPattern(apiPath)}`).test(command)) {
     errors.push(`${name}: the URL should be "\${API_HOST}${apiPath}" (with any {parameters} filled in).`);
   }
-  for (const [, body] of source.matchAll(/<<'EOF'\r?\n([\s\S]*?)\r?\nEOF/g)) {
+  const bodies = [...source.matchAll(/^BODY=\$\(cat <<'EOF'\r?\n([\s\S]*?)\r?\nEOF$/gm)];
+  const data = [...command.matchAll(/\s(?:-d|--data(?:-[a-z]+)?|--json)[\s=]*(\S+)/g)];
+  if (data.some(([, value]) => value !== '"${BODY}"') || data.length !== bodies.length) {
+    errors.push(`${name}: put the request body in BODY=$(cat <<'EOF' ... EOF) and send it with -d "\${BODY}".`);
+  }
+  for (const [, body] of bodies) {
     try {
       JSON.parse(body);
     } catch (err) {
@@ -65,7 +69,7 @@ function checkSample(file, method, apiPath) {
 
 // Only cURL is published.
 for (const entry of fs.readdirSync(SAMPLES)) {
-  if (!['curl', 'README.md'].includes(entry)) {
+  if (!entry.startsWith('.') && !['curl', 'README.md'].includes(entry)) {
     errors.push(`spec/code_samples/${entry}: only cURL samples are published. Remove it.`);
   }
 }

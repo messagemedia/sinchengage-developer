@@ -12,7 +12,7 @@ Only cURL is published. It works for any language, and there is one file to upda
 2. Update the cURL example on the endpoint's Markdown page under `docs/api`. "Copy for LLM", `llms-full.txt` and AI tools read that page.
 3. Run `npm run lint`.
 
-Copy an existing sample to start from. Use Basic Authentication, the placeholders `YOUR_API_KEY`, `YOUR_API_SECRET` and `YOUR_API_HOST`, and `<<'EOF'` for a JSON body.
+Copy an existing sample to start from. Use Basic Authentication, the placeholders `YOUR_API_KEY`, `YOUR_API_SECRET` and `YOUR_API_HOST`, and `BODY=$(cat <<'EOF' ... EOF)` with `-d "${BODY}"` for a JSON body.
 
 `curl/v1@messages/post.sh` is also the template for the Send SMS, MMS, TTS and RCS samples (`scripts/add-doc-variants.mjs`).
 
