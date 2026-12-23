@@ -15,9 +15,11 @@ const OUT_PATH = path.join(root, '.tmp', 'openapi.injected.yaml');
 // (scripts/check-curl-samples.mjs).
 const spec = yaml.load(fs.readFileSync(SPEC_PATH, 'utf8'));
 let injected = 0;
+// Skips files such as .DS_Store.
+const list = (dir) => fs.readdirSync(dir).filter((name) => !name.startsWith('.'));
 
-for (const dir of fs.readdirSync(SAMPLES_DIR)) {
-  for (const file of fs.readdirSync(path.join(SAMPLES_DIR, dir))) {
+for (const dir of list(SAMPLES_DIR)) {
+  for (const file of list(path.join(SAMPLES_DIR, dir))) {
     const apiPath = `/${dir.replaceAll('@', '/')}`;
     const operation = spec.paths?.[apiPath]?.[path.parse(file).name];
     if (!operation) {
