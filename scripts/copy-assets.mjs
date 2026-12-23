@@ -16,6 +16,7 @@ const ASSETS = [
   'logo-one-line.svg',
   'message-flow.svg',
   'theme.css',
+  'redoc-start.js',
   'docs-ui.js',
   'fonts/host-grotesk-latin.woff2',
   'fonts/host-grotesk-OFL.txt',

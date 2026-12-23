@@ -149,6 +149,9 @@ button:focus-visible,
   display: none; /* the header has the logo */
 }
 .menu-content {
+  /* As ReDoc sets when it starts. Without this the sidebar jumps down then. */
+  top: var(--header-height) !important;
+  height: calc(100vh - var(--header-height)) !important;
   border-right: 1px solid var(--border-stroke-3);
 }
 .menu-content [role="search"] {
@@ -244,6 +247,10 @@ button:focus-visible,
 .operation-type.hook { color: var(--neutral-600); }
 
 /* --- Content --- */
+/* Links to a section stop below the header. ReDoc allows for it by itself. */
+#redoc:not([data-started]) [data-section-id] {
+  scroll-margin-top: calc(var(--header-height) - 1px);
+}
 .api-content h1,
 .api-content h2,
 .api-content h3,
@@ -428,46 +435,9 @@ button:focus-visible,
   font-weight: 500;
   text-decoration: none;
 }
-/* ReDoc hides the first "|" by clipping, which also cuts letters off wrapped
-   lines. Space the contact links with a gap instead. */
+/* web/intro-extras.html has its own row of contact and licence links. */
 .api-content .api-info div:has(> span > a) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-  margin: 0;
-}
-.api-content .api-info div:has(> span > a) > span::before {
   display: none;
-}
-.quick-start {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-  margin-top: 32px;
-}
-.api-content .api-info .quick-start__card {
-  padding: 20px;
-  border-radius: var(--radius-md);
-  background: var(--surface-page);
-  text-decoration: none;
-  transition: box-shadow 200ms;
-}
-.api-content .api-info .quick-start__card:hover {
-  box-shadow: var(--shadow-sm);
-}
-.quick-start__card strong {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 17px;
-  font-weight: 600;
-}
-.quick-start__card span {
-  color: var(--text-body);
-  font-size: 14px;
-  line-height: 20px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .api-content .api-info .quick-start__card { transition: none; }
 }
 @media (max-width: 640px) {
   .api-content .api-info {
@@ -606,9 +576,10 @@ button:focus-visible,
   }
 }
 
-/* Keep long headings clear of the page actions beside them. */
+/* Keep long headings clear of the page actions beside them. Applies before the
+   actions are added, so that the page doesn't move when they are. */
 @media (min-width: 641px) {
-  .api-content div:has(> .llm-actions) > :is(h1, h2) {
+  .api-content [data-section-id] :is(h1, h2):not(.redoc-markdown *) {
     padding-right: 270px;
   }
 }

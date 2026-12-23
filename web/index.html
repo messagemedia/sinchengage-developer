@@ -37,10 +37,12 @@
 
     {{{redocHTML}}}
 
+    <!-- Starts ReDoc when it has loaded: see web/redoc-start.js. Keep it first. -->
+    <script src="redoc-start.js" defer></script>
     <!-- Page actions widget: see web/llm-actions.js (copied to web_deploy by
          scripts/copy-docs.mjs). -->
     <script src="llm-actions.js" defer></script>
-    <!-- Quick-start cards and search shortcut: see web/docs-ui.js. -->
+    <!-- Callouts: see web/docs-ui.js. -->
     <script src="docs-ui.js" defer></script>
   </body>
 </html>
