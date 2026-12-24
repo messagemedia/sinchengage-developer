@@ -20,6 +20,7 @@
 - The build fails if a service isn't linked from `llms.txt`.
 - Added a `text/markdown` discovery tag for the API reference.
 - Basic Authentication now says where to create an API key, instead of saying support supplies it.
+- Rewrote the Contacts introduction to explain contacts, lists and custom fields. It said there were two resources but listed three.
 
 ## Why
 
