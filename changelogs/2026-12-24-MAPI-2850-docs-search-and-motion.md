@@ -1,7 +1,8 @@
-# MAPI-TBD: New docs search panel and smoother navigation
+# MAPI-2850: New docs search panel and smoother navigation
 
 | Field | Value |
 |-------|-------|
+| **Jira** | https://messagemedia.atlassian.net/browse/MAPI-2850 |
 | **Date** | 2026-12-24 |
 | **Branch** | feature-message-flow-svg |
 | **Author** | Chris Sos |

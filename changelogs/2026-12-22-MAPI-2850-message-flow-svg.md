@@ -1,7 +1,8 @@
-# MAPI-TBD: Redraw the message flow diagram as an SVG
+# MAPI-2850: Redraw the message flow diagram as an SVG
 
 | Field | Value |
 |-------|-------|
+| **Jira** | https://messagemedia.atlassian.net/browse/MAPI-2850 |
 | **Date** | 2026-12-22 |
 | **Branch** | feature-message-flow-svg |
 | **Author** | Chris Sos |
