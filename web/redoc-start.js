@@ -61,7 +61,14 @@
     observer.observe(root, { attributes: true, attributeFilter: ['style'], childList: true, subtree: true });
     // From here ReDoc allows for the header itself when it scrolls to a section.
     root.setAttribute('data-started', '');
-    window.Redoc.hydrate(__redoc_state, root); // eslint-disable-line no-undef
+    try {
+      window.Redoc.hydrate(__redoc_state, root); // eslint-disable-line no-undef
+    } catch (err) {
+      observer.disconnect();
+      root.removeAttribute('data-started'); // so links stay ordinary links
+      finish();
+      throw err;
+    }
   }
 
   if (window.Redoc) {
