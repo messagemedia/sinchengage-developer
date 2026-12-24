@@ -1,7 +1,8 @@
-# MAPI-TBD: Publish only cURL samples, and align the LLM files
+# MAPI-2850: Publish only cURL samples, and align the LLM files
 
 | Field | Value |
 |-------|-------|
+| **Jira** | https://messagemedia.atlassian.net/browse/MAPI-2850 |
 | **Date** | 2026-12-24 |
 | **Branch** | feature-curl-only-samples |
 | **Author** | Chris Sos |
