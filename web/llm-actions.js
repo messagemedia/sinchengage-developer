@@ -393,7 +393,7 @@
         rewritePathSuffixes();
       });
     });
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.getElementById('redoc') || document.body, { childList: true, subtree: true });
 
     // Keep the links centred on the heading as the layout reflows.
     var resizeTimer = null;
@@ -406,9 +406,5 @@
     window.addEventListener('load', alignAll);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  window.docsReady(init); // web/redoc-start.js
 })();

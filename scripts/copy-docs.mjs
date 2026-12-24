@@ -47,7 +47,7 @@ function localImageRefs(markdown) {
   return refs;
 }
 
-// A diagram referenced from a page description (e.g. ./message-flow.png) is
+// A diagram referenced from a page description (e.g. ./message-flow.svg) is
 // resolved by ReDoc against the site root, where copy-assets.mjs publishes it
 // from web/. The same relative target has to resolve next to the published
 // Markdown too, so copy each referenced image into the page's output folder.

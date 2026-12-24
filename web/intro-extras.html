@@ -1,0 +1,69 @@
+<!--
+  Added to the end of ReDoc's intro panel by scripts/prepare-html.mjs, as a
+  shadow root: it shows with the first paint, and ReDoc doesn't see it. ReDoc
+  rebuilds the whole page if its HTML has changed when it starts.
+  Page styles don't apply in here, but the variables from theme.css do.
+-->
+<style>
+  a {
+    color: var(--text-accent);
+    text-underline-offset: 3px;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--border-action-focus);
+    outline-offset: 2px;
+  }
+  a[target]::after {
+    content: " ↗";
+    content: " ↗" / " (opens in a new tab)";
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin-top: 16px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .cards a {
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: var(--surface-page);
+    text-decoration: none;
+    transition: box-shadow 200ms;
+  }
+  .cards a:hover {
+    box-shadow: var(--shadow-sm);
+  }
+  .cards strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .cards span {
+    color: var(--text-body);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cards a { transition: none; }
+  }
+</style>
+<slot></slot>
+<div class="links">
+  <a href="https://support.app.sinch.com/hc/en-us/articles/10765297401999-Contact-support" target="_blank" rel="noopener">Contact support</a>
+  <a href="https://support.app.sinch.com/hc" target="_blank" rel="noopener">Help Centre</a>
+  <span>License: <a href="https://www.apache.org/licenses/LICENSE-2.0.html" target="_blank" rel="noopener">Apache 2.0</a></span>
+  <a href="https://www.sinch.com/legal/terms-and-conditions/" target="_blank" rel="noopener">Terms of Service</a>
+</div>
+<nav class="cards" aria-label="Quick start">
+  <a href="#tag/Basic-Authentication"><strong>Authenticate</strong><span>Sign requests with Basic or HMAC authentication.</span></a>
+  <a href="#tag/Messages"><strong>Send a message</strong><span>Reach customers by SMS, MMS, RCS or text to speech.</span></a>
+  <a href="#tag/Webhooks-Management"><strong>Set up webhooks</strong><span>Get replies and delivery reports as they happen.</span></a>
+  <a href="#section/AI-Integration"><strong>Build with AI</strong><span>Give your coding assistant docs it can read.</span></a>
+</nav>
