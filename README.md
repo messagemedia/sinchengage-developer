@@ -62,7 +62,7 @@ spec/
 
 #### cURL samples
 
-Every operation needs a cURL sample at `/spec/code_samples/curl/<path>/<verb>.sh` (for example `curl/v1@messages/post.sh` → `POST /v1/messages`) and a cURL example on its Markdown page under `/docs/api`. `npm run lint` fails and names the missing file if either isn't there. Other languages aren't published.
+Every operation needs a cURL sample at `/spec/code_samples/curl/<path>/<verb>.sh` (for example `curl/v1@messages/post.sh` → `POST /v1/messages`) and a cURL example on its Markdown page under `/docs/api`. `npm run lint` fails if either is missing or doesn't match the spec. Other languages aren't published.
 
 See [`/spec/code_samples/README.md`](spec/code_samples/README.md) for how to add one and what is checked. At build time `scripts/inject-code-samples.mjs` attaches the samples to the bundled spec under `/.tmp`; files under `/spec` are never changed.
 
@@ -158,7 +158,7 @@ Build helpers used by npm scripts.
 | Path | Purpose |
 |------|---------|
 | `/scripts/inject-code-samples.mjs` | Injects the cURL samples into `x-codeSamples` on the bundled spec. |
-| `/scripts/check-curl-samples.mjs` | Part of `npm run lint`: every operation has a valid cURL sample and a Markdown page with a cURL example. |
+| `/scripts/check-curl-samples.mjs` | Part of `npm run lint`: every operation has a cURL sample and a Markdown cURL example, and both send the request the spec describes. Runs them with a stand-in for `curl`, so nothing is sent. |
 | `/scripts/prepare-html.mjs` | Last step of `build-docs`: makes ReDoc's script load in the background, so the page shows before it arrives, and adds the intro panel's links and cards. Fails the build if Redocly's HTML isn't as expected. |
 | `/scripts/copy-assets.mjs` | Copies `/web` assets into `/web_deploy` and publishes `openapi.yaml` + `openapi.json` for ReDoc downloads. |
 | `/scripts/copy-docs.mjs` | Mirrors `/docs/**/*.md` (plus images each page references) into `/web_deploy/docs/` and copies `web/llm-actions.js`, so the site can serve raw Markdown and the page-actions widget. |
@@ -198,7 +198,7 @@ CI workflows. The main workflow installs dependencies, lints the OpenAPI entry (
 ### Usage
 
 #### `npm run lint`
-Validates the OpenAPI spec with Redocly lint rules (follows `$ref`s across the split files), then checks the cURL samples (`npm run lint:samples` runs just that part). CI runs it on every pull request.
+Validates the OpenAPI spec with Redocly lint rules (follows `$ref`s across the split files), then checks the cURL samples and Markdown examples (`npm run lint:samples` runs just that part, and needs `bash`). CI runs it on every pull request.
 
 #### `npm run preview-docs`
 Builds the static docs (bundle → inject code samples → ReDoc) and serves `web_deploy` at http://localhost:8080 so you can preview the same output CI deploys.

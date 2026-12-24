@@ -18,12 +18,13 @@ Copy an existing sample to start from. Use Basic Authentication, the placeholder
 
 ## What lint checks
 
-CI fails if:
+Lint runs each sample, and each cURL example under `docs/api`, with a stand-in for `curl` that records the request instead of sending it. CI fails if:
 
-- an operation has no sample, or a sample has no operation
-- a sample's method or URL doesn't match its operation
-- a sample has a shell syntax error or an invalid JSON body
-- an operation has no Markdown page, or its page has no cURL example
-- there are samples in another language
+- an operation has no sample, no Markdown page or no cURL example on its page
+- a sample has no operation, or is in another language
+- the script fails, for example because of a syntax error or a variable that isn't set
+- the method, host, path or a query parameter isn't the one in the spec
+- there is no `Authorization` header with credentials
+- a request body is missing, isn't valid JSON or has no `Content-Type: application/json` header
 
-Nothing is sent to the API, so try a new sample yourself before you publish it.
+It doesn't check body fields against the schema, or whether the API accepts the request. Try a new sample against the API before you publish it.
