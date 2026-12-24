@@ -1,32 +1,91 @@
-# Hand-maintained curation overlay for llms.txt / llms-full.txt generation
-# (scripts/generate-llms-txt.mjs). Edit this file directly to add, remove, or
-# reorder what appears in the curated llms.txt index -- no script changes
-# needed.
+# Hand-maintained content for llms.txt / llms-full.txt
+# (scripts/generate-llms-txt.mjs). Edit this file to add, remove or reorder
+# what appears in llms.txt -- no script changes needed.
 #
-# `sections` drives the H2 structure of llms.txt, in order. Each section has
-# either a `links` list (curated links, repo-relative paths to published .md
-# files, or absolute https:// URLs, each with a one-line `description`) and/or
-# a short prose `note` (for sections that don't need a link list, e.g. Code
-# Samples).
+# The layout follows the llms.txt format, https://llmstxt.org (v2.1): title,
+# summary, free-form details, then H2 sections holding lists of links. Parsers
+# drop anything else inside an H2 section, so put prose in `details`.
+#
+# `details` is Markdown shown before the first section. Use ### headings only.
+#
+# `sections` are the H2 sections, in order. Each has a `links` list
+# (repo-relative paths to published files, or absolute https:// URLs, each with
+# a one-line `description`) and optionally a one-paragraph `summary`. Every
+# service index (docs/api/<service>/index.md) must be linked, or the build fails.
 #
 # `deny` is a list of glob patterns (relative to the repo root) excluded from
 # the llms-full.txt full-content walk of docs/api/** and docs/guides/**.
 # Everything else under those two trees is inlined into llms-full.txt.
 
+details: |
+  ### Base URLs
+
+  Use the host for the region the account is in. It is shown in Sinch Engage
+  under Settings > API Settings.
+
+  - EU: `https://eu.app.api.sinch.com`
+  - APAC: `https://au.app.api.sinch.com`
+  - US: `https://us.app.api.sinch.com`
+
+  Paths start with `/v1/`, except Contacts (`/api/v1/contacts/`) and Messaging
+  Reports (`/v2-preview/`, which is pre-release).
+
+  ### Authentication
+
+  Every request needs an `Authorization` header, using one of:
+
+  - Basic Authentication: `Authorization: Basic Base64(api_key:api_secret)`.
+  - HMAC-SHA256 request signature: also requires a `Date` header, and a
+    `Content-MD5` header on requests with a body.
+
+  An account administrator creates the API key and secret in Sinch Engage under
+  Settings > API Settings. Parent-account credentials can act on behalf of a
+  sub-account with the `Account` header (see Sub-accounts). The async report
+  history and download URL endpoints also accept a Bearer JWT.
+
+  ### Requests and responses
+
+  - Requests and responses are JSON.
+  - Success is 200 or 202 for most send, poll and report operations, 201 for many
+    create operations, and 204 with no body for some updates and deletes.
+  - 4xx responses have a JSON body saying what was invalid. The schema varies by
+    service, so check the endpoint's page.
+  - 401 means the `Authorization` header is missing, malformed or doesn't match
+    the account's API key and secret.
+
+  ### Code examples
+
+  Every endpoint page has a cURL example. No SDK is needed: call the API over HTTP
+  from any language, using the endpoint page or the OpenAPI file for exact field
+  names, types and limits.
+
+  ### Choosing a channel for a message
+
+  `format` is optional on a message. Without it, the message is sent as RCS if it
+  has `rich_content` or `suggestions`, otherwise as SMS.
+
+  - `suggestions` needs `content`: without it the request is rejected with 400
+    (RCS content is required when body is not provided). `rich_content` can be
+    sent without `content`.
+  - `suggestions` isn't supported with `rich_content`. Cards and carousels have
+    their own suggestions inside `rich_content`.
+  - Without `format`, `content` is dropped when `rich_content` is present: it is
+    not sent, not returned and not used as an SMS fallback. Use
+    `fallback_message` for an SMS fallback.
+  - `format: "RCS"` with both `content` and `rich_content` is rejected with 400.
+  - `format: "SMS"` with `rich_content`, `suggestions` or `fallback_message` is
+    rejected with 400.
+  - `fallback_message` never selects the channel and doesn't replace `content`.
+  - A message sent as RCS, explicitly or not, is rejected with 402 Payment
+    Required if the account isn't enabled for RCS.
+  - A recipient who can't receive RCS shows as a failure in the delivery report,
+    not as a request error.
+
+  The Send messages page has the full table of combinations, with examples:
+  https://developers.app.sinch.com/docs/api/messages/send-messages.md
+
 sections:
   - title: Authentication
-    note: >-
-      All requests must include an Authorization header using either Basic
-      Authentication or an HMAC-SHA256 request signature (which additionally
-      requires a Date header, and a Content-MD5 header on requests with a
-      body). Use the EU base URL https://eu.app.api.sinch.com, the APAC
-      base URL https://au.app.api.sinch.com, or the US
-      base URL https://us.app.api.sinch.com depending on your account's
-      region. Parent-account credentials can act on behalf of a sub-account
-      via the Account header (see Guides). A 401 response means the
-      Authorization header was missing, malformed, or does not match your
-      account's API key/secret; an API key and secret are issued when you
-      sign up for a developer account (see the support portal under Guides).
     links:
       - title: Basic Authentication
         path: docs/guides/basic-authentication.md
@@ -36,19 +95,9 @@ sections:
         description: Sign requests with an HMAC-SHA256 signature for extra request integrity.
 
   - title: Endpoints
-    note: >-
-      Most endpoints are versioned under /v1/ and exchange JSON; Messaging
-      Reports' async report endpoints instead use /v2-preview/ and
-      additionally accept a Bearer JWT (see that service below). Endpoints
-      are grouped below by service; each linked page documents parameters,
-      request/response schemas, and inline code samples for that service.
-      Successful responses return a 2xx status: 200/202 for most send/poll/
-      report operations, 201 for many create operations, and 204 (no body)
-      for some updates/deletes. 4xx responses return a JSON error body
-      describing what was invalid (the exact error schema varies by service
-      -- see each endpoint's response table for specifics), and 401
-      responses indicate invalid, missing, or mismatched credentials for
-      that endpoint's supported auth scheme(s).
+    summary: >-
+      One index page per service. Each links to a page per endpoint with
+      parameters, request and response schemas, and a cURL example.
     links:
       - title: Messages
         path: docs/api/messages/index.md
@@ -105,42 +154,19 @@ sections:
         path: docs/api/credits/index.md
         description: Get the credit balance for an account (GET /v1/credits_management/account), including remaining MT SMS and MT MMS credits and expiry.
 
-  - title: Channel selection
-    note: >-
-      The `format` field on a send-message request is optional. When omitted
-      the channel is inferred from the payload: if `rich_content` or
-      `suggestions` is present the message is sent as RCS; otherwise it is sent
-      as SMS. Setting `format: "SMS"` together with `rich_content` or
-      `suggestions` is rejected with 400. `suggestions` without `content` is
-      also rejected (400: RCS content is required when body is not provided) —
-      `rich_content` has no such restriction and alone satisfies the
-      sendable-content requirement. When `format` is omitted and `rich_content` is present,
-      `content` is dropped: it is not sent, not returned, and not used as an
-      SMS fallback. Add `fallback_message` for an SMS fallback. With explicit
-      `format: "RCS"`, sending both `content` and `rich_content` is rejected
-      with 400. `fallback_message` never selects the channel and does not
-      satisfy `content`. With explicit `format: "SMS"`, `fallback_message` is
-      rejected with 400. Request-time errors are 400 for T4–T6 and T8, and 402 Payment
-      Required when the message is sent as RCS (explicit or inferred) and the
-      account isn't enabled for RCS. Delivery failures (recipient not
-      RCS-capable) are reported in the delivery report, not as request-time
-      errors. Full truth table (T1–T8) and worked examples are in
-      the Send messages page (also repeated on the RCS messages page).
-
-  - title: Code Samples
-    note: >-
-      Most endpoint Markdown pages (see Endpoints above) include inline cURL
-      and JavaScript request examples showing the required Authorization
-      header and a JSON request body for that operation. No separate SDKs
-      are published; samples are plain HTTP so they work with any client
-      without a dependency on a Sinch/MessageMedia SDK.
+  - title: Specification
+    links:
+      - title: OpenAPI (YAML)
+        path: https://developers.app.sinch.com/openapi.yaml
+        description: The full contract, with every path, schema, enum and limit. Authoritative if a page disagrees with it.
+      - title: OpenAPI (JSON)
+        path: https://developers.app.sinch.com/openapi.json
+        description: The same specification as JSON.
+      - title: Full documentation
+        path: https://developers.app.sinch.com/llms-full.txt
+        description: Every page linked here and every endpoint page, in one large file.
 
   - title: Guides
-    note: >-
-      Guides cover behaviour that spans multiple endpoints rather than a
-      single operation, and are not tied to any one service tag below. See
-      the support portal below for broader Sinch Engage onboarding and
-      troubleshooting content that sits outside the API reference itself.
     links:
       - title: Sub-accounts
         path: docs/guides/sub-accounts.md

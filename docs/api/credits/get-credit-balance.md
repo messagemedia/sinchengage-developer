@@ -101,21 +101,6 @@ curl -X GET "https://eu.app.api.sinch.com/v1/credits_management/account" \
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/v1/credits_management/account", {
-  method: "GET",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json"
-  }
-});
-
-const result = await response.json();
-console.log(result.remaining_credits);
-```
-
 ## Error handling
 
 - **401 Unauthorized**: No valid authentication details were provided. Verify Basic or HMAC credentials on the request.

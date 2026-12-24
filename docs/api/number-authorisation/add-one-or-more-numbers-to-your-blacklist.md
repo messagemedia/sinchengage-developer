@@ -143,33 +143,6 @@ curl -sS -X POST "${API_HOST}/v1/number_authorisation/mt/blacklist" \
   }'
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const apiKey = 'YOUR_API_KEY';
-const apiSecret = 'YOUR_API_SECRET';
-const apiHost = 'https://eu.app.api.sinch.com';
-const auth = Buffer.from(`${apiKey}:${apiSecret}`).toString('base64');
-
-const response = await fetch(`${apiHost}/v1/number_authorisation/mt/blacklist`, {
-  method: 'POST',
-  headers: {
-    Authorization: `Basic ${auth}`,
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify({
-    numbers: [
-      '61491570156',
-      '61491570157',
-    ],
-  }),
-});
-
-console.log(response.status);
-console.log(await response.json());
-```
-
 ## Error handling
 
 - **400 Bad Request**: Bad Request. Check the JSON request body.

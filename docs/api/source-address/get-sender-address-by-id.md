@@ -124,21 +124,6 @@ curl -X GET "https://eu.app.api.sinch.com/v1/messaging/numbers/sender_address/ad
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/v1/messaging/numbers/sender_address/addresses/<id>", {
-  method: "GET",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json"
-  }
-});
-
-const result = await response.json();
-console.log(result);
-```
-
 ## Error handling
 
 - **400**: Bad request

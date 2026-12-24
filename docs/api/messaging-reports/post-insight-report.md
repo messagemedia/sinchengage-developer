@@ -147,31 +147,6 @@ curl -X POST "https://eu.app.api.sinch.com/v2-preview/reporting/messages/insight
 }'
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/v2-preview/reporting/messages/insights", {
-  "method": "POST",
-  "headers": {
-    "Authorization": "Basic BASE64_ENCODED_CREDENTIALS",
-    "Accept": "application/json",
-    "Content-Type": "application/json"
-  },
-  "body": JSON.stringify({
-  "start_date": "2022-12-12T01:01:01.001z",
-  "end_date": "2022-12-14T01:01:01.001z",
-  "timezone": "Australia/Sydney"
-})
-});
-
-if (!response.ok) {
-  throw new Error(`Request failed: ${response.status}`);
-}
-
-const result = response.status === 204 ? null : await response.json();
-console.log(result);
-```
-
 ## Error handling
 
 - **400**: Bad Request

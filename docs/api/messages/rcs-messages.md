@@ -15,7 +15,7 @@ RCS sends rich, interactive messages: text with suggestion buttons, media, cards
 | `destination_number` | **Yes** | E.164 format, for example `+61491570156`. |
 | `format` | Optional | `RCS`, or omit when `rich_content` or `suggestions` is present. |
 | `content` | Conditional | Text message, 1–2,000 characters. Required for text and for `suggestions`. Omit when sending `rich_content` (400 with explicit `format: "RCS"`; dropped when `format` is omitted). |
-| `suggestions` | Optional | Up to 10 tappable buttons under `content`. Types: `reply`, `url`, `dial`, `location`. |
+| `suggestions` | Optional | Up to 10 tappable buttons under `content`. Types: `reply`, `url`, `dial`, `location`. Not supported with `rich_content`. |
 | `rich_content` | Optional | Exactly one of `media`, `card`, `carousel`, `location`. Sent instead of `content`. |
 | `fallback_message` | Optional | `{ "content": "..." }` (1–5,000 characters) sent as SMS when the recipient can't receive RCS. Without it, the send is RCS-or-nothing. |
 | `source_number` | Optional | Sender of the SMS `fallback_message` only; not used without `fallback_message`. Must be a number or alpha tag registered to your account. |
@@ -290,6 +290,7 @@ The `format` field is optional. When omitted the channel is inferred from the pa
 - Location `label` up to 1,000 characters.
 - Exactly one `rich_content` type per message.
 - `suggestions` without `content` returns 400.
+- `suggestions` isn't supported with `rich_content`. Cards and carousels have their own.
 - 402 when the account is not enabled for RCS.
 - A recipient that isn't RCS-capable is reported in the delivery report, not at request time.
 - Up to 100 messages per request. One invalid message rejects the whole request and nothing is sent.

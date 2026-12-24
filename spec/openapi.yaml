@@ -106,8 +106,9 @@ tags:
       ```
 
       Where the header consists of the Basic keyword followed by your Basic
-      Authentication `api_key` and `api_secret` that you have been supplied by
-      support, separated with a colon (:) which is then Base64 encoded.
+      Authentication `api_key` and `api_secret` (created in Sinch Engage under
+      **Settings > API Settings**), separated with a colon (:) which is then
+      Base64 encoded.
 
       ### Example request with Basic Authentication
 
@@ -467,7 +468,7 @@ tags:
         
         _Note, multiple delivery report notifications will be received for a single message._
 
-      ```javascript
+      ```json
 
       {
         "callback_url":"http://mockbin.org/bin/ac52ebd4-eca1-4c86-bf38-4dce79633906",
@@ -503,7 +504,7 @@ tags:
       field that was on the message is present.
 
 
-      ```javascript
+      ```json
 
       {
         "callback_url":"https://my.callback.url.com",
@@ -770,11 +771,15 @@ tags:
       signature key.
   - name: Contacts
     description: |
-      The API provides access to two main resources:
+      The Contacts API lets your own systems manage the people you message. You can add and update contacts, group them into lists, and store the details that matter to your business. For example, you can keep your contacts in step with a CRM.
 
-        * **Contacts**: Data associated with the individuals you need to contact.
-        * **Lists**: Groups of contacts created for specific purposes.
-        * **Custom Fields**: Additional fields that can be tailored to complement the basic contact fields.
+      The API has three resources:
+
+        * **Contacts**: The people you message. A contact holds personal details, such as name, date of birth and location, and the channels you can reach them on, such as SMS or WhatsApp. Each channel has its own subscription state, `SUBSCRIBED` or `UNSUBSCRIBED`.
+        * **Lists**: Named groups of contacts, such as customers in one region. A contact can be in more than one list, and a single request can add up to 1,000 contacts to a list and remove up to 1,000.
+        * **Custom fields**: Extra details that the standard contact fields don't cover, such as a membership number or renewal date. Each field has a type, such as text, number or date, and a maximum length.
+
+      If you use lists or custom fields, create them first. You can then set both when you create a contact, using their IDs. To find contacts later, filter them by list, channel or subscription state.
 
       ## Rate limits
 

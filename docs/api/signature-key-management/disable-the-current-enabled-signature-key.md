@@ -59,23 +59,6 @@ curl -X DELETE "https://eu.app.api.sinch.com/v1/iam/signature_keys/enabled" \
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch(
-  "https://eu.app.api.sinch.com/v1/iam/signature_keys/enabled",
-  {
-    method: "DELETE",
-    headers: {
-      "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-      "Accept": "application/json"
-    }
-  }
-);
-
-console.log(response.status);
-```
-
 ## Error handling
 
 - **401 Unauthorized**: No valid authentication details were provided. Verify Basic or HMAC credentials.

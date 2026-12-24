@@ -120,29 +120,6 @@ curl -X POST "https://eu.app.api.sinch.com/v1/messaging/numbers/dedicated/b9ee3f
   }'
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const numberId = "b9ee3fe8-2c20-47b1-96e9-c5d12d7ed985";
-const response = await fetch(
-  `https://eu.app.api.sinch.com/v1/messaging/numbers/dedicated/${numberId}/assignment`,
-  {
-    method: "POST",
-    headers: {
-      "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-      "Accept": "application/json;charset=UTF-8",
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      label: "ExampleLabel",
-      metadata: {Key1: "value1", Key2: "value2"}
-    })
-  }
-);
-const result = await response.json();
-console.log(result);
-```
-
 ## Error handling
 
 - **401 Unauthorized**: No valid authentication details were provided. Verify Basic or HMAC credentials on the request.

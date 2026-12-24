@@ -23,7 +23,7 @@ post:
     The confirm delivery reports endpoint takes a list of delivery report IDs as
     follows:
 
-    ```javascript
+    ```json
 
     {
         "delivery_report_ids": [

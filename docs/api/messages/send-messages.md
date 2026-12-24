@@ -579,40 +579,6 @@ curl -sS -X POST "${API_HOST}/v1/messages" \
   -d "${BODY}"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const apiKey = 'YOUR_API_KEY';
-const apiSecret = 'YOUR_API_SECRET';
-const apiHost = 'YOUR_API_HOST'; // Set YOUR_API_HOST to the regional host (for example https://eu.app.api.sinch.com)
-
-// Minimal SMS. For MMS, TTS and RCS payloads, see the message type pages.
-const body = {
-  "messages": [
-    {
-      "content": "Your appointment is confirmed for Tuesday at 10am.",
-      "destination_number": "+61491570156"
-    }
-  ]
-};
-
-// HMAC authentication is also supported instead of Basic
-const auth = Buffer.from(`${apiKey}:${apiSecret}`).toString('base64');
-
-const response = await fetch(`${apiHost}/v1/messages`, {
-  method: 'POST',
-  headers: {
-    Authorization: `Basic ${auth}`,
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify(body),
-});
-
-console.log(response.status);
-console.log(await response.text());
-```
-
 ## Error handling
 
 - **400 Bad Request**: Unexpected error in API call. See HTTP response body for details. Returned when the request fails to parse or message fields are invalid, including a malformed per-message `callback_url` (unsupported scheme, malformed hostname or DNS syntax, or path containing whitespace or control characters). If any message in a multi-message request is invalid, no messages are sent. Example detail: `"/messages/0/callbackUrl: Invalid callback url"`.

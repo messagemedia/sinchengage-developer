@@ -127,27 +127,6 @@ curl -sS -X GET "${API_HOST}/v1/number_authorisation/is_authorised/${NUMBERS}" \
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const apiKey = 'YOUR_API_KEY';
-const apiSecret = 'YOUR_API_SECRET';
-const apiHost = 'https://eu.app.api.sinch.com';
-const numbers = '+61491570156,+61491570157';
-const auth = Buffer.from(`${apiKey}:${apiSecret}`).toString('base64');
-
-const response = await fetch(`${apiHost}/v1/number_authorisation/is_authorised/${numbers}`, {
-  method: 'GET',
-  headers: {
-    Authorization: `Basic ${auth}`,
-    Accept: 'application/json',
-  },
-});
-
-console.log(response.status);
-console.log(await response.json());
-```
-
 ## Error handling
 
 - **400 Bad Request**: Bad Request. Check the `numbers` path value.

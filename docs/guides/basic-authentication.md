@@ -6,7 +6,7 @@ Every request requires an `Authorization` header in the following format:
 Authorization: Basic Base64(api_key:api_secret)
 ```
 
-Where the header consists of the `Basic` keyword followed by your Basic Authentication `api_key` and `api_secret` (supplied by Sinch support), separated by a colon (`:`) and then Base64-encoded.
+Where the header consists of the `Basic` keyword followed by your Basic Authentication `api_key` and `api_secret` (created in Sinch Engage under **Settings > API Settings**), separated by a colon (`:`) and then Base64-encoded.
 
 ## Example request with Basic Authentication
 

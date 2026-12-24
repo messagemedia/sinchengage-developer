@@ -133,25 +133,6 @@ curl -X PUT "https://eu.app.api.sinch.com/v1/messages/389dc1a8-62a4-4110-ba61-af
   }'
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const messageId = "389dc1a8-62a4-4110-ba61-af94806c006f";
-const response = await fetch(`https://eu.app.api.sinch.com/v1/messages/${messageId}`, {
-  method: "PUT",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Content-Type": "application/json",
-    "Accept": "application/json"
-  },
-  body: JSON.stringify({
-    status: "cancelled"
-  })
-});
-
-console.log(response.status);
-```
-
 ## Error handling
 
 - **400 Bad Request**: Bad request. Returned when the request body is invalid.

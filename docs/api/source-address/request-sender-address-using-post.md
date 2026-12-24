@@ -206,32 +206,6 @@ curl -X POST "https://eu.app.api.sinch.com/v1/messaging/numbers/sender_address/r
 }'
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/v1/messaging/numbers/sender_address/requests", {
-  method: "POST",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json",
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify({
-    sender_address: "EXAMPLE",
-    sender_address_type: "ALPHANUMERIC",
-    usage_type: "ALPHANUMERIC",
-    destination_countries: [
-      "AU"
-    ],
-    reason: "{\n  \"useCase\":\"AUSTRALIAN_GOVERNMENT_AGENCY_OR_ENTITY\",\n  \"description\":\"bal bla\",\n  \"email\":\"xample@email.com\",\n  \"australianGovernmentAgencyOrEntityName\":\"bla bla\",\n  \"statement\":\"We are authorised to use the Sender ID on behalf of [full entity name of sender] with a valid use case.\"\n}\n",
-    label: "label"
-  })
-});
-
-const result = await response.json();
-console.log(result);
-```
-
 ## Error handling
 
 - **400**: Bad Request

@@ -103,20 +103,6 @@ curl -X DELETE "https://eu.app.api.sinch.com/v1/messaging/numbers/sender_address
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/v1/messaging/numbers/sender_address/addresses/<id>?reason=I%20want%20do%20delete%20this%20number.", {
-  method: "DELETE",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json"
-  }
-});
-
-console.log(response.status);
-```
-
 ## Error handling
 
 - **400**: Bad Request

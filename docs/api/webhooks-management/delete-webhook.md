@@ -60,23 +60,6 @@ curl -X DELETE "https://eu.app.api.sinch.com/v1/webhooks/messages/76fa7010-8c1f-
   -H "Authorization: Basic BASE64_ENCODED_CREDENTIALS"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const webhookId = "76fa7010-8c1f-4a24-917a-4d62a54e744d";
-
-const response = await fetch(`https://eu.app.api.sinch.com/v1/webhooks/messages/${webhookId}`, {
-  method: "DELETE",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET")
-  }
-});
-
-if (response.status === 204) {
-  console.log("Webhook deleted successfully");
-}
-```
-
 ## Error handling
 
 - **401 Unauthorized**: No valid authentication details were provided.

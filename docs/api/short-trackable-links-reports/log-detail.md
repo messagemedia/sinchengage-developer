@@ -142,28 +142,6 @@ curl -X GET "https://eu.app.api.sinch.com/v1/reporting/links/detail?hash=abc1234
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const url = new URL("https://eu.app.api.sinch.com/v1/reporting/links/detail");
-url.search = new URLSearchParams({
-  hash: "abc1234",
-  page: "1",
-  pageSize: "20"
-});
-
-const response = await fetch(url, {
-  method: "GET",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json"
-  }
-});
-
-const result = await response.json();
-console.log(result);
-```
-
 ## Error handling
 
 - **400 Bad Request**: Bad Request. Invalid data provided. Check the supplied query parameter values.

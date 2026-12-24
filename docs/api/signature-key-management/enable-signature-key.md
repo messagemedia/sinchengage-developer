@@ -95,25 +95,6 @@ curl -X PATCH "https://eu.app.api.sinch.com/v1/iam/signature_keys/enabled" \
   -d '{"key_id":"7ca628a8-08b0-4e42-aeb8-960b37049c31"}'
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/v1/iam/signature_keys/enabled", {
-  method: "PATCH",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json",
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify({
-    key_id: "7ca628a8-08b0-4e42-aeb8-960b37049c31"
-  })
-});
-
-const key = await response.json();
-console.log(key);
-```
-
 ## Error handling
 
 - **400 Bad Request**: Unexpected error in API call. See HTTP response body for details. The `details` array contains additional error detail messages.
@@ -135,7 +116,7 @@ There is only one signature key is enabled at the one moment in time. So if you 
 
 The most basic body has the following structure:
 
-```javascript
+```json
 {
     "key_id": "7ca628a8-08b0-4e42-aeb8-960b37049c31"
 }
@@ -143,7 +124,7 @@ The most basic body has the following structure:
 
 The response body of a successful PATCH request to `enable signature key` endpoint will contain the `enabled` properties with the value is true as follows:
 
-```javascript
+```json
 {
     "key_id": "7ca628a8-08b0-4e42-aeb8-960b37049c31",
     "cipher": "RSA",

@@ -261,22 +261,6 @@ curl -X GET "https://eu.app.api.sinch.com/v1/messages/389dc1a8-62a4-4110-ba61-af
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const messageId = "389dc1a8-62a4-4110-ba61-af94806c006f";
-const response = await fetch(`https://eu.app.api.sinch.com/v1/messages/${messageId}`, {
-  method: "GET",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json"
-  }
-});
-
-const message = await response.json();
-console.log(message.status);
-```
-
 ## Error handling
 
 - **401 Unauthorized**: Unauthorized. Verify Basic or HMAC credentials on the request.

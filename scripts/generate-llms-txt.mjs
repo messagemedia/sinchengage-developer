@@ -12,8 +12,8 @@ const root = path.resolve(__dirname, '..');
 //
 // Sources:
 //   - spec/openapi.yaml       -> title + 1-2 sentence summary for the H1/blockquote
-//   - docs/llms-curation.yaml -> hand-maintained curated links (llms.txt) + deny
-//                                globs (llms-full.txt)
+//   - docs/llms-curation.yaml -> hand-maintained details and curated links
+//                                (llms.txt) + deny globs (llms-full.txt)
 //   - docs/api/**, docs/guides/** -> canonical per-page Markdown (already
 //                                published by scripts/copy-docs.mjs)
 //
@@ -40,7 +40,7 @@ const OUT_LLMS = path.join(OUT_DIR, 'llms.txt');
 const OUT_LLMS_FULL = path.join(OUT_DIR, 'llms-full.txt');
 
 const FULL_CONTENT_DIRS = ['docs/api', 'docs/guides'];
-const REQUIRED_SECTIONS = ['Authentication', 'Endpoints', 'Code Samples', 'Guides'];
+const REQUIRED_SECTIONS = ['Authentication', 'Endpoints', 'Specification', 'Guides'];
 const MIN_TOKENS = 1000;
 const MAX_TOKENS = 3000;
 
@@ -149,14 +149,30 @@ function buildLlmsTxt(spec, curation, errors) {
     }
   }
 
-  const lines = [`# ${title}`, '', `> ${summary}`, ''];
+  // Every service has to be reachable from llms.txt, including new ones.
+  const linked = new Set((curation.sections || []).flatMap((s) => (s.links || []).map((l) => l.path)));
+  for (const entry of fs.readdirSync(path.join(root, 'docs/api'), { withFileTypes: true })) {
+    const index = `docs/api/${entry.name}/index.md`;
+    if (entry.isDirectory() && fs.existsSync(path.join(root, index)) && !linked.has(index)) {
+      errors.push(`${index} is not linked from llms.txt. Add it to "Endpoints" in docs/llms-curation.yaml.`);
+    }
+  }
+
+  const details = (curation.details || '').trim();
+  if (/^#{1,2}\s/m.test(details)) {
+    errors.push('"details" in docs/llms-curation.yaml can only use ### headings: # and ## have a meaning in llms.txt.');
+  }
+
+  const lines = [`# ${title}`, '', `> ${summary}`, '', details, ''];
 
   for (const section of curation.sections || []) {
-    lines.push(`<a id="${slugify(section.title)}"></a>`);
+    if (!section.links?.length) {
+      errors.push(`llms.txt section "${section.title}" has no links. Put prose in "details" in docs/llms-curation.yaml.`);
+    }
     lines.push(`## ${section.title}`);
     lines.push('');
-    if (section.note) {
-      lines.push(section.note.trim());
+    if (section.summary) {
+      lines.push(section.summary.trim());
       lines.push('');
     }
     for (const link of section.links || []) {
@@ -191,7 +207,7 @@ function buildLlmsFullTxt(spec, curation) {
   for (const { abs, rel } of files) {
     const content = absolutizeLinks(fs.readFileSync(abs, 'utf8'), rel);
     lines.push(`<a id="${slugify(rel)}"></a>`);
-    lines.push(`### Source: ${rel}`);
+    lines.push(`Source: ${DOCS_DOMAIN}/${rel}`);
     lines.push('');
     lines.push(content.trimEnd());
     lines.push('');

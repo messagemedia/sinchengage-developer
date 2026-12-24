@@ -101,20 +101,6 @@ curl -X DELETE "https://eu.app.api.sinch.com/api/v1/contacts/custom-fields/025e9
   -H "Accept: application/json"
 ```
 
-### JavaScript (fetch)
-
-```javascript
-const response = await fetch("https://eu.app.api.sinch.com/api/v1/contacts/custom-fields/025e93d3-051b-43f9-b12e-4b5842228dee", {
-  method: "DELETE",
-  headers: {
-    "Authorization": "Basic " + btoa("API_KEY:API_SECRET"),
-    "Accept": "application/json"
-  }
-});
-
-console.log(response.status);
-```
-
 ## Error handling
 
 - **400 Bad Request**: Request has incorrect values
