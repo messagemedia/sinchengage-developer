@@ -14,7 +14,7 @@
 - Removed the JavaScript examples from the Markdown pages, and so from `llms-full.txt` and "Copy for LLM". JSON examples that were labelled as JavaScript are now labelled as JSON.
 - Fixed a missing comma in the Get status of a sender address request example.
 - Removed the sample smoke tests (`local/sample-smoke`), which ran samples in Docker against a real host.
-- `npm run lint`, and so CI, now fails if an operation has no cURL sample or no Markdown page with a cURL example. It also runs every sample and Markdown example with a stand-in for `curl`, and fails if the script doesn't run or the method, URL, query parameters, `Authorization` header or JSON body is wrong. Nothing is sent to the API.
+- `npm run lint`, and so CI, now fails if an operation has no cURL sample or no Markdown page with a cURL example. It also runs every sample and Markdown example with a stand-in for `curl`, and fails if the script doesn't run or the method, URL or query parameter names don't match the spec, the `Authorization` header is missing or the body isn't valid JSON. Nothing is sent to the API.
 - `llms.txt` and the RCS pages now say that `suggestions` isn't supported with `rich_content`.
 - `llms.txt` now follows the llmstxt.org format. Base URLs, authentication, response and channel rules come before the first section, because parsers ignore prose inside sections. It also links to the OpenAPI files and `llms-full.txt`, and no longer mentions JavaScript examples.
 - `llms.txt` no longer has the `code-samples` and `channel-selection` sections or `<a id>` anchors. `llms-full.txt` keeps its anchors and now shows each page's full URL.

@@ -5,7 +5,8 @@
 //
 // Each example is run with a stand-in for curl that records its arguments, and
 // the request it would have sent is compared with the spec. Nothing is sent, so
-// this can't tell whether the API accepts the request.
+// this can't tell whether the API accepts the request. It isn't a sandbox: other
+// commands in an example do run.
 //
 // Webhook payloads are skipped: Sinch sends those.
 import { spawnSync } from 'node:child_process';
@@ -36,17 +37,31 @@ const HOSTS = ['YOUR_API_HOST', ...spec.servers.map((server) => server.url)];
 
 /* --- What an example would send --- */
 
-// Writes the arguments of each curl call to file descriptor 3, NUL-separated.
-const STAND_IN = `curl() { printf '%s\\0' "$@" >&3; printf '\\036\\0' >&3; }\n`;
-const emptyDir = fs.mkdtempSync(path.join(os.tmpdir(), 'curl-samples-'));
-process.on('exit', () => fs.rmSync(emptyDir, { recursive: true, force: true }));
+// Writes its arguments to file descriptor 3, NUL-separated. A shell function,
+// which is fast, and also a program that is first on the PATH, for examples that
+// get past the function (such as "command curl").
+const RECORD = `printf '%s\\0' "$@" >&3; printf '\\036\\0' >&3;`;
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'curl-samples-'));
+process.on('exit', () => fs.rmSync(tmp, { recursive: true, force: true }));
+const bin = path.join(tmp, 'bin');
+const cwd = path.join(tmp, 'cwd');
+fs.mkdirSync(bin);
+fs.mkdirSync(cwd);
+fs.writeFileSync(path.join(bin, 'curl'), `#!/usr/bin/env bash\n${RECORD}\n`, { mode: 0o755 });
 
 // Returns the arguments of the only curl call in a script.
 function run(script) {
+  if (/\/curl\b/.test(script)) {
+    throw new Error('call curl by its name, without a path');
+  }
   // -e and -u: stop at a command that fails or a variable that isn't set.
-  const result = spawnSync('bash', ['-eu', '-c', STAND_IN + script], {
-    cwd: emptyDir,
-    env: { PATH: process.env.PATH },
+  const result = spawnSync('bash', ['-eu', '-c', `curl() { ${RECORD} }\n${script}`], {
+    cwd,
+    env: {
+      PATH: `${bin}${path.delimiter}${process.env.PATH}`,
+      http_proxy: 'http://127.0.0.1:9', // nothing listens there
+      https_proxy: 'http://127.0.0.1:9',
+    },
     stdio: ['ignore', 'ignore', 'pipe', 'pipe'],
     encoding: 'utf8',
     timeout: 10_000,
@@ -55,7 +70,7 @@ function run(script) {
     throw new Error(`could not run it with bash (${result.error.message})`);
   }
   if (result.status !== 0) {
-    throw new Error(`the script fails: ${result.stderr.trim()}`);
+    throw new Error(`the script fails with exit status ${result.status}. ${result.stderr}`.trim().replace(/\.$/, ''));
   }
   const calls = result.output[3].split('\x1e\0').slice(0, -1);
   if (calls.length !== 1) {
@@ -64,28 +79,65 @@ function run(script) {
   return calls[0].split('\0').slice(0, -1);
 }
 
+// The curl options an example can use. Those that map to null only change what is
+// printed or how curl connects.
+const SHORT = { X: '--request', H: '--header', d: '--data', u: '--user', o: '--output', w: '--write-out',
+  s: null, S: null, i: null, v: null, f: null, L: null };
+const FLAGS = ['--silent', '--show-error', '--include', '--verbose', '--fail', '--fail-with-body', '--location', '--compressed'];
+
 function parseRequest(args) {
   const request = { method: null, url: null, headers: {}, body: null };
   const rest = [...args];
+  const setBody = (value) => {
+    if (value.startsWith('@')) {
+      throw new Error('put the request body in the example, not in a file or standard input (@)');
+    }
+    request.body = request.body === null ? value : `${request.body}&${value}`; // as curl does
+  };
+  const set = (option, value) => {
+    if (value === undefined) {
+      throw new Error(`the curl option ${option} has no value`);
+    }
+    if (option === '--request') {
+      request.method = value;
+    } else if (option === '--header') {
+      const [, name, content] = /^([^:]+):\s*(.*)$/s.exec(value) ?? [];
+      if (name) {
+        request.headers[name.toLowerCase()] = content;
+      }
+    } else if (['--data', '--data-raw', '--data-binary'].includes(option)) {
+      setBody(value);
+    } else if (option === '--json') {
+      setBody(value);
+      request.headers['content-type'] ??= 'application/json';
+    } else if (option === '--user') {
+      request.headers.authorization = `Basic ${value}`;
+    } else if (option === '--url') {
+      request.url = value;
+    } else if (!['--output', '--write-out'].includes(option)) {
+      throw new Error(`lint doesn't know the curl option "${option}". If the example needs it, add it to scripts/check-curl-samples.mjs`);
+    }
+  };
   while (rest.length) {
     const arg = rest.shift();
-    if (['-X', '--request'].includes(arg)) {
-      request.method = rest.shift();
-    } else if (['-H', '--header'].includes(arg)) {
-      const [, name, value] = /^([^:]+):\s*(.*)$/s.exec(rest.shift()) ?? [];
-      if (name) {
-        request.headers[name.toLowerCase()] = value;
+    if (FLAGS.includes(arg)) {
+      continue;
+    }
+    if (arg.startsWith('--')) {
+      set(arg, rest.shift());
+    } else if (arg.startsWith('-')) {
+      // Short options can be joined: -sS, -XPOST, -sX POST.
+      for (let i = 1; i < arg.length; i += 1) {
+        const option = SHORT[arg[i]];
+        if (option !== null) {
+          set(option ?? `-${arg[i]}`, arg.slice(i + 1) || rest.shift());
+          break;
+        }
       }
-    } else if (['-d', '--data', '--data-raw'].includes(arg)) {
-      request.body = rest.shift();
-    } else if (['-u', '--user'].includes(arg)) {
-      request.headers.authorization = `Basic ${rest.shift()}`;
-    } else if (['-s', '-S', '-sS', '-i'].includes(arg)) {
-      // only changes what is printed
-    } else if (!arg.startsWith('-') && request.url === null) {
+    } else if (request.url === null) {
       request.url = arg;
     } else {
-      throw new Error(`unexpected curl argument "${arg}". If it is right, add it to scripts/check-curl-samples.mjs`);
+      throw new Error(`curl has a second URL, "${arg}", so something may need quotes`);
     }
   }
   request.method ??= request.body === null ? 'GET' : 'POST'; // as curl does
@@ -103,11 +155,15 @@ function pathMatches(actual, apiPath) {
   return new RegExp(`^${source}$`).test(actual);
 }
 
-// Names allowed in the query. An object is sent as one parameter per property.
-function queryNames(item, operation) {
+// Query parameters. An object is sent as one parameter per property.
+function queryParameters(item, operation) {
   return [...(item.parameters ?? []), ...(operation.parameters ?? [])]
     .filter((param) => param.in === 'query')
-    .flatMap((param) => (param.schema?.type === 'object' ? Object.keys(param.schema.properties ?? {}) : [param.name]));
+    .flatMap(({ name, required, schema }) =>
+      schema?.type === 'object'
+        ? Object.keys(schema.properties ?? {}).map((key) => ({ name: key, required: required && schema.required?.includes(key) }))
+        : [{ name, required }],
+    );
 }
 
 function checkExample(name, script, { method, apiPath, item }) {
@@ -130,11 +186,13 @@ function checkExample(name, script, { method, apiPath, item }) {
   } else if (!pathMatches(address.slice(host.length), apiPath)) {
     report(`the path is ${address.slice(host.length)}, but the operation is ${method.toUpperCase()} ${apiPath}`);
   }
-  const allowed = queryNames(item, item[method]);
-  for (const key of new URLSearchParams(query).keys()) {
-    if (!allowed.includes(key)) {
-      report(`the spec has no query parameter "${key}"`);
-    }
+  const parameters = queryParameters(item, item[method]);
+  const used = [...new URLSearchParams(query).keys()];
+  for (const key of used.filter((name) => !parameters.some((param) => param.name === name))) {
+    report(`the spec has no query parameter "${key}"`);
+  }
+  for (const param of parameters.filter(({ name, required }) => required && !used.includes(name))) {
+    report(`the required query parameter "${param.name}" is missing`);
   }
 
   if (!/^(Basic|hmac|Bearer)\s+\S/.test(request.headers.authorization ?? '')) {
@@ -150,21 +208,29 @@ function checkExample(name, script, { method, apiPath, item }) {
       report(`the request body is not valid JSON (${err.message})`);
     }
   }
-  if ((request.body !== null) !== Boolean(item[method].requestBody)) {
-    report(request.body === null ? 'the operation needs a request body' : "the operation doesn't take a request body");
+  const { requestBody } = item[method];
+  if (request.body === null && requestBody?.required) {
+    report('the operation needs a request body');
+  } else if (request.body !== null && !requestBody) {
+    report("the operation doesn't take a request body");
   }
 }
 
 // The cURL examples on a Markdown page.
 function checkPage(file, text, operation) {
-  const examples = [...text.matchAll(/^```(?:bash|sh|shell)\r?\n([\s\S]*?)^```/gm)]
-    .map(([, code]) => code)
-    .filter((code) => /\bcurl\b/.test(code));
+  // Any code block, so that one with another label isn't skipped unnoticed.
+  const examples = [...text.matchAll(/^[ \t]*(`{3,}|~{3,})([^\n]*)\n([\s\S]*?)^[ \t]*\1/gm)]
+    .filter(([, , , code]) => /\bcurl\s/.test(code));
   if (!examples.length) {
     errors.push(`${rel(file)}: no cURL example. Add one in a \`\`\`bash block.`);
   }
-  for (const example of examples) {
-    checkExample(rel(file), example, operation);
+  for (const { index, 2: label, 3: code } of examples) {
+    const name = `${rel(file)}:${text.slice(0, index).split('\n').length}`;
+    if (label.trim() !== 'bash') {
+      errors.push(`${name}: put cURL examples in a \`\`\`bash block.`);
+    } else {
+      checkExample(name, code, operation);
+    }
   }
 }
 
