@@ -67,6 +67,8 @@ details: |
   - `suggestions` needs `content`: without it the request is rejected with 400
     (RCS content is required when body is not provided). `rich_content` can be
     sent without `content`.
+  - `suggestions` isn't supported with `rich_content`. Cards and carousels have
+    their own suggestions inside `rich_content`.
   - Without `format`, `content` is dropped when `rich_content` is present: it is
     not sent, not returned and not used as an SMS fallback. Use
     `fallback_message` for an SMS fallback.

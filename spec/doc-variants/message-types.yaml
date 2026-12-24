@@ -112,6 +112,7 @@ operations:
       - Location `label` up to 1,000 characters.
       - Exactly one `rich_content` type per message.
       - `suggestions` without `content` returns 400.
+      - `suggestions` isn't supported with `rich_content`. Cards and carousels have their own.
       - 402 when the account is not enabled for RCS.
       - A recipient that isn't RCS-capable is reported in the delivery report, not at request time.
       - Up to 100 messages per request. One invalid message rejects the whole request and nothing is sent.
